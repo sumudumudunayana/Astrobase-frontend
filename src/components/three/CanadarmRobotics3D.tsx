@@ -1,7 +1,7 @@
-import React, { useRef, useState, Suspense } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, Text } from '@react-three/drei';
-import * as THREE from 'three';
+import React, { useRef, useState, Suspense } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
+import { OrbitControls, Text } from "@react-three/drei";
+import * as THREE from "three";
 import {
   Wrench,
   Target,
@@ -11,7 +11,7 @@ import {
   RotateCcw,
   Sparkles,
   Zap,
-} from 'lucide-react';
+} from "lucide-react";
 
 function CanadarmRoboticsScene({
   joint1Angle,
@@ -32,7 +32,8 @@ function CanadarmRoboticsScene({
   useFrame((state, delta) => {
     // Gentle water or microgravity drift on target capsule
     if (targetCapsuleRef.current && !isGrappled) {
-      targetCapsuleRef.current.position.y = 1.0 + Math.sin(state.clock.elapsedTime * 1.2) * 0.04;
+      targetCapsuleRef.current.position.y =
+        1.0 + Math.sin(state.clock.elapsedTime * 1.2) * 0.04;
     }
   });
 
@@ -67,7 +68,10 @@ function CanadarmRoboticsScene({
             <planeGeometry args={[7.0, 7.0]} />
             <meshStandardMaterial color="#091222" metalness={0.8} />
           </mesh>
-          <gridHelper args={[7.0, 14, '#1e293b', '#0f172a']} position={[0, -1.19, 0]} />
+          <gridHelper
+            args={[7.0, 14, "#1e293b", "#0f172a"]}
+            position={[0, -1.19, 0]}
+          />
         </group>
       )}
 
@@ -77,14 +81,23 @@ function CanadarmRoboticsScene({
       <group position={[-1.8, -0.2, 0]}>
         <mesh rotation={[0, 0, Math.PI / 2]}>
           <cylinderGeometry args={[0.7, 0.7, 2.2, 24]} />
-          <meshStandardMaterial color="#cbd5e1" metalness={0.8} roughness={0.2} />
+          <meshStandardMaterial
+            color="#cbd5e1"
+            metalness={0.8}
+            roughness={0.2}
+          />
         </mesh>
         {/* Canadarm Base Baseplate */}
         <mesh position={[0.7, 0, 0]}>
           <boxGeometry args={[0.2, 0.6, 0.6]} />
           <meshStandardMaterial color="#0284c7" />
         </mesh>
-        <Text position={[0, 1.0, 0]} fontSize={0.12} color="#38bdf8" anchorX="center">
+        <Text
+          position={[0, 1.0, 0]}
+          fontSize={0.12}
+          color="#38bdf8"
+          anchorX="center"
+        >
           ISS MODULE BASE
         </Text>
       </group>
@@ -103,9 +116,18 @@ function CanadarmRoboticsScene({
         <group rotation={[0, 0, (joint1Angle * Math.PI) / 180]}>
           <mesh position={[0.9, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
             <cylinderGeometry args={[0.08, 0.08, 1.8, 16]} />
-            <meshStandardMaterial color="#f8fafc" metalness={0.5} roughness={0.3} />
+            <meshStandardMaterial
+              color="#f8fafc"
+              metalness={0.5}
+              roughness={0.3}
+            />
           </mesh>
-          <Text position={[0.9, 0.22, 0]} fontSize={0.09} color="#0f172a" anchorX="center">
+          <Text
+            position={[0.9, 0.22, 0]}
+            fontSize={0.09}
+            color="#0f172a"
+            anchorX="center"
+          >
             CANADARM2 (CSA)
           </Text>
 
@@ -113,14 +135,22 @@ function CanadarmRoboticsScene({
           <group ref={elbowRef} position={[1.8, 0, 0]}>
             <mesh>
               <sphereGeometry args={[0.16, 16, 16]} />
-              <meshStandardMaterial color="#0284c7" emissive="#0284c7" emissiveIntensity={0.3} />
+              <meshStandardMaterial
+                color="#0284c7"
+                emissive="#0284c7"
+                emissiveIntensity={0.3}
+              />
             </mesh>
 
             {/* Boom Segment 2 (Elbow to Wrist) */}
             <group rotation={[0, 0, (joint2Angle * Math.PI) / 180]}>
               <mesh position={[0.8, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
                 <cylinderGeometry args={[0.07, 0.07, 1.6, 16]} />
-                <meshStandardMaterial color="#f8fafc" metalness={0.5} roughness={0.3} />
+                <meshStandardMaterial
+                  color="#f8fafc"
+                  metalness={0.5}
+                  roughness={0.3}
+                />
               </mesh>
 
               {/* Latching End Effector (LEE) Snare Head */}
@@ -128,8 +158,8 @@ function CanadarmRoboticsScene({
                 <mesh rotation={[0, 0, Math.PI / 2]}>
                   <cylinderGeometry args={[0.14, 0.16, 0.35, 16]} />
                   <meshStandardMaterial
-                    color={isGrappled ? '#10b981' : '#f59e0b'}
-                    emissive={isGrappled ? '#10b981' : '#f59e0b'}
+                    color={isGrappled ? "#10b981" : "#f59e0b"}
+                    emissive={isGrappled ? "#10b981" : "#f59e0b"}
                     emissiveIntensity={0.5}
                   />
                 </mesh>
@@ -140,8 +170,13 @@ function CanadarmRoboticsScene({
                   <meshBasicMaterial color="#ffffff" />
                 </mesh>
 
-                <Text position={[0, 0.3, 0]} fontSize={0.09} color={isGrappled ? '#10b981' : '#facc15'} anchorX="center">
-                  {isGrappled ? 'GRAPPLE LOCKED' : 'END EFFECTOR'}
+                <Text
+                  position={[0, 0.3, 0]}
+                  fontSize={0.09}
+                  color={isGrappled ? "#10b981" : "#facc15"}
+                  anchorX="center"
+                >
+                  {isGrappled ? "GRAPPLE LOCKED" : "END EFFECTOR"}
                 </Text>
               </group>
             </group>
@@ -155,7 +190,11 @@ function CanadarmRoboticsScene({
       <group ref={targetCapsuleRef} position={[1.6, 0.9, 0]}>
         <mesh>
           <cylinderGeometry args={[0.5, 0.6, 1.2, 16]} />
-          <meshStandardMaterial color="#cbd5e1" metalness={0.7} roughness={0.3} />
+          <meshStandardMaterial
+            color="#cbd5e1"
+            metalness={0.7}
+            roughness={0.3}
+          />
         </mesh>
         {/* Flight Releasable Grapple Fixture (FRGF) Target Pin */}
         <mesh position={[-0.55, 0, 0]} rotation={[0, 0, -Math.PI / 2]}>
@@ -165,13 +204,27 @@ function CanadarmRoboticsScene({
         {/* Target Reticle Pin Center */}
         <mesh position={[-0.68, 0, 0]}>
           <sphereGeometry args={[0.05, 12, 12]} />
-          <meshStandardMaterial color="#ef4444" emissive="#ef4444" emissiveIntensity={0.8} />
+          <meshStandardMaterial
+            color="#ef4444"
+            emissive="#ef4444"
+            emissiveIntensity={0.8}
+          />
         </mesh>
 
-        <Text position={[0, 0.85, 0]} fontSize={0.11} color="#f8fafc" anchorX="center">
+        <Text
+          position={[0, 0.85, 0]}
+          fontSize={0.11}
+          color="#f8fafc"
+          anchorX="center"
+        >
           CARGO CAPSULE
         </Text>
-        <Text position={[-0.8, -0.2, 0]} fontSize={0.08} color="#f59e0b" anchorX="center">
+        <Text
+          position={[-0.8, -0.2, 0]}
+          fontSize={0.08}
+          color="#f59e0b"
+          anchorX="center"
+        >
           FRGF PIN
         </Text>
       </group>
@@ -187,7 +240,7 @@ export const CanadarmRobotics3D: React.FC = () => {
 
   // Calculate approximate distance to target pin
   const alignmentErrorMm = Math.round(
-    Math.abs(joint1Angle - 28) * 4.2 + Math.abs(joint2Angle - 40) * 3.8
+    Math.abs(joint1Angle - 28) * 4.2 + Math.abs(joint2Angle - 40) * 3.8,
   );
 
   const attemptGrapple = () => {
@@ -228,7 +281,7 @@ export const CanadarmRobotics3D: React.FC = () => {
             <span className="text-slate-400">Alignment Offset:</span>
             <span
               className={`font-bold ${
-                alignmentErrorMm < 25 ? 'text-emerald-400' : 'text-amber-400'
+                alignmentErrorMm < 25 ? "text-emerald-400" : "text-amber-400"
               }`}
             >
               {alignmentErrorMm} mm
@@ -242,9 +295,12 @@ export const CanadarmRobotics3D: React.FC = () => {
         <Canvas
           camera={{ position: [0, 2.5, 4.8], fov: 48 }}
           gl={{ antialias: true }}
-          style={{ width: '100%', height: '100%' }}
+          style={{ width: "100%", height: "100%" }}
         >
-          <ambientLight intensity={isUnderwaterMode ? 0.9 : 0.6} color={isUnderwaterMode ? '#0284c7' : '#ffffff'} />
+          <ambientLight
+            intensity={isUnderwaterMode ? 0.9 : 0.6}
+            color={isUnderwaterMode ? "#0284c7" : "#ffffff"}
+          />
           <pointLight position={[0, 4, 2]} intensity={1.5} color="#38bdf8" />
           <directionalLight position={[4, 6, 3]} intensity={0.9} />
           <Suspense fallback={null}>
@@ -312,19 +368,19 @@ export const CanadarmRobotics3D: React.FC = () => {
             onClick={attemptGrapple}
             className={`w-full py-2.5 px-3 rounded-lg font-mono text-xs font-bold transition-all flex items-center justify-center gap-2 ${
               isGrappled
-                ? 'bg-emerald-600 text-white'
+                ? "bg-emerald-600 text-white"
                 : alignmentErrorMm < 25
-                ? 'bg-cyan-600 hover:bg-cyan-500 text-white animate-pulse'
-                : 'bg-slate-800 text-slate-400 hover:bg-slate-700'
+                  ? "bg-cyan-600 hover:bg-cyan-500 text-white animate-pulse"
+                  : "bg-slate-800 text-slate-400 hover:bg-slate-700"
             }`}
           >
             <Target className="w-4 h-4" />
             <span>
               {isGrappled
-                ? 'CAPTURE VERIFIED (3 SNARES CLOSED)'
+                ? "CAPTURE VERIFIED (3 SNARES CLOSED)"
                 : alignmentErrorMm < 25
-                ? 'DRIVE SNARE MOTOR (READY)'
-                : 'OUT OF CAPTURE ENVELOPE'}
+                  ? "DRIVE SNARE MOTOR (READY)"
+                  : "OUT OF CAPTURE ENVELOPE"}
             </span>
           </button>
         </div>
@@ -339,18 +395,22 @@ export const CanadarmRobotics3D: React.FC = () => {
             onClick={() => setIsUnderwaterMode(!isUnderwaterMode)}
             className={`w-full p-2.5 rounded-lg text-xs font-mono text-left transition-all ${
               isUnderwaterMode
-                ? 'bg-sky-600/30 border border-sky-400 text-sky-200'
-                : 'bg-[#0f1d33] border border-slate-700 text-slate-300'
+                ? "bg-sky-600/30 border border-sky-400 text-sky-200"
+                : "bg-[#0f1d33] border border-slate-700 text-slate-300"
             }`}
           >
             <div className="font-bold flex items-center gap-1.5">
               <Droplets className="w-3.5 h-3.5 text-sky-400" />
-              <span>{isUnderwaterMode ? 'NBL Neutral Buoyancy Pool' : 'On-Orbit Microgravity'}</span>
+              <span>
+                {isUnderwaterMode
+                  ? "NBL Neutral Buoyancy Pool"
+                  : "On-Orbit Microgravity"}
+              </span>
             </div>
             <div className="text-[10px] text-slate-400 mt-1">
               {isUnderwaterMode
-                ? 'Neutral buoyancy underwater facility replicates weightlessness via lead weights & foam ballasts.'
-                : 'Real zero-g orbital vacuum space environment with solar glare and thruster plume restrictions.'}
+                ? "Neutral buoyancy underwater facility replicates weightlessness via lead weights & foam ballasts."
+                : "Real zero-g orbital vacuum space environment with solar glare and thruster plume restrictions."}
             </div>
           </button>
         </div>
@@ -360,8 +420,13 @@ export const CanadarmRobotics3D: React.FC = () => {
       <div className="px-6 py-3 bg-[#06111f] border-t border-slate-800 flex flex-wrap items-center justify-between gap-3 z-10">
         <div className="text-xs font-mono text-slate-400">
           <span>CSA Standard: </span>
-          <span className="text-cyan-300 font-bold">End Effector Snare Tolerance &lt; 25 mm</span>
-          <span> to prevent kinetic collision with the visiting spacecraft.</span>
+          <span className="text-cyan-300 font-bold">
+            End Effector Snare Tolerance &lt; 25 mm
+          </span>
+          <span>
+            {" "}
+            to prevent kinetic collision with the visiting spacecraft.
+          </span>
         </div>
 
         <button
