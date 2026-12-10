@@ -1,7 +1,7 @@
-import React, { useRef, useState, useEffect, Suspense } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, Text } from '@react-three/drei';
-import * as THREE from 'three';
+import React, { useRef, useState, useEffect, Suspense } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
+import { OrbitControls, Text } from "@react-three/drei";
+import * as THREE from "three";
 import {
   RotateCcw,
   Zap,
@@ -11,7 +11,7 @@ import {
   Play,
   Pause,
   AlertTriangle,
-} from 'lucide-react';
+} from "lucide-react";
 
 function CentrifugeMechanismScene({
   gForce,
@@ -46,7 +46,10 @@ function CentrifugeMechanismScene({
         <cylinderGeometry args={[4.2, 4.4, 0.2, 32]} />
         <meshStandardMaterial color="#08101e" metalness={0.8} roughness={0.3} />
       </mesh>
-      <gridHelper args={[8.4, 16, '#1e293b', '#0f172a']} position={[0, -1.09, 0]} />
+      <gridHelper
+        args={[8.4, 16, "#1e293b", "#0f172a"]}
+        position={[0, -1.09, 0]}
+      />
 
       {/* Central Motor Hub Base */}
       <mesh position={[0, -0.4, 0]}>
@@ -55,7 +58,11 @@ function CentrifugeMechanismScene({
       </mesh>
       <mesh position={[0, 0.35, 0]}>
         <cylinderGeometry args={[0.5, 0.5, 0.3, 32]} />
-        <meshStandardMaterial color="#0284c7" emissive="#0284c7" emissiveIntensity={0.4} />
+        <meshStandardMaterial
+          color="#0284c7"
+          emissive="#0284c7"
+          emissiveIntensity={0.4}
+        />
       </mesh>
 
       {/* Rotating Centrifuge Arm Assembly */}
@@ -73,7 +80,11 @@ function CentrifugeMechanismScene({
         {/* Main Radial Arm (Long side) */}
         <mesh position={[1.4, 0, 0]}>
           <boxGeometry args={[2.8, 0.2, 0.25]} />
-          <meshStandardMaterial color="#0284c7" metalness={0.7} roughness={0.3} />
+          <meshStandardMaterial
+            color="#0284c7"
+            metalness={0.7}
+            roughness={0.3}
+          />
         </mesh>
 
         {/* Trusses along the arm */}
@@ -106,7 +117,9 @@ function CentrifugeMechanismScene({
 
           {/* Transparent Acrylic Canopy Visor */}
           <mesh position={[0.1, 0.05, 0]}>
-            <sphereGeometry args={[0.28, 16, 16, 0, Math.PI * 2, 0, Math.PI * 0.5]} />
+            <sphereGeometry
+              args={[0.28, 16, 16, 0, Math.PI * 2, 0, Math.PI * 0.5]}
+            />
             <meshPhysicalMaterial
               color="#38bdf8"
               transparent
@@ -120,23 +133,32 @@ function CentrifugeMechanismScene({
           <mesh position={[0, -0.15, 0]}>
             <capsuleGeometry args={[0.12, 0.35, 8, 16]} />
             <meshStandardMaterial
-              color={isAgsmActive ? '#10b981' : gForce > 5.5 ? '#ef4444' : '#38bdf8'}
-              emissive={isAgsmActive ? '#10b981' : gForce > 5.5 ? '#ef4444' : '#0284c7'}
+              color={
+                isAgsmActive ? "#10b981" : gForce > 5.5 ? "#ef4444" : "#38bdf8"
+              }
+              emissive={
+                isAgsmActive ? "#10b981" : gForce > 5.5 ? "#ef4444" : "#0284c7"
+              }
               emissiveIntensity={0.6}
             />
           </mesh>
 
           {/* Gondola Labels */}
-          <Text position={[0, 0.65, 0]} fontSize={0.12} color="#ffffff" anchorX="center">
+          <Text
+            position={[0, 0.65, 0]}
+            fontSize={0.12}
+            color="#ffffff"
+            anchorX="center"
+          >
             {gForce.toFixed(1)} G
           </Text>
           <Text
             position={[0, -0.7, 0]}
             fontSize={0.09}
-            color={isAgsmActive ? '#10b981' : '#f59e0b'}
+            color={isAgsmActive ? "#10b981" : "#f59e0b"}
             anchorX="center"
           >
-            {isAgsmActive ? 'AGSM STRAINING ENGAGED' : 'PASSIVE SEAT'}
+            {isAgsmActive ? "AGSM STRAINING ENGAGED" : "PASSIVE SEAT"}
           </Text>
         </group>
       </group>
@@ -198,7 +220,11 @@ export const CentrifugeTrainer3D: React.FC = () => {
             <span className="text-slate-400">Head-to-Toe Vector:</span>
             <span
               className={`text-base font-bold ${
-                isGloc ? 'text-red-400 animate-pulse' : isGreyout ? 'text-amber-400' : 'text-emerald-400'
+                isGloc
+                  ? "text-red-400 animate-pulse"
+                  : isGreyout
+                    ? "text-amber-400"
+                    : "text-emerald-400"
               }`}
             >
               +{gForce.toFixed(1)} Gz
@@ -217,7 +243,8 @@ export const CentrifugeTrainer3D: React.FC = () => {
               G-LOC OCCURRED (LOSS OF CONSCIOUSNESS)
             </h3>
             <p className="text-xs text-slate-300 font-mono max-w-md text-center">
-              Cerebral blood pressure dropped below 22 mmHg at eye level. Engage Anti-G Straining Maneuver immediately.
+              Cerebral blood pressure dropped below 22 mmHg at eye level. Engage
+              Anti-G Straining Maneuver immediately.
             </p>
           </div>
         ) : isGreyout ? (
@@ -231,7 +258,7 @@ export const CentrifugeTrainer3D: React.FC = () => {
         <Canvas
           camera={{ position: [0, 4.2, 5.8], fov: 46 }}
           gl={{ antialias: true }}
-          style={{ width: '100%', height: '100%' }}
+          style={{ width: "100%", height: "100%" }}
         >
           <ambientLight intensity={0.7} />
           <pointLight position={[0, 4, 0]} intensity={1.5} color="#38bdf8" />
@@ -261,7 +288,9 @@ export const CentrifugeTrainer3D: React.FC = () => {
           <div className="space-y-1">
             <div className="flex justify-between text-xs font-mono">
               <span className="text-slate-400">Applied +Gz Load:</span>
-              <span className="text-white font-bold">+{gForce.toFixed(1)} Gz</span>
+              <span className="text-white font-bold">
+                +{gForce.toFixed(1)} Gz
+              </span>
             </div>
             <input
               type="range"
@@ -282,13 +311,21 @@ export const CentrifugeTrainer3D: React.FC = () => {
           <div className="pt-2 border-t border-slate-800 space-y-2 text-xs font-mono">
             <div className="flex justify-between">
               <span className="text-slate-400">Eye-Level Blood Pressure:</span>
-              <span className={`font-bold ${gForce > 5.0 && !isAgsmActive ? 'text-red-400' : 'text-emerald-400'}`}>
-                {Math.max(15, Math.round(120 - (gForce - 1) * 22 + (isAgsmActive ? 35 : 0)))} mmHg
+              <span
+                className={`font-bold ${gForce > 5.0 && !isAgsmActive ? "text-red-400" : "text-emerald-400"}`}
+              >
+                {Math.max(
+                  15,
+                  Math.round(120 - (gForce - 1) * 22 + (isAgsmActive ? 35 : 0)),
+                )}{" "}
+                mmHg
               </span>
             </div>
             <div className="flex justify-between">
               <span className="text-slate-400">Gondola Radial Speed:</span>
-              <span className="text-cyan-300 font-bold">{Math.round(gForce * 18.5)} rpm</span>
+              <span className="text-cyan-300 font-bold">
+                {Math.round(gForce * 18.5)} rpm
+              </span>
             </div>
           </div>
         </div>
@@ -301,24 +338,35 @@ export const CentrifugeTrainer3D: React.FC = () => {
           </div>
 
           <p className="text-xs text-slate-300 leading-relaxed">
-            The Canadian Space Agency & NASA AGSM protocol protects blood flow to the brain by tensing calf, thigh, and abdominal muscle groups while maintaining a strict 3-second closed glottis breathing exchange.
+            The Canadian Space Agency & NASA AGSM protocol protects blood flow
+            to the brain by tensing calf, thigh, and abdominal muscle groups
+            while maintaining a strict 3-second closed glottis breathing
+            exchange.
           </p>
 
           <button
             onClick={() => setIsAgsmActive(!isAgsmActive)}
             className={`w-full py-2.5 px-3 rounded-lg font-mono text-xs font-bold transition-all flex items-center justify-center gap-2 ${
               isAgsmActive
-                ? 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-900/50 animate-pulse'
-                : 'bg-[#0f1d33] hover:bg-[#162a4a] text-cyan-300 border border-cyan-800/60'
+                ? "bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-900/50 animate-pulse"
+                : "bg-[#0f1d33] hover:bg-[#162a4a] text-cyan-300 border border-cyan-800/60"
             }`}
           >
             <HeartPulse className="w-4 h-4" />
-            <span>{isAgsmActive ? 'AGSM ENGAGED (HOLD MUSCLE TENSION)' : 'ACTIVATE AGSM STRAINING'}</span>
+            <span>
+              {isAgsmActive
+                ? "AGSM ENGAGED (HOLD MUSCLE TENSION)"
+                : "ACTIVATE AGSM STRAINING"}
+            </span>
           </button>
 
           {isAgsmActive && (
             <div className="p-2.5 rounded bg-emerald-950/50 border border-emerald-600/50 text-xs font-mono text-emerald-200 text-center">
-              CADENCE: {strainingSeconds < 3 ? 'HOLD & TENSE' : 'RAPID INHALE/EXHALE (0.5s)'} ({strainingSeconds + 1}/3s)
+              CADENCE:{" "}
+              {strainingSeconds < 3
+                ? "HOLD & TENSE"
+                : "RAPID INHALE/EXHALE (0.5s)"}{" "}
+              ({strainingSeconds + 1}/3s)
             </div>
           )}
         </div>
@@ -331,8 +379,12 @@ export const CentrifugeTrainer3D: React.FC = () => {
             onClick={() => setIsSpinning(!isSpinning)}
             className="px-3 py-1.5 rounded-lg text-xs font-mono bg-cyan-600/30 hover:bg-cyan-600/50 border border-cyan-500 text-cyan-300 font-bold flex items-center gap-1.5"
           >
-            {isSpinning ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-            <span>{isSpinning ? 'Pause Centrifuge' : 'Resume Rotation'}</span>
+            {isSpinning ? (
+              <Pause className="w-3.5 h-3.5" />
+            ) : (
+              <Play className="w-3.5 h-3.5" />
+            )}
+            <span>{isSpinning ? "Pause Centrifuge" : "Resume Rotation"}</span>
           </button>
 
           <button
@@ -348,8 +400,13 @@ export const CentrifugeTrainer3D: React.FC = () => {
 
         <div className="text-xs text-slate-400 font-mono">
           <span>Flight Rule: </span>
-          <span className="text-cyan-300 font-bold">AGSM adds +3.5 to +4.0 Gz tolerance</span>
-          <span> preventing G-LOC during peak ballistic atmospheric entry.</span>
+          <span className="text-cyan-300 font-bold">
+            AGSM adds +3.5 to +4.0 Gz tolerance
+          </span>
+          <span>
+            {" "}
+            preventing G-LOC during peak ballistic atmospheric entry.
+          </span>
         </div>
       </div>
     </div>
