@@ -1,7 +1,7 @@
-import React, { useRef, useState, Suspense } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, Text } from '@react-three/drei';
-import * as THREE from 'three';
+import React, { useRef, useState, Suspense } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
+import { OrbitControls, Text } from "@react-three/drei";
+import * as THREE from "three";
 import {
   GitBranch,
   Percent,
@@ -10,7 +10,7 @@ import {
   AlertTriangle,
   HelpCircle,
   TrendingUp,
-} from 'lucide-react';
+} from "lucide-react";
 
 interface BranchNodeProps {
   position: [number, number, number];
@@ -35,7 +35,8 @@ function DecisionBranchNode({
 
   useFrame((state, delta) => {
     if (meshRef.current && isSelected) {
-      meshRef.current.position.y = position[1] + Math.sin(state.clock.elapsedTime * 3) * 0.05;
+      meshRef.current.position.y =
+        position[1] + Math.sin(state.clock.elapsedTime * 3) * 0.05;
     }
   });
 
@@ -55,7 +56,7 @@ function DecisionBranchNode({
 
       {/* Confidence Ring Envelope */}
       <mesh rotation={[-Math.PI / 2, 0, 0]}>
-        <ringGeometry args={[0.3, 0.3 + (confidence / 400), 32]} />
+        <ringGeometry args={[0.3, 0.3 + confidence / 400, 32]} />
         <meshBasicMaterial
           color={color}
           wireframe
@@ -66,10 +67,20 @@ function DecisionBranchNode({
       </mesh>
 
       {/* Node Labels */}
-      <Text position={[0, 0.45, 0]} fontSize={0.11} color="#f8fafc" anchorX="center">
+      <Text
+        position={[0, 0.45, 0]}
+        fontSize={0.11}
+        color="#f8fafc"
+        anchorX="center"
+      >
         {title}
       </Text>
-      <Text position={[0, 0.32, 0]} fontSize={0.09} color={color} anchorX="center">
+      <Text
+        position={[0, 0.32, 0]}
+        fontSize={0.09}
+        color={color}
+        anchorX="center"
+      >
         {probLabel}
       </Text>
     </group>
@@ -82,8 +93,8 @@ function DecisionTreeScene({
   setSelectedBranch,
 }: {
   completeness: number; // 20 to 100
-  selectedBranch: 'A' | 'B' | 'C';
-  setSelectedBranch: (b: 'A' | 'B' | 'C') => void;
+  selectedBranch: "A" | "B" | "C";
+  setSelectedBranch: (b: "A" | "B" | "C") => void;
 }) {
   const treeRef = useRef<THREE.Group>(null);
 
@@ -94,7 +105,8 @@ function DecisionTreeScene({
 
   useFrame((state, delta) => {
     if (treeRef.current) {
-      treeRef.current.rotation.y = Math.sin(state.clock.elapsedTime * 0.3) * 0.15;
+      treeRef.current.rotation.y =
+        Math.sin(state.clock.elapsedTime * 0.3) * 0.15;
     }
   });
 
@@ -117,10 +129,20 @@ function DecisionTreeScene({
             wireframe
           />
         </mesh>
-        <Text position={[0, -0.45, 0]} fontSize={0.12} color="#ffffff" anchorX="center">
+        <Text
+          position={[0, -0.45, 0]}
+          fontSize={0.12}
+          color="#ffffff"
+          anchorX="center"
+        >
           DECISION TRIGGER: THERMAL ANOMALY
         </Text>
-        <Text position={[0, -0.6, 0]} fontSize={0.09} color="#94a3b8" anchorX="center">
+        <Text
+          position={[0, -0.6, 0]}
+          fontSize={0.09}
+          color="#94a3b8"
+          anchorX="center"
+        >
           Telemetry Completeness: {completeness}%
         </Text>
       </group>
@@ -168,8 +190,8 @@ function DecisionTreeScene({
         title="Option A: Proceed with Burn"
         probLabel={`Success Conf: ${confA}%`}
         color="#ef4444"
-        isSelected={selectedBranch === 'A'}
-        onClick={() => setSelectedBranch('A')}
+        isSelected={selectedBranch === "A"}
+        onClick={() => setSelectedBranch("A")}
         confidence={confA}
       />
       <DecisionBranchNode
@@ -177,8 +199,8 @@ function DecisionTreeScene({
         title="Option B: Abort to Safe Orbit"
         probLabel={`Safety Conf: ${confB}%`}
         color="#10b981"
-        isSelected={selectedBranch === 'B'}
-        onClick={() => setSelectedBranch('B')}
+        isSelected={selectedBranch === "B"}
+        onClick={() => setSelectedBranch("B")}
         confidence={confB}
       />
       <DecisionBranchNode
@@ -186,8 +208,8 @@ function DecisionTreeScene({
         title="Option C: Staged Diagnostic"
         probLabel={`Calculated Conf: ${confC}%`}
         color="#38bdf8"
-        isSelected={selectedBranch === 'C'}
-        onClick={() => setSelectedBranch('C')}
+        isSelected={selectedBranch === "C"}
+        onClick={() => setSelectedBranch("C")}
         confidence={confC}
       />
     </group>
@@ -196,36 +218,36 @@ function DecisionTreeScene({
 
 export const DecisionUnderUncertainty3D: React.FC = () => {
   const [completeness, setCompleteness] = useState<number>(65);
-  const [selectedBranch, setSelectedBranch] = useState<'A' | 'B' | 'C'>('C');
+  const [selectedBranch, setSelectedBranch] = useState<"A" | "B" | "C">("C");
 
   const getBranchDetails = () => {
     switch (selectedBranch) {
-      case 'A':
+      case "A":
         return {
-          title: 'Option A: Immediate Nominal Burn',
-          risk: 'HIGH CRITICAL',
-          crewSafety: '62% Margin',
-          missionSuccess: '94% if system holds',
+          title: "Option A: Immediate Nominal Burn",
+          risk: "HIGH CRITICAL",
+          crewSafety: "62% Margin",
+          missionSuccess: "94% if system holds",
           rationale:
-            'Commander commits to planned trajectory without verifying root cause of thermal spike. Severe risk of engine manifold rupture if telemetry artifact was an actual valve seal degradation.',
+            "Commander commits to planned trajectory without verifying root cause of thermal spike. Severe risk of engine manifold rupture if telemetry artifact was an actual valve seal degradation.",
         };
-      case 'B':
+      case "B":
         return {
-          title: 'Option B: Conservative Safe Abort',
-          risk: 'VERY LOW',
-          crewSafety: '99% Guaranteed Safe',
-          missionSuccess: '0% Primary Objective (Abort)',
+          title: "Option B: Conservative Safe Abort",
+          risk: "VERY LOW",
+          crewSafety: "99% Guaranteed Safe",
+          missionSuccess: "0% Primary Objective (Abort)",
           rationale:
-            'Safest course of action protecting crew life above all. Relinquishes lunar descent opportunity, placing spacecraft in high elliptical contingency orbit for extensive ground troubleshooting.',
+            "Safest course of action protecting crew life above all. Relinquishes lunar descent opportunity, placing spacecraft in high elliptical contingency orbit for extensive ground troubleshooting.",
         };
-      case 'C':
+      case "C":
         return {
-          title: 'Option C: Staged Diagnostic & Delayed Burn',
-          risk: 'MODERATE / BALANCED',
-          crewSafety: '92% High Margin',
-          missionSuccess: '88% Primary Objective Preserved',
+          title: "Option C: Staged Diagnostic & Delayed Burn",
+          risk: "MODERATE / BALANCED",
+          crewSafety: "92% High Margin",
+          missionSuccess: "88% Primary Objective Preserved",
           rationale:
-            'AstroBase CRM Best Practice: Insert into interim elliptical orbit. Use secondary sensors and flight engineer manual cross-checks to verify heater relay before committing main propulsion.',
+            "AstroBase CRM Best Practice: Insert into interim elliptical orbit. Use secondary sensors and flight engineer manual cross-checks to verify heater relay before committing main propulsion.",
         };
     }
   };
@@ -269,7 +291,7 @@ export const DecisionUnderUncertainty3D: React.FC = () => {
         <Canvas
           camera={{ position: [0, 0.5, 4.2], fov: 48 }}
           gl={{ antialias: true }}
-          style={{ width: '100%', height: '100%' }}
+          style={{ width: "100%", height: "100%" }}
         >
           <ambientLight intensity={0.7} />
           <pointLight position={[0, 3, 2]} intensity={1.5} color="#38bdf8" />
@@ -310,7 +332,8 @@ export const DecisionUnderUncertainty3D: React.FC = () => {
             <span>Full (100%)</span>
           </div>
           <p className="text-[11px] text-slate-300 leading-relaxed">
-            In human spaceflight, commanders rarely have 100% information before mission-critical burns. Decision models must balance risk vs delay.
+            In human spaceflight, commanders rarely have 100% information before
+            mission-critical burns. Decision models must balance risk vs delay.
           </p>
         </div>
 
@@ -320,11 +343,11 @@ export const DecisionUnderUncertainty3D: React.FC = () => {
             <span>Branch Analysis</span>
             <span
               className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
-                details.risk.includes('CRITICAL')
-                  ? 'bg-red-950 text-red-400 border border-red-700'
-                  : details.risk.includes('LOW')
-                  ? 'bg-emerald-950 text-emerald-400 border border-emerald-700'
-                  : 'bg-cyan-950 text-cyan-400 border border-cyan-700'
+                details.risk.includes("CRITICAL")
+                  ? "bg-red-950 text-red-400 border border-red-700"
+                  : details.risk.includes("LOW")
+                    ? "bg-emerald-950 text-emerald-400 border border-emerald-700"
+                    : "bg-cyan-950 text-cyan-400 border border-cyan-700"
               }`}
             >
               {details.risk}
@@ -332,16 +355,26 @@ export const DecisionUnderUncertainty3D: React.FC = () => {
           </div>
 
           <h3 className="text-sm font-bold text-white">{details.title}</h3>
-          <p className="text-xs text-slate-300 leading-relaxed">{details.rationale}</p>
+          <p className="text-xs text-slate-300 leading-relaxed">
+            {details.rationale}
+          </p>
 
           <div className="pt-2 border-t border-slate-800 grid grid-cols-2 gap-2 text-xs font-mono">
             <div className="bg-[#09172a] p-2 rounded border border-slate-800">
-              <span className="text-slate-400 text-[10px] block">Crew Safety Margin:</span>
-              <span className="text-emerald-400 font-bold">{details.crewSafety}</span>
+              <span className="text-slate-400 text-[10px] block">
+                Crew Safety Margin:
+              </span>
+              <span className="text-emerald-400 font-bold">
+                {details.crewSafety}
+              </span>
             </div>
             <div className="bg-[#09172a] p-2 rounded border border-slate-800">
-              <span className="text-slate-400 text-[10px] block">Mission Success:</span>
-              <span className="text-cyan-400 font-bold">{details.missionSuccess}</span>
+              <span className="text-slate-400 text-[10px] block">
+                Mission Success:
+              </span>
+              <span className="text-cyan-400 font-bold">
+                {details.missionSuccess}
+              </span>
             </div>
           </div>
         </div>
@@ -350,27 +383,35 @@ export const DecisionUnderUncertainty3D: React.FC = () => {
       {/* Bottom Information Strip */}
       <div className="px-6 py-3 bg-[#06111f] border-t border-slate-800 flex flex-wrap items-center justify-between gap-3 z-10">
         <div className="flex items-center gap-2">
-          <span className="text-xs font-mono text-slate-400">Select Decision Path:</span>
+          <span className="text-xs font-mono text-slate-400">
+            Select Decision Path:
+          </span>
           <button
-            onClick={() => setSelectedBranch('A')}
+            onClick={() => setSelectedBranch("A")}
             className={`px-2.5 py-1 rounded text-xs font-mono ${
-              selectedBranch === 'A' ? 'bg-red-600 text-white font-bold' : 'bg-slate-800 text-slate-300'
+              selectedBranch === "A"
+                ? "bg-red-600 text-white font-bold"
+                : "bg-slate-800 text-slate-300"
             }`}
           >
             Option A (Burn)
           </button>
           <button
-            onClick={() => setSelectedBranch('B')}
+            onClick={() => setSelectedBranch("B")}
             className={`px-2.5 py-1 rounded text-xs font-mono ${
-              selectedBranch === 'B' ? 'bg-emerald-600 text-white font-bold' : 'bg-slate-800 text-slate-300'
+              selectedBranch === "B"
+                ? "bg-emerald-600 text-white font-bold"
+                : "bg-slate-800 text-slate-300"
             }`}
           >
             Option B (Abort)
           </button>
           <button
-            onClick={() => setSelectedBranch('C')}
+            onClick={() => setSelectedBranch("C")}
             className={`px-2.5 py-1 rounded text-xs font-mono ${
-              selectedBranch === 'C' ? 'bg-cyan-600 text-white font-bold' : 'bg-slate-800 text-slate-300'
+              selectedBranch === "C"
+                ? "bg-cyan-600 text-white font-bold"
+                : "bg-slate-800 text-slate-300"
             }`}
           >
             Option C (Staged Diagnostic)
@@ -379,7 +420,9 @@ export const DecisionUnderUncertainty3D: React.FC = () => {
 
         <div className="text-xs text-slate-400 font-mono">
           <span>NASA SP-2016-6105 Standard: </span>
-          <span className="text-cyan-300 font-bold">Never trade known safety for uncertain timeline recovery</span>
+          <span className="text-cyan-300 font-bold">
+            Never trade known safety for uncertain timeline recovery
+          </span>
         </div>
       </div>
     </div>
