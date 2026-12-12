@@ -1,7 +1,7 @@
-import React, { useState, useRef, Suspense } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, Stars } from '@react-three/drei';
-import * as THREE from 'three';
+import React, { useState, useRef, Suspense } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
+import { OrbitControls, Stars } from "@react-three/drei";
+import * as THREE from "three";
 import {
   RotateCcw,
   Zap,
@@ -11,7 +11,7 @@ import {
   Layers,
   Power,
   Sliders,
-} from 'lucide-react';
+} from "lucide-react";
 
 interface MalfunctionHotspot {
   id: string;
@@ -23,41 +23,50 @@ interface MalfunctionHotspot {
 
 const HOTSPOTS: MalfunctionHotspot[] = [
   {
-    id: 'pump_module',
-    title: 'ETCS External Ammonia Pump Module',
+    id: "pump_module",
+    title: "ETCS External Ammonia Pump Module",
     position: [-0.8, 0.4, 0.3],
-    description: '3-horsepower canned motor pump circulating anhydrous ammonia at 2,000 kg/hr through external truss radiators to reject spacecraft thermal loads.',
+    description:
+      "3-horsepower canned motor pump circulating anhydrous ammonia at 2,000 kg/hr through external truss radiators to reject spacecraft thermal loads.",
     specs: {
-      'Working Fluid': 'Anhydrous Ammonia (NH3)',
-      'Nominal Flow': '2,150 kg / hr',
-      'Fault Trigger': 'Impeller motor electrical surge trip',
+      "Working Fluid": "Anhydrous Ammonia (NH3)",
+      "Nominal Flow": "2,150 kg / hr",
+      "Fault Trigger": "Impeller motor electrical surge trip",
     },
   },
   {
-    id: 'mbsu',
-    title: 'Main Bus Switching Unit (MBSU)',
+    id: "mbsu",
+    title: "Main Bus Switching Unit (MBSU)",
     position: [0.6, 0.5, 0.2],
-    description: '160V DC power routing assembly distributing power from solar array channels to internal habitat DC-to-DC Converter Units (DDCUs).',
+    description:
+      "160V DC power routing assembly distributing power from solar array channels to internal habitat DC-to-DC Converter Units (DDCUs).",
     specs: {
-      'Main Voltage': '160V DC nominal',
-      'Cross-Tie Relay': 'Bus A-to-B tie contactor (RBI-4)',
-      'Load Rating': '30 kW continuous per bus',
+      "Main Voltage": "160V DC nominal",
+      "Cross-Tie Relay": "Bus A-to-B tie contactor (RBI-4)",
+      "Load Rating": "30 kW continuous per bus",
     },
   },
   {
-    id: 'ifhx',
-    title: 'Interface Heat Exchanger (IFHX)',
+    id: "ifhx",
+    title: "Interface Heat Exchanger (IFHX)",
     position: [0, -0.4, 0.2],
-    description: 'Plate-fin counterflow heat exchanger transferring thermal energy from internal water loops (IATCS) to external ammonia loops (ETCS).',
+    description:
+      "Plate-fin counterflow heat exchanger transferring thermal energy from internal water loops (IATCS) to external ammonia loops (ETCS).",
     specs: {
-      'Heat Rejection': '14 kW nominal capacity',
-      'Internal Fluid': 'Deionized water loop',
-      'Overheat Limit': 'Inlet temp >28.5°C triggers shutdown',
+      "Heat Rejection": "14 kW nominal capacity",
+      "Internal Fluid": "Deionized water loop",
+      "Overheat Limit": "Inlet temp >28.5°C triggers shutdown",
     },
   },
 ];
 
-function CoolantFlowParticles({ active, alert }: { active: boolean; alert: boolean }) {
+function CoolantFlowParticles({
+  active,
+  alert,
+}: {
+  active: boolean;
+  alert: boolean;
+}) {
   const pointsRef = useRef<THREE.Points>(null!);
   const count = 300;
 
@@ -73,7 +82,8 @@ function CoolantFlowParticles({ active, alert }: { active: boolean; alert: boole
 
   useFrame((_, delta) => {
     if (!pointsRef.current) return;
-    const array = pointsRef.current.geometry.attributes.position.array as Float32Array;
+    const array = pointsRef.current.geometry.attributes.position
+      .array as Float32Array;
     for (let i = 0; i < count; i++) {
       array[i * 3] += (active ? 1.2 : 0.2) * delta;
       if (array[i * 3] > 1.3) {
@@ -90,7 +100,7 @@ function CoolantFlowParticles({ active, alert }: { active: boolean; alert: boole
       </bufferGeometry>
       <pointsMaterial
         size={0.04}
-        color={alert ? '#EF4444' : '#38BDF8'}
+        color={alert ? "#EF4444" : "#38BDF8"}
         transparent
         opacity={active ? 0.8 : 0.25}
         blending={THREE.AdditiveBlending}
@@ -119,7 +129,12 @@ function TrussSystemAssembly({
       {/* S1 Integrated Truss Segment (Box Frame) */}
       <mesh position={[0, 0, -0.4]}>
         <boxGeometry args={[3.2, 0.9, 0.9]} />
-        <meshStandardMaterial color="#1E293B" metalness={0.8} roughness={0.3} wireframe />
+        <meshStandardMaterial
+          color="#1E293B"
+          metalness={0.8}
+          roughness={0.3}
+          wireframe
+        />
       </mesh>
 
       {/* Main Structural Spars */}
@@ -137,44 +152,55 @@ function TrussSystemAssembly({
           color="#334155"
           metalness={0.7}
           roughness={0.2}
-          emissive={auxPumpActive ? '#0284C7' : '#DC2626'}
+          emissive={auxPumpActive ? "#0284C7" : "#DC2626"}
           emissiveIntensity={0.2}
         />
       </mesh>
 
       {/* ETCS Ammonia Pump Module (Left) */}
-      <group position={[-0.8, 0.3, 0.2]} onClick={() => onSelectHotspot(HOTSPOTS[0])}>
+      <group
+        position={[-0.8, 0.3, 0.2]}
+        onClick={() => onSelectHotspot(HOTSPOTS[0])}
+      >
         <mesh>
           <cylinderGeometry args={[0.22, 0.22, 0.5, 16]} />
           <meshStandardMaterial
-            color={auxPumpActive ? '#047857' : '#DC2626'}
+            color={auxPumpActive ? "#047857" : "#DC2626"}
             metalness={0.8}
           />
         </mesh>
         <mesh position={[0, 0.3, 0]}>
           <sphereGeometry args={[0.1, 16, 16]} />
-          <meshBasicMaterial color={auxPumpActive ? '#10B981' : '#EF4444'} />
+          <meshBasicMaterial color={auxPumpActive ? "#10B981" : "#EF4444"} />
         </mesh>
       </group>
 
       {/* Main Bus Switching Unit (Right) */}
-      <group position={[0.6, 0.3, 0.2]} onClick={() => onSelectHotspot(HOTSPOTS[1])}>
+      <group
+        position={[0.6, 0.3, 0.2]}
+        onClick={() => onSelectHotspot(HOTSPOTS[1])}
+      >
         <mesh>
           <boxGeometry args={[0.5, 0.6, 0.35]} />
           <meshStandardMaterial
-            color={crossTieEngaged ? '#0284C7' : busIsolated ? '#475569' : '#DC2626'}
+            color={
+              crossTieEngaged ? "#0284C7" : busIsolated ? "#475569" : "#DC2626"
+            }
             metalness={0.7}
           />
         </mesh>
         {/* Cross-Tie Contactor Light */}
         <mesh position={[0, 0.2, 0.2]}>
           <circleGeometry args={[0.06, 16]} />
-          <meshBasicMaterial color={crossTieEngaged ? '#10B981' : '#F59E0B'} />
+          <meshBasicMaterial color={crossTieEngaged ? "#10B981" : "#F59E0B"} />
         </mesh>
       </group>
 
       {/* Interface Heat Exchanger (Center Bottom) */}
-      <group position={[0, -0.3, 0.2]} onClick={() => onSelectHotspot(HOTSPOTS[2])}>
+      <group
+        position={[0, -0.3, 0.2]}
+        onClick={() => onSelectHotspot(HOTSPOTS[2])}
+      >
         <mesh>
           <boxGeometry args={[0.7, 0.35, 0.3]} />
           <meshStandardMaterial color="#475569" metalness={0.9} />
@@ -197,12 +223,16 @@ function TrussSystemAssembly({
       {HOTSPOTS.map((h) => {
         const isSelected = selectedHotspot?.id === h.id;
         return (
-          <group key={h.id} position={h.position} onClick={() => onSelectHotspot(h)}>
+          <group
+            key={h.id}
+            position={h.position}
+            onClick={() => onSelectHotspot(h)}
+          >
             <mesh>
               <sphereGeometry args={[isSelected ? 0.09 : 0.06, 16, 16]} />
               <meshStandardMaterial
-                color={isSelected ? '#38BDF8' : '#F59E0B'}
-                emissive={isSelected ? '#0284C7' : '#B45309'}
+                color={isSelected ? "#38BDF8" : "#F59E0B"}
+                emissive={isSelected ? "#0284C7" : "#B45309"}
                 emissiveIntensity={0.8}
               />
             </mesh>
@@ -218,16 +248,18 @@ export const EquipmentMalfunctions3D: React.FC = () => {
   const [busIsolated, setBusIsolated] = useState(false);
   const [crossTieEngaged, setCrossTieEngaged] = useState(false);
   const [auxPumpActive, setAuxPumpActive] = useState(false);
-  const [selectedHotspot, setSelectedHotspot] = useState<MalfunctionHotspot | null>(HOTSPOTS[0]);
+  const [selectedHotspot, setSelectedHotspot] =
+    useState<MalfunctionHotspot | null>(HOTSPOTS[0]);
 
   // Derived telemetry
-  const avionicsTempC = auxPumpActive && crossTieEngaged
-    ? 17.2
-    : auxPumpActive
-    ? 21.0
-    : loadShed
-    ? 26.5
-    : 29.8;
+  const avionicsTempC =
+    auxPumpActive && crossTieEngaged
+      ? 17.2
+      : auxPumpActive
+        ? 21.0
+        : loadShed
+          ? 26.5
+          : 29.8;
 
   const busBVoltage = crossTieEngaged ? 160 : 0;
   const heatRejectionKw = auxPumpActive ? 14.2 : loadShed ? 6.1 : 3.8;
@@ -269,24 +301,26 @@ export const EquipmentMalfunctions3D: React.FC = () => {
             onClick={() => setLoadShed(!loadShed)}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all ${
               loadShed
-                ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40'
-                : 'bg-amber-500/20 text-amber-300 border border-amber-500/40 hover:bg-amber-500/30 animate-pulse'
+                ? "bg-cyan-500/20 text-cyan-300 border border-cyan-500/40"
+                : "bg-amber-500/20 text-amber-300 border border-amber-500/40 hover:bg-amber-500/30 animate-pulse"
             }`}
           >
             <Power className="w-3.5 h-3.5" />
-            {loadShed ? 'LOAD SHED ACTIVE (-8.4 kW)' : 'SHED NON-CRITICAL LOADS'}
+            {loadShed
+              ? "LOAD SHED ACTIVE (-8.4 kW)"
+              : "SHED NON-CRITICAL LOADS"}
           </button>
 
           <button
             onClick={() => setBusIsolated(!busIsolated)}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all ${
               busIsolated
-                ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40'
-                : 'bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700'
+                ? "bg-cyan-500/20 text-cyan-300 border border-cyan-500/40"
+                : "bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700"
             }`}
           >
             <Shield className="w-3.5 h-3.5" />
-            {busIsolated ? 'BUS B ISOLATED' : 'ISOLATE BUS B'}
+            {busIsolated ? "BUS B ISOLATED" : "ISOLATE BUS B"}
           </button>
 
           <button
@@ -294,26 +328,28 @@ export const EquipmentMalfunctions3D: React.FC = () => {
             disabled={!busIsolated}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all ${
               !busIsolated
-                ? 'bg-slate-800/40 text-slate-500 border border-slate-800 cursor-not-allowed'
+                ? "bg-slate-800/40 text-slate-500 border border-slate-800 cursor-not-allowed"
                 : crossTieEngaged
-                ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-                : 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 hover:bg-indigo-500/30'
+                  ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40"
+                  : "bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 hover:bg-indigo-500/30"
             }`}
           >
             <Zap className="w-3.5 h-3.5" />
-            {crossTieEngaged ? 'BUS A-B CROSS-TIED (160V)' : 'ENGAGE BUS CROSS-TIE'}
+            {crossTieEngaged
+              ? "BUS A-B CROSS-TIED (160V)"
+              : "ENGAGE BUS CROSS-TIE"}
           </button>
 
           <button
             onClick={() => setAuxPumpActive(!auxPumpActive)}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all ${
               auxPumpActive
-                ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-                : 'bg-rose-500/20 text-rose-300 border border-rose-500/40 hover:bg-rose-500/30 animate-bounce'
+                ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40"
+                : "bg-rose-500/20 text-rose-300 border border-rose-500/40 hover:bg-rose-500/30 animate-bounce"
             }`}
           >
             <Activity className="w-3.5 h-3.5" />
-            {auxPumpActive ? 'AUX PUMP ONLINE' : 'START AUX PUMP'}
+            {auxPumpActive ? "AUX PUMP ONLINE" : "START AUX PUMP"}
           </button>
 
           <button
@@ -329,11 +365,22 @@ export const EquipmentMalfunctions3D: React.FC = () => {
       {/* Main 3D Canvas */}
       <div className="h-[480px] lg:h-[540px] w-full relative">
         <Canvas camera={{ position: [0, 1.2, 3.2], fov: 45 }}>
-          <color attach="background" args={['#030712']} />
+          <color attach="background" args={["#030712"]} />
           <ambientLight intensity={0.4} />
           <directionalLight position={[5, 7, 4]} intensity={1.2} />
-          <directionalLight position={[-4, -2, -2]} intensity={0.3} color="#38BDF8" />
-          <Stars radius={50} depth={30} count={2000} factor={2} fade speed={1} />
+          <directionalLight
+            position={[-4, -2, -2]}
+            intensity={0.3}
+            color="#38BDF8"
+          />
+          <Stars
+            radius={50}
+            depth={30}
+            count={2000}
+            factor={2}
+            fade
+            speed={1}
+          />
 
           <Suspense fallback={null}>
             <TrussSystemAssembly
@@ -365,33 +412,42 @@ export const EquipmentMalfunctions3D: React.FC = () => {
               <span
                 className={`text-2xl font-mono font-bold ${
                   avionicsTempC > 25
-                    ? 'text-rose-400 animate-pulse'
+                    ? "text-rose-400 animate-pulse"
                     : avionicsTempC > 20
-                    ? 'text-amber-400'
-                    : 'text-emerald-400'
+                      ? "text-amber-400"
+                      : "text-emerald-400"
                 }`}
               >
                 {avionicsTempC.toFixed(1)}°C
               </span>
-              <span className="text-xs font-mono text-slate-400">AVIONICS INLET</span>
+              <span className="text-xs font-mono text-slate-400">
+                AVIONICS INLET
+              </span>
             </div>
 
             <div className="mt-2 pt-2 border-t border-slate-800 text-[11px] font-mono flex items-center justify-between">
               <span className="text-slate-400">HEAT REJECTION:</span>
-              <span className="font-bold text-cyan-300">{heatRejectionKw} kW</span>
+              <span className="font-bold text-cyan-300">
+                {heatRejectionKw} kW
+              </span>
             </div>
 
             <div className="mt-1 text-[11px] font-mono flex items-center justify-between">
               <span className="text-slate-400">MAIN BUS B:</span>
-              <span className={`font-bold ${busBVoltage > 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
-                {busBVoltage}V DC {crossTieEngaged ? '(CROSS-TIED)' : '(TRIPPED)'}
+              <span
+                className={`font-bold ${busBVoltage > 0 ? "text-emerald-400" : "text-rose-400"}`}
+              >
+                {busBVoltage}V DC{" "}
+                {crossTieEngaged ? "(CROSS-TIED)" : "(TRIPPED)"}
               </span>
             </div>
 
             <div className="mt-1 text-[11px] font-mono flex items-center justify-between">
               <span className="text-slate-400">AMMONIA PUMP:</span>
-              <span className={`font-bold ${auxPumpActive ? 'text-emerald-400' : 'text-rose-400'}`}>
-                {auxPumpActive ? 'LOOP A (2,400 RPM)' : 'LOOP B FAILED'}
+              <span
+                className={`font-bold ${auxPumpActive ? "text-emerald-400" : "text-rose-400"}`}
+              >
+                {auxPumpActive ? "LOOP A (2,400 RPM)" : "LOOP B FAILED"}
               </span>
             </div>
           </div>
@@ -408,10 +464,15 @@ export const EquipmentMalfunctions3D: React.FC = () => {
                 </h4>
               </div>
             </div>
-            <p className="text-xs text-slate-300 leading-relaxed">{selectedHotspot.description}</p>
+            <p className="text-xs text-slate-300 leading-relaxed">
+              {selectedHotspot.description}
+            </p>
             <div className="mt-2.5 pt-2 border-t border-slate-800/80 grid grid-cols-1 gap-1">
               {Object.entries(selectedHotspot.specs).map(([key, val]) => (
-                <div key={key} className="flex justify-between text-[11px] font-mono">
+                <div
+                  key={key}
+                  className="flex justify-between text-[11px] font-mono"
+                >
                   <span className="text-slate-400">{key}:</span>
                   <span className="text-cyan-300 font-semibold">{val}</span>
                 </div>
