@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
-import { Canvas } from '@react-three/fiber';
-import { OrbitControls, Html, Stars } from '@react-three/drei';
-import * as THREE from 'three';
+import React, { useState } from "react";
+import { Canvas } from "@react-three/fiber";
+import { OrbitControls, Html, Stars } from "@react-three/drei";
+import * as THREE from "three";
 import {
   RotateCcw,
   CheckCircle2,
@@ -11,7 +11,7 @@ import {
   ArrowRight,
   ShieldCheck,
   DoorClosed,
-} from 'lucide-react';
+} from "lucide-react";
 
 interface RepressStage {
   stageId: number;
@@ -27,52 +27,57 @@ interface RepressStage {
 const REPRESS_STAGES: RepressStage[] = [
   {
     stageId: 1,
-    title: 'Crewlock Ingress & Outer Hatch Latching',
-    category: 'INGRESS',
+    title: "Crewlock Ingress & Outer Hatch Latching",
+    category: "INGRESS",
     chamberPressureKpa: 0.0,
-    hatchStatus: 'Outer Hatch Locked (12 Latches Engaged)',
-    suitState: 'Autonomous PLSS Active (29.6 kPa pure O2)',
-    description: 'Both spacewalkers enter the Crewlock. Outer hatch is pulled closed and sealed with the mechanical gearbox dogs. Visual inspection confirms all latch indicators are in the green safe position.',
+    hatchStatus: "Outer Hatch Locked (12 Latches Engaged)",
+    suitState: "Autonomous PLSS Active (29.6 kPa pure O2)",
+    description:
+      "Both spacewalkers enter the Crewlock. Outer hatch is pulled closed and sealed with the mechanical gearbox dogs. Visual inspection confirms all latch indicators are in the green safe position.",
     mmodCheckPassed: false,
   },
   {
     stageId: 2,
-    title: 'Stage 1 Repress: Equalization Hold',
-    category: 'EQUALIZATION',
+    title: "Stage 1 Repress: Equalization Hold",
+    category: "EQUALIZATION",
     chamberPressureKpa: 34.5,
-    hatchStatus: 'Sealed & Differential Holding',
-    suitState: 'Equalized with Ambient Chamber',
-    description: 'Air from cabin equalization valves is bled into the Crewlock until ambient pressure reaches 34.5 kPa (5.0 psi), matching the suit interior. A 3-minute hold verifies no rapid pressure loss through hatch seals.',
+    hatchStatus: "Sealed & Differential Holding",
+    suitState: "Equalized with Ambient Chamber",
+    description:
+      "Air from cabin equalization valves is bled into the Crewlock until ambient pressure reaches 34.5 kPa (5.0 psi), matching the suit interior. A 3-minute hold verifies no rapid pressure loss through hatch seals.",
     mmodCheckPassed: false,
   },
   {
     stageId: 3,
-    title: 'Stage 2 Repress: Full Atmosphere Recovery',
-    category: 'CABIN REPRESS',
+    title: "Stage 2 Repress: Full Atmosphere Recovery",
+    category: "CABIN REPRESS",
     chamberPressureKpa: 101.3,
-    hatchStatus: 'Delta-P Zero Across Inner Bulkhead',
-    suitState: 'Suit Depressurized to Ambient Cabin',
-    description: 'Cabin air is vented until Crewlock reaches full station atmosphere (101.3 kPa / 14.7 psi). Astronauts flip helmet purge valves to equalize helmet pressure with cabin air.',
+    hatchStatus: "Delta-P Zero Across Inner Bulkhead",
+    suitState: "Suit Depressurized to Ambient Cabin",
+    description:
+      "Cabin air is vented until Crewlock reaches full station atmosphere (101.3 kPa / 14.7 psi). Astronauts flip helmet purge valves to equalize helmet pressure with cabin air.",
     mmodCheckPassed: false,
   },
   {
     stageId: 4,
-    title: 'Inner Hatch Open & Suit Doffing',
-    category: 'DOFFING',
+    title: "Inner Hatch Open & Suit Doffing",
+    category: "DOFFING",
     chamberPressureKpa: 101.3,
-    hatchStatus: 'Inner Hatch Open to Equipment Lock',
-    suitState: 'Helmet Removed, Disconnecting Umbilicals',
-    description: 'Inside support crew opens the inner bulkhead hatch. The spacewalkers are assisted in doffing helmets, gloves, and stepping out of the Lower Torso Assemblies.',
+    hatchStatus: "Inner Hatch Open to Equipment Lock",
+    suitState: "Helmet Removed, Disconnecting Umbilicals",
+    description:
+      "Inside support crew opens the inner bulkhead hatch. The spacewalkers are assisted in doffing helmets, gloves, and stepping out of the Lower Torso Assemblies.",
     mmodCheckPassed: true,
   },
   {
     stageId: 5,
-    title: 'Post-EVA MMOD & Medical Inspection',
-    category: 'POST-FLIGHT AUDIT',
+    title: "Post-EVA MMOD & Medical Inspection",
+    category: "POST-FLIGHT AUDIT",
     chamberPressureKpa: 101.3,
-    hatchStatus: 'Post-Flight Maintenance Nominal',
-    suitState: 'EMU Placed in Recharge Stand',
-    description: 'Comprehensive microscopic inspection of outer glove RTV silicone for micro-meteoroid and sharp-edge punctures. Crew biomedical telemetry (heart rate, core body temperature, water loss) is audited by flight surgeon.',
+    hatchStatus: "Post-Flight Maintenance Nominal",
+    suitState: "EMU Placed in Recharge Stand",
+    description:
+      "Comprehensive microscopic inspection of outer glove RTV silicone for micro-meteoroid and sharp-edge punctures. Crew biomedical telemetry (heart rate, core body temperature, water loss) is audited by flight surgeon.",
     mmodCheckPassed: true,
   },
 ];
@@ -110,7 +115,8 @@ export const EVAPostProcedures3D: React.FC = () => {
                 </span>
               </div>
               <p className="text-xs text-space-400 mt-0.5">
-                Staged Airlock Repress • Post-Spacewalk Doffing & MMOD Glove Inspection
+                Staged Airlock Repress • Post-Spacewalk Doffing & MMOD Glove
+                Inspection
               </p>
             </div>
           </div>
@@ -153,13 +159,13 @@ export const EVAPostProcedures3D: React.FC = () => {
               onClick={() => setCurrentStageIdx(idx)}
               className={`py-1 px-3 text-xs font-mono rounded-lg transition-all cursor-pointer ${
                 idx === currentStageIdx
-                  ? 'bg-cyan-500 text-black font-bold shadow-md ring-1 ring-cyan-300'
+                  ? "bg-cyan-500 text-black font-bold shadow-md ring-1 ring-cyan-300"
                   : idx < currentStageIdx
-                  ? 'bg-cyan-950/80 text-cyan-300 border border-cyan-800/60'
-                  : 'bg-space-900/80 text-space-400 border border-space-800 hover:text-white'
+                    ? "bg-cyan-950/80 text-cyan-300 border border-cyan-800/60"
+                    : "bg-space-900/80 text-space-400 border border-space-800 hover:text-white"
               }`}
             >
-              Phase {s.stageId}: {s.title.split(' ')[0]}
+              Phase {s.stageId}: {s.title.split(" ")[0]}
             </button>
           ))}
         </div>
@@ -167,10 +173,21 @@ export const EVAPostProcedures3D: React.FC = () => {
 
       {/* 3D Canvas */}
       <div className="relative w-full h-[520px] lg:h-[620px] bg-space-950">
-        <Canvas camera={{ position: [2.8, 1.4, 3.4], fov: 45 }} className="w-full h-full bg-space-950">
+        <Canvas
+          camera={{ position: [2.8, 1.4, 3.4], fov: 45 }}
+          className="w-full h-full bg-space-950"
+        >
           <ambientLight intensity={0.6} />
-          <directionalLight position={[4, 5, 4]} intensity={1.6} color="#FFFFFF" />
-          <directionalLight position={[-3, -2, -3]} intensity={0.4} color="#38BDF8" />
+          <directionalLight
+            position={[4, 5, 4]}
+            intensity={1.6}
+            color="#FFFFFF"
+          />
+          <directionalLight
+            position={[-3, -2, -3]}
+            intensity={0.4}
+            color="#38BDF8"
+          />
           <Stars radius={50} depth={20} count={1200} factor={2} />
 
           {/* Airlock Repress Chamber */}
@@ -187,7 +204,10 @@ export const EVAPostProcedures3D: React.FC = () => {
             </mesh>
 
             {/* Inner Hatch Door (Opens in Stage 4) */}
-            <group position={[-1.4, 0, 0]} rotation={[0, currentStageIdx >= 3 ? Math.PI / 2.2 : 0, 0]}>
+            <group
+              position={[-1.4, 0, 0]}
+              rotation={[0, currentStageIdx >= 3 ? Math.PI / 2.2 : 0, 0]}
+            >
               <mesh rotation={[0, 0, Math.PI / 2]}>
                 <cylinderGeometry args={[0.75, 0.75, 0.08, 24]} />
                 <meshStandardMaterial color="#64748B" metalness={0.8} />
@@ -261,29 +281,38 @@ export const EVAPostProcedures3D: React.FC = () => {
           {/* Telemetry Readouts */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 border-t lg:border-t-0 lg:border-l border-space-800 pt-2 lg:pt-0 lg:pl-4 text-left">
             <div className="bg-space-950/80 px-2.5 py-1.5 rounded border border-space-800">
-              <span className="block text-[9px] font-mono text-space-400 uppercase">Chamber Pressure</span>
+              <span className="block text-[9px] font-mono text-space-400 uppercase">
+                Chamber Pressure
+              </span>
               <span className="text-[11px] font-mono font-semibold text-cyan-300">
                 {stage.chamberPressureKpa.toFixed(1)} kPa
               </span>
             </div>
             <div className="bg-space-950/80 px-2.5 py-1.5 rounded border border-space-800">
-              <span className="block text-[9px] font-mono text-space-400 uppercase">Hatch Status</span>
+              <span className="block text-[9px] font-mono text-space-400 uppercase">
+                Hatch Status
+              </span>
               <span className="text-[11px] font-mono font-semibold text-emerald-300 truncate block">
-                {stage.hatchStatus.split(' ')[0]} {stage.hatchStatus.split(' ')[1]}
+                {stage.hatchStatus.split(" ")[0]}{" "}
+                {stage.hatchStatus.split(" ")[1]}
               </span>
             </div>
             <div className="bg-space-950/80 px-2.5 py-1.5 rounded border border-space-800">
-              <span className="block text-[9px] font-mono text-space-400 uppercase">Glove MMOD Check</span>
+              <span className="block text-[9px] font-mono text-space-400 uppercase">
+                Glove MMOD Check
+              </span>
               <span
                 className={`text-[11px] font-mono font-semibold ${
-                  stage.mmodCheckPassed ? 'text-emerald-400' : 'text-amber-400'
+                  stage.mmodCheckPassed ? "text-emerald-400" : "text-amber-400"
                 }`}
               >
-                {stage.mmodCheckPassed ? 'No Punctures' : 'Pending Ingress'}
+                {stage.mmodCheckPassed ? "No Punctures" : "Pending Ingress"}
               </span>
             </div>
             <div className="bg-space-950/80 px-2.5 py-1.5 rounded border border-space-800">
-              <span className="block text-[9px] font-mono text-space-400 uppercase">Post-EVA Heart Rate</span>
+              <span className="block text-[9px] font-mono text-space-400 uppercase">
+                Post-EVA Heart Rate
+              </span>
               <span className="text-[11px] font-mono font-semibold text-cyan-300">
                 74 bpm (Resting)
               </span>
