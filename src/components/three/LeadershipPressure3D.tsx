@@ -1,7 +1,7 @@
-import React, { useRef, useState, useEffect, Suspense } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, Text } from '@react-three/drei';
-import * as THREE from 'three';
+import React, { useRef, useState, useEffect, Suspense } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
+import { OrbitControls, Text } from "@react-three/drei";
+import * as THREE from "three";
 import {
   ShieldAlert,
   Compass,
@@ -11,15 +11,15 @@ import {
   CheckCircle,
   Clock,
   Zap,
-} from 'lucide-react';
+} from "lucide-react";
 
 function BridgeConsoleScene({
   alertLevel,
   leadershipMode,
   decisionTimer,
 }: {
-  alertLevel: 'NOMINAL' | 'CAUTION' | 'CRITICAL';
-  leadershipMode: 'DEMOCRATIC' | 'DIRECTIVE' | 'COACHING';
+  alertLevel: "NOMINAL" | "CAUTION" | "CRITICAL";
+  leadershipMode: "DEMOCRATIC" | "DIRECTIVE" | "COACHING";
   decisionTimer: number;
 }) {
   const beaconRef = useRef<THREE.Mesh>(null);
@@ -28,12 +28,12 @@ function BridgeConsoleScene({
 
   const getAlertColor = () => {
     switch (alertLevel) {
-      case 'CRITICAL':
-        return '#ef4444'; // Red
-      case 'CAUTION':
-        return '#f59e0b'; // Amber
+      case "CRITICAL":
+        return "#ef4444"; // Red
+      case "CAUTION":
+        return "#f59e0b"; // Amber
       default:
-        return '#06b6d4'; // Cyan
+        return "#06b6d4"; // Cyan
     }
   };
 
@@ -42,12 +42,14 @@ function BridgeConsoleScene({
   useFrame((state, delta) => {
     // Beacon rotation and pulsing
     if (beaconRef.current) {
-      beaconRef.current.rotation.y += delta * (alertLevel === 'CRITICAL' ? 6 : 2);
+      beaconRef.current.rotation.y +=
+        delta * (alertLevel === "CRITICAL" ? 6 : 2);
     }
 
     // Urgency Radar Ring sweep
     if (radarRingRef.current) {
-      radarRingRef.current.rotation.z += delta * (alertLevel === 'CRITICAL' ? 3 : 1);
+      radarRingRef.current.rotation.z +=
+        delta * (alertLevel === "CRITICAL" ? 3 : 1);
     }
 
     // Holographic float
@@ -66,7 +68,10 @@ function BridgeConsoleScene({
       </mesh>
 
       {/* Grid Floor Lines */}
-      <gridHelper args={[4.4, 12, '#1e293b', '#0f172a']} position={[0, -0.49, 0]} />
+      <gridHelper
+        args={[4.4, 12, "#1e293b", "#0f172a"]}
+        position={[0, -0.49, 0]}
+      />
 
       {/* Commander Command Chair Base */}
       <mesh position={[0, -0.2, -0.4]}>
@@ -87,7 +92,7 @@ function BridgeConsoleScene({
           transparent
           opacity={0.75}
           emissive={alertColor}
-          emissiveIntensity={alertLevel === 'CRITICAL' ? 0.6 : 0.2}
+          emissiveIntensity={alertLevel === "CRITICAL" ? 0.6 : 0.2}
         />
       </mesh>
 
@@ -96,7 +101,11 @@ function BridgeConsoleScene({
         {/* Main Curved Console Table */}
         <mesh position={[0, -0.1, 0]}>
           <boxGeometry args={[2.8, 0.7, 0.8]} />
-          <meshStandardMaterial color="#0f172a" metalness={0.9} roughness={0.2} />
+          <meshStandardMaterial
+            color="#0f172a"
+            metalness={0.9}
+            roughness={0.2}
+          />
         </mesh>
 
         {/* Console Screen Top */}
@@ -132,25 +141,45 @@ function BridgeConsoleScene({
         </mesh>
 
         {/* Text inside 3D HUD */}
-        <Text position={[0, 0.35, 0.02]} fontSize={0.12} color="#ffffff" anchorX="center">
-          {alertLevel === 'CRITICAL'
-            ? 'CRITICAL PRESSURE SURGE // O2 LOOP B'
-            : alertLevel === 'CAUTION'
-            ? 'TELEMETRY ADVISORY // VALVE 3 DELAY'
-            : 'SYSTEM HEALTH // ALL NOMINAL'}
+        <Text
+          position={[0, 0.35, 0.02]}
+          fontSize={0.12}
+          color="#ffffff"
+          anchorX="center"
+        >
+          {alertLevel === "CRITICAL"
+            ? "CRITICAL PRESSURE SURGE // O2 LOOP B"
+            : alertLevel === "CAUTION"
+              ? "TELEMETRY ADVISORY // VALVE 3 DELAY"
+              : "SYSTEM HEALTH // ALL NOMINAL"}
         </Text>
-        <Text position={[0, 0.12, 0.02]} fontSize={0.09} color={alertColor} anchorX="center">
+        <Text
+          position={[0, 0.12, 0.02]}
+          fontSize={0.09}
+          color={alertColor}
+          anchorX="center"
+        >
           STYLE: {leadershipMode} PROTOCOL
         </Text>
-        <Text position={[0, -0.1, 0.02]} fontSize={0.11} color="#facc15" anchorX="center">
+        <Text
+          position={[0, -0.1, 0.02]}
+          fontSize={0.11}
+          color="#facc15"
+          anchorX="center"
+        >
           DECISION WINDOW: {Math.max(0, decisionTimer)}s
         </Text>
-        <Text position={[0, -0.32, 0.02]} fontSize={0.08} color="#94a3b8" anchorX="center">
-          {leadershipMode === 'DIRECTIVE'
-            ? 'COMMANDER AUTONOMY: HIGH // EXECUTE COMMAND IMMEDIATELY'
-            : leadershipMode === 'DEMOCRATIC'
-            ? 'CONSENSUS SOUGHT // CROSS-MONITORING CREW INPUT'
-            : 'COACHING / MENTORING // CREW SKILL EXPANSION ACTIVE'}
+        <Text
+          position={[0, -0.32, 0.02]}
+          fontSize={0.08}
+          color="#94a3b8"
+          anchorX="center"
+        >
+          {leadershipMode === "DIRECTIVE"
+            ? "COMMANDER AUTONOMY: HIGH // EXECUTE COMMAND IMMEDIATELY"
+            : leadershipMode === "DEMOCRATIC"
+              ? "CONSENSUS SOUGHT // CROSS-MONITORING CREW INPUT"
+              : "COACHING / MENTORING // CREW SKILL EXPANSION ACTIVE"}
         </Text>
       </group>
 
@@ -164,19 +193,29 @@ function BridgeConsoleScene({
         <meshStandardMaterial
           color={alertColor}
           emissive={alertColor}
-          emissiveIntensity={alertLevel === 'CRITICAL' ? 1.8 : alertLevel === 'CAUTION' ? 1.0 : 0.3}
+          emissiveIntensity={
+            alertLevel === "CRITICAL"
+              ? 1.8
+              : alertLevel === "CAUTION"
+                ? 1.0
+                : 0.3
+          }
         />
       </mesh>
 
       {/* Decision Urgency Radar Sweep Ring */}
-      <group ref={radarRingRef} position={[0, 0.3, 0.6]} rotation={[-Math.PI / 2, 0, 0]}>
+      <group
+        ref={radarRingRef}
+        position={[0, 0.3, 0.6]}
+        rotation={[-Math.PI / 2, 0, 0]}
+      >
         <mesh>
           <ringGeometry args={[0.3, 0.9, 32]} />
           <meshBasicMaterial
             color={alertColor}
             wireframe
             transparent
-            opacity={alertLevel === 'CRITICAL' ? 0.7 : 0.3}
+            opacity={alertLevel === "CRITICAL" ? 0.7 : 0.3}
             side={THREE.DoubleSide}
           />
         </mesh>
@@ -186,8 +225,12 @@ function BridgeConsoleScene({
 }
 
 export const LeadershipPressure3D: React.FC = () => {
-  const [alertLevel, setAlertLevel] = useState<'NOMINAL' | 'CAUTION' | 'CRITICAL'>('CRITICAL');
-  const [leadershipMode, setLeadershipMode] = useState<'DEMOCRATIC' | 'DIRECTIVE' | 'COACHING'>('DIRECTIVE');
+  const [alertLevel, setAlertLevel] = useState<
+    "NOMINAL" | "CAUTION" | "CRITICAL"
+  >("CRITICAL");
+  const [leadershipMode, setLeadershipMode] = useState<
+    "DEMOCRATIC" | "DIRECTIVE" | "COACHING"
+  >("DIRECTIVE");
   const [decisionTimer, setDecisionTimer] = useState<number>(45);
   const [timerRunning, setTimerRunning] = useState<boolean>(true);
   const [decisionOutcome, setDecisionOutcome] = useState<string | null>(null);
@@ -200,24 +243,26 @@ export const LeadershipPressure3D: React.FC = () => {
         setDecisionTimer((t) => t - 1);
       }, 1000);
     } else if (decisionTimer === 0 && !decisionOutcome) {
-      setDecisionOutcome('TIMEOUT: Unmade decision forced emergency automation to activate. Redundancy lost.');
+      setDecisionOutcome(
+        "TIMEOUT: Unmade decision forced emergency automation to activate. Redundancy lost.",
+      );
     }
     return () => clearInterval(interval);
   }, [timerRunning, decisionTimer, decisionOutcome]);
 
   const executeDecision = (option: string) => {
     setTimerRunning(false);
-    if (leadershipMode === 'DIRECTIVE' && alertLevel === 'CRITICAL') {
+    if (leadershipMode === "DIRECTIVE" && alertLevel === "CRITICAL") {
       setDecisionOutcome(
-        `SUCCESSFUL COMMAND: Commander issued clear directive (${option}). Crew acknowledged and executed within 8 seconds. Chamber stabilized.`
+        `SUCCESSFUL COMMAND: Commander issued clear directive (${option}). Crew acknowledged and executed within 8 seconds. Chamber stabilized.`,
       );
-    } else if (leadershipMode === 'DEMOCRATIC' && alertLevel === 'CRITICAL') {
+    } else if (leadershipMode === "DEMOCRATIC" && alertLevel === "CRITICAL") {
       setDecisionOutcome(
-        `SUB-OPTIMAL DELAY: Open consensus discussion in a 45-second breach scenario wasted 22 seconds before action. Partial cabin decompression.`
+        `SUB-OPTIMAL DELAY: Open consensus discussion in a 45-second breach scenario wasted 22 seconds before action. Partial cabin decompression.`,
       );
     } else {
       setDecisionOutcome(
-        `EXECUTED: Directive applied under ${leadershipMode} leadership framework. Team aligned.`
+        `EXECUTED: Directive applied under ${leadershipMode} leadership framework. Team aligned.`,
       );
     }
   };
@@ -256,8 +301,8 @@ export const LeadershipPressure3D: React.FC = () => {
           <div
             className={`px-3 py-1.5 rounded-lg border font-mono text-xs flex items-center gap-2 ${
               decisionTimer < 15
-                ? 'bg-red-950/80 border-red-500 text-red-400 animate-pulse'
-                : 'bg-[#09172a] border-slate-700 text-cyan-300'
+                ? "bg-red-950/80 border-red-500 text-red-400 animate-pulse"
+                : "bg-[#09172a] border-slate-700 text-cyan-300"
             }`}
           >
             <Clock className="w-3.5 h-3.5" />
@@ -272,13 +317,13 @@ export const LeadershipPressure3D: React.FC = () => {
         <Canvas
           camera={{ position: [0, 2.5, 4.2], fov: 48 }}
           gl={{ antialias: true }}
-          style={{ width: '100%', height: '100%' }}
+          style={{ width: "100%", height: "100%" }}
         >
           <ambientLight intensity={0.6} />
           <pointLight
             position={[0, 3, 1]}
-            intensity={alertLevel === 'CRITICAL' ? 2.2 : 1.2}
-            color={alertLevel === 'CRITICAL' ? '#ef4444' : '#38bdf8'}
+            intensity={alertLevel === "CRITICAL" ? 2.2 : 1.2}
+            color={alertLevel === "CRITICAL" ? "#ef4444" : "#38bdf8"}
           />
           <directionalLight position={[4, 6, 2]} intensity={1.0} />
           <Suspense fallback={null}>
@@ -304,37 +349,43 @@ export const LeadershipPressure3D: React.FC = () => {
           </div>
           <div className="space-y-1.5">
             <button
-              onClick={() => setLeadershipMode('DIRECTIVE')}
+              onClick={() => setLeadershipMode("DIRECTIVE")}
               className={`w-full text-left p-2 rounded text-xs font-mono transition-all ${
-                leadershipMode === 'DIRECTIVE'
-                  ? 'bg-red-600/30 border border-red-500 text-red-200'
-                  : 'bg-[#0f1d33] border border-transparent text-slate-300 hover:bg-[#162a4a]'
+                leadershipMode === "DIRECTIVE"
+                  ? "bg-red-600/30 border border-red-500 text-red-200"
+                  : "bg-[#0f1d33] border border-transparent text-slate-300 hover:bg-[#162a4a]"
               }`}
             >
               <div className="font-bold">Directive / Authoritative</div>
-              <div className="text-[10px] text-slate-400">Immediate command, zero ambiguity (Time-Critical)</div>
+              <div className="text-[10px] text-slate-400">
+                Immediate command, zero ambiguity (Time-Critical)
+              </div>
             </button>
             <button
-              onClick={() => setLeadershipMode('DEMOCRATIC')}
+              onClick={() => setLeadershipMode("DEMOCRATIC")}
               className={`w-full text-left p-2 rounded text-xs font-mono transition-all ${
-                leadershipMode === 'DEMOCRATIC'
-                  ? 'bg-cyan-600/30 border border-cyan-500 text-cyan-200'
-                  : 'bg-[#0f1d33] border border-transparent text-slate-300 hover:bg-[#162a4a]'
+                leadershipMode === "DEMOCRATIC"
+                  ? "bg-cyan-600/30 border border-cyan-500 text-cyan-200"
+                  : "bg-[#0f1d33] border border-transparent text-slate-300 hover:bg-[#162a4a]"
               }`}
             >
               <div className="font-bold">Democratic / Consultative</div>
-              <div className="text-[10px] text-slate-400">Gather crew input, build consensus (Routine/Planning)</div>
+              <div className="text-[10px] text-slate-400">
+                Gather crew input, build consensus (Routine/Planning)
+              </div>
             </button>
             <button
-              onClick={() => setLeadershipMode('COACHING')}
+              onClick={() => setLeadershipMode("COACHING")}
               className={`w-full text-left p-2 rounded text-xs font-mono transition-all ${
-                leadershipMode === 'COACHING'
-                  ? 'bg-emerald-600/30 border border-emerald-500 text-emerald-200'
-                  : 'bg-[#0f1d33] border border-transparent text-slate-300 hover:bg-[#162a4a]'
+                leadershipMode === "COACHING"
+                  ? "bg-emerald-600/30 border border-emerald-500 text-emerald-200"
+                  : "bg-[#0f1d33] border border-transparent text-slate-300 hover:bg-[#162a4a]"
               }`}
             >
               <div className="font-bold">Coaching / Development</div>
-              <div className="text-[10px] text-slate-400">Guide junior astronaut through problem-solving</div>
+              <div className="text-[10px] text-slate-400">
+                Guide junior astronaut through problem-solving
+              </div>
             </button>
           </div>
         </div>
@@ -345,11 +396,11 @@ export const LeadershipPressure3D: React.FC = () => {
             <span>Simulated Scenario</span>
             <span
               className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
-                alertLevel === 'CRITICAL'
-                  ? 'bg-red-950 text-red-400 border border-red-600'
-                  : alertLevel === 'CAUTION'
-                  ? 'bg-amber-950 text-amber-400 border border-amber-600'
-                  : 'bg-cyan-950 text-cyan-400 border border-cyan-600'
+                alertLevel === "CRITICAL"
+                  ? "bg-red-950 text-red-400 border border-red-600"
+                  : alertLevel === "CAUTION"
+                    ? "bg-amber-950 text-amber-400 border border-amber-600"
+                    : "bg-cyan-950 text-cyan-400 border border-cyan-600"
               }`}
             >
               {alertLevel}
@@ -357,17 +408,23 @@ export const LeadershipPressure3D: React.FC = () => {
           </div>
 
           <p className="text-xs text-slate-300 leading-relaxed">
-            {alertLevel === 'CRITICAL'
-              ? 'Rapid decompression in Airlock Outer Seal detected during EVA ingress. Secondary isolation valve must be commanded within 45s.'
-              : alertLevel === 'CAUTION'
-              ? 'Oxygen recycling loop pressure fluctuation. Potential sensor drift or valve sticking.'
-              : 'All systems operating within nominal flight envelope.'}
+            {alertLevel === "CRITICAL"
+              ? "Rapid decompression in Airlock Outer Seal detected during EVA ingress. Secondary isolation valve must be commanded within 45s."
+              : alertLevel === "CAUTION"
+                ? "Oxygen recycling loop pressure fluctuation. Potential sensor drift or valve sticking."
+                : "All systems operating within nominal flight envelope."}
           </p>
 
           <div className="pt-2 border-t border-slate-800 space-y-1.5">
-            <div className="text-[10px] font-mono text-slate-400 uppercase">Command Actions:</div>
+            <div className="text-[10px] font-mono text-slate-400 uppercase">
+              Command Actions:
+            </div>
             <button
-              onClick={() => executeDecision('Isolate Airlock Manifold & Switch to Secondary Loop')}
+              onClick={() =>
+                executeDecision(
+                  "Isolate Airlock Manifold & Switch to Secondary Loop",
+                )
+              }
               disabled={!timerRunning}
               className="w-full py-2 px-2.5 rounded bg-cyan-600 hover:bg-cyan-500 disabled:opacity-50 text-white text-xs font-mono font-bold transition-all flex items-center justify-between"
             >
@@ -375,7 +432,11 @@ export const LeadershipPressure3D: React.FC = () => {
               <Zap className="w-3.5 h-3.5" />
             </button>
             <button
-              onClick={() => executeDecision('Hold Current Station & Run Full Diagnostic Cross-Check')}
+              onClick={() =>
+                executeDecision(
+                  "Hold Current Station & Run Full Diagnostic Cross-Check",
+                )
+              }
               disabled={!timerRunning}
               className="w-full py-2 px-2.5 rounded bg-slate-800 hover:bg-slate-700 disabled:opacity-50 text-slate-200 text-xs font-mono transition-all flex items-center justify-between"
             >
@@ -396,36 +457,44 @@ export const LeadershipPressure3D: React.FC = () => {
       {/* Bottom Controls */}
       <div className="px-6 py-3 bg-[#06111f] border-t border-slate-800 flex flex-wrap items-center justify-between gap-3 z-10">
         <div className="flex items-center gap-2">
-          <span className="text-xs font-mono text-slate-400">Trigger Crisis Level:</span>
+          <span className="text-xs font-mono text-slate-400">
+            Trigger Crisis Level:
+          </span>
           <button
             onClick={() => {
-              setAlertLevel('NOMINAL');
+              setAlertLevel("NOMINAL");
               resetSimulation();
             }}
             className={`px-2.5 py-1 rounded text-xs font-mono ${
-              alertLevel === 'NOMINAL' ? 'bg-cyan-600 text-white font-bold' : 'bg-slate-800 text-slate-300'
+              alertLevel === "NOMINAL"
+                ? "bg-cyan-600 text-white font-bold"
+                : "bg-slate-800 text-slate-300"
             }`}
           >
             Nominal
           </button>
           <button
             onClick={() => {
-              setAlertLevel('CAUTION');
+              setAlertLevel("CAUTION");
               resetSimulation();
             }}
             className={`px-2.5 py-1 rounded text-xs font-mono ${
-              alertLevel === 'CAUTION' ? 'bg-amber-600 text-white font-bold' : 'bg-slate-800 text-slate-300'
+              alertLevel === "CAUTION"
+                ? "bg-amber-600 text-white font-bold"
+                : "bg-slate-800 text-slate-300"
             }`}
           >
             Caution
           </button>
           <button
             onClick={() => {
-              setAlertLevel('CRITICAL');
+              setAlertLevel("CRITICAL");
               resetSimulation();
             }}
             className={`px-2.5 py-1 rounded text-xs font-mono ${
-              alertLevel === 'CRITICAL' ? 'bg-red-600 text-white font-bold' : 'bg-slate-800 text-slate-300'
+              alertLevel === "CRITICAL"
+                ? "bg-red-600 text-white font-bold"
+                : "bg-slate-800 text-slate-300"
             }`}
           >
             Critical Alert
