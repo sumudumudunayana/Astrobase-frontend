@@ -1,8 +1,16 @@
-import React, { useState, useRef, Suspense } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, Stars } from '@react-three/drei';
-import * as THREE from 'three';
-import { Play, Pause, RotateCcw, Info, Sparkles, Scale, Compass } from 'lucide-react';
+import React, { useState, useRef, Suspense } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
+import { OrbitControls, Stars } from "@react-three/drei";
+import * as THREE from "three";
+import {
+  Play,
+  Pause,
+  RotateCcw,
+  Info,
+  Sparkles,
+  Scale,
+  Compass,
+} from "lucide-react";
 
 interface GravityMode {
   id: string;
@@ -15,36 +23,40 @@ interface GravityMode {
 
 const GRAVITY_MODES: GravityMode[] = [
   {
-    id: 'microgravity',
-    name: 'Microgravity (LEO)',
+    id: "microgravity",
+    name: "Microgravity (LEO)",
     gValue: 0.0,
-    relativeG: '10⁻⁶ g',
-    color: '#42D9F5',
-    description: 'Continuous orbital free fall. Spacecraft and contents accelerate together toward Earth at 8.9 m/s², canceling normal contact force (N = 0).',
+    relativeG: "10⁻⁶ g",
+    color: "#42D9F5",
+    description:
+      "Continuous orbital free fall. Spacecraft and contents accelerate together toward Earth at 8.9 m/s², canceling normal contact force (N = 0).",
   },
   {
-    id: 'moon',
-    name: 'Lunar Surface',
+    id: "moon",
+    name: "Lunar Surface",
     gValue: 1.62,
-    relativeG: '0.166 g',
-    color: '#94A3B8',
-    description: 'One-sixth of Earth gravity. Objects fall slowly, allowing high-bounding human locomotion and low floor impact energy.',
+    relativeG: "0.166 g",
+    color: "#94A3B8",
+    description:
+      "One-sixth of Earth gravity. Objects fall slowly, allowing high-bounding human locomotion and low floor impact energy.",
   },
   {
-    id: 'mars',
-    name: 'Martian Surface',
+    id: "mars",
+    name: "Martian Surface",
     gValue: 3.72,
-    relativeG: '0.376 g',
-    color: '#F5B942',
-    description: 'Roughly 38% of Earth gravity. Sufficient to settle fluids and loose dust, easing atmospheric convection.',
+    relativeG: "0.376 g",
+    color: "#F5B942",
+    description:
+      "Roughly 38% of Earth gravity. Sufficient to settle fluids and loose dust, easing atmospheric convection.",
   },
   {
-    id: 'earth',
-    name: 'Earth (Sea Level)',
+    id: "earth",
+    name: "Earth (Sea Level)",
     gValue: 9.81,
-    relativeG: '1.0 g',
-    color: '#10B981',
-    description: 'Standard 1 g terrestrial baseline. Objects rapidly drop to the floor deck and remain firmly grounded.',
+    relativeG: "1.0 g",
+    color: "#10B981",
+    description:
+      "Standard 1 g terrestrial baseline. Objects rapidly drop to the floor deck and remain firmly grounded.",
   },
 ];
 
@@ -55,7 +67,12 @@ function SpacecraftCabin() {
       {/* Outer Hull Cylindrical Section */}
       <mesh position={[0, 0, 0]} rotation={[Math.PI / 2, 0, 0]}>
         <cylinderGeometry args={[2.5, 2.5, 4.5, 32, 1, true]} />
-        <meshStandardMaterial color="#0F172A" side={THREE.BackSide} roughness={0.7} metalness={0.4} />
+        <meshStandardMaterial
+          color="#0F172A"
+          side={THREE.BackSide}
+          roughness={0.7}
+          metalness={0.4}
+        />
       </mesh>
 
       {/* Cabin Deck Floor */}
@@ -74,7 +91,11 @@ function SpacecraftCabin() {
       <group position={[0, 0.2, -2.2]}>
         <mesh>
           <ringGeometry args={[0.9, 1.15, 32]} />
-          <meshStandardMaterial color="#475569" metalness={0.8} roughness={0.2} />
+          <meshStandardMaterial
+            color="#475569"
+            metalness={0.8}
+            roughness={0.2}
+          />
         </mesh>
         {/* Glass looking out */}
         <mesh>
@@ -91,7 +112,11 @@ function SpacecraftCabin() {
       {/* Exterior View of Earth through Cupola */}
       <mesh position={[0, 0.2, -5]}>
         <sphereGeometry args={[1.5, 32, 32]} />
-        <meshStandardMaterial color="#1D4ED8" emissive="#0C4A6E" emissiveIntensity={0.4} />
+        <meshStandardMaterial
+          color="#1D4ED8"
+          emissive="#0C4A6E"
+          emissiveIntensity={0.4}
+        />
       </mesh>
     </group>
   );
@@ -100,14 +125,21 @@ function SpacecraftCabin() {
 // Floating Items with Simulated Physics & Gravity
 interface FloatingObjectProps {
   initialPos: [number, number, number];
-  type: 'wrench' | 'tablet' | 'water' | 'canister';
+  type: "wrench" | "tablet" | "water" | "canister";
   color: string;
   scale?: number;
   isPaused: boolean;
   gravity: number; // m/s^2
 }
 
-function FloatingObject({ initialPos, type, color, scale = 1, isPaused, gravity }: FloatingObjectProps) {
+function FloatingObject({
+  initialPos,
+  type,
+  color,
+  scale = 1,
+  isPaused,
+  gravity,
+}: FloatingObjectProps) {
   const meshRef = useRef<THREE.Group>(null!);
   const pos = useRef<THREE.Vector3>(new THREE.Vector3(...initialPos));
   const velocity = useRef<THREE.Vector3>(new THREE.Vector3(0, 0, 0));
@@ -127,7 +159,7 @@ function FloatingObject({ initialPos, type, color, scale = 1, isPaused, gravity 
       meshRef.current.position.set(
         initialPos[0] + driftX,
         initialPos[1] + driftY,
-        initialPos[2] + driftZ
+        initialPos[2] + driftZ,
       );
 
       meshRef.current.rotation.x += delta * 0.3;
@@ -152,7 +184,12 @@ function FloatingObject({ initialPos, type, color, scale = 1, isPaused, gravity 
       meshRef.current.position.copy(pos.current);
       // Gentle damping rotation when grounded
       if (pos.current.y <= floorY + 0.05) {
-        meshRef.current.rotation.x = THREE.MathUtils.damp(meshRef.current.rotation.x, 0, 4, delta);
+        meshRef.current.rotation.x = THREE.MathUtils.damp(
+          meshRef.current.rotation.x,
+          0,
+          4,
+          delta,
+        );
       } else {
         meshRef.current.rotation.x += delta * 0.5;
         meshRef.current.rotation.y += delta * 0.3;
@@ -162,33 +199,49 @@ function FloatingObject({ initialPos, type, color, scale = 1, isPaused, gravity 
 
   return (
     <group ref={meshRef} position={initialPos} scale={scale}>
-      {type === 'wrench' && (
+      {type === "wrench" && (
         <group>
           <mesh>
             <boxGeometry args={[0.08, 0.65, 0.03]} />
-            <meshStandardMaterial color={color} metalness={0.9} roughness={0.2} />
+            <meshStandardMaterial
+              color={color}
+              metalness={0.9}
+              roughness={0.2}
+            />
           </mesh>
           <mesh position={[0, 0.32, 0]}>
             <cylinderGeometry args={[0.1, 0.1, 0.04, 16]} />
-            <meshStandardMaterial color="#94A3B8" metalness={0.8} roughness={0.3} />
+            <meshStandardMaterial
+              color="#94A3B8"
+              metalness={0.8}
+              roughness={0.3}
+            />
           </mesh>
         </group>
       )}
 
-      {type === 'tablet' && (
+      {type === "tablet" && (
         <group>
           <mesh>
             <boxGeometry args={[0.38, 0.5, 0.03]} />
-            <meshStandardMaterial color="#0F172A" metalness={0.5} roughness={0.3} />
+            <meshStandardMaterial
+              color="#0F172A"
+              metalness={0.5}
+              roughness={0.3}
+            />
           </mesh>
           <mesh position={[0, 0, 0.02]}>
             <planeGeometry args={[0.34, 0.44]} />
-            <meshStandardMaterial color="#42D9F5" emissive="#0369A1" emissiveIntensity={0.6} />
+            <meshStandardMaterial
+              color="#42D9F5"
+              emissive="#0369A1"
+              emissiveIntensity={0.6}
+            />
           </mesh>
         </group>
       )}
 
-      {type === 'water' && (
+      {type === "water" && (
         <mesh>
           <sphereGeometry args={[0.22, 32, 32]} />
           <meshStandardMaterial
@@ -201,15 +254,23 @@ function FloatingObject({ initialPos, type, color, scale = 1, isPaused, gravity 
         </mesh>
       )}
 
-      {type === 'canister' && (
+      {type === "canister" && (
         <group>
           <mesh>
             <cylinderGeometry args={[0.14, 0.14, 0.48, 24]} />
-            <meshStandardMaterial color="#CBD5E1" metalness={0.85} roughness={0.25} />
+            <meshStandardMaterial
+              color="#CBD5E1"
+              metalness={0.85}
+              roughness={0.25}
+            />
           </mesh>
           <mesh position={[0, 0.25, 0]}>
             <cylinderGeometry args={[0.08, 0.08, 0.06, 16]} />
-            <meshStandardMaterial color="#F5B942" metalness={0.5} roughness={0.3} />
+            <meshStandardMaterial
+              color="#F5B942"
+              metalness={0.5}
+              roughness={0.3}
+            />
           </mesh>
         </group>
       )}
@@ -218,11 +279,13 @@ function FloatingObject({ initialPos, type, color, scale = 1, isPaused, gravity 
 }
 
 export const MicrogravityDemo3D: React.FC = () => {
-  const [selectedGravityId, setSelectedGravityId] = useState<string>('microgravity');
+  const [selectedGravityId, setSelectedGravityId] =
+    useState<string>("microgravity");
   const [isPaused, setIsPaused] = useState<boolean>(false);
   const [resetKey, setResetKey] = useState<number>(0);
 
-  const activeMode = GRAVITY_MODES.find((m) => m.id === selectedGravityId) || GRAVITY_MODES[0];
+  const activeMode =
+    GRAVITY_MODES.find((m) => m.id === selectedGravityId) || GRAVITY_MODES[0];
 
   const handleReset = () => {
     setResetKey((prev) => prev + 1);
@@ -245,16 +308,20 @@ export const MicrogravityDemo3D: React.FC = () => {
                 onClick={() => setSelectedGravityId(mode.id)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all duration-200 flex items-center gap-2 ${
                   isSelected
-                    ? 'bg-[#42D9F5]/20 text-[#42D9F5] border border-[#42D9F5] shadow-[0_0_12px_rgba(66,217,245,0.25)]'
-                    : 'bg-[#111E32]/60 text-[#94A3B8] border border-[#1E2E4A] hover:bg-[#111E32] hover:text-white'
+                    ? "bg-[#42D9F5]/20 text-[#42D9F5] border border-[#42D9F5] shadow-[0_0_12px_rgba(66,217,245,0.25)]"
+                    : "bg-[#111E32]/60 text-[#94A3B8] border border-[#1E2E4A] hover:bg-[#111E32] hover:text-white"
                 }`}
               >
                 <span
                   className="w-2 h-2 rounded-full"
-                  style={{ backgroundColor: isSelected ? mode.color : '#64748B' }}
+                  style={{
+                    backgroundColor: isSelected ? mode.color : "#64748B",
+                  }}
                 />
                 <span>{mode.name}</span>
-                <span className="text-[10px] opacity-70">({mode.relativeG})</span>
+                <span className="text-[10px] opacity-70">
+                  ({mode.relativeG})
+                </span>
               </button>
             );
           })}
@@ -266,8 +333,12 @@ export const MicrogravityDemo3D: React.FC = () => {
             onClick={() => setIsPaused(!isPaused)}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-[#111E32] border border-[#1E2E4A] text-white hover:border-[#42D9F5] transition-colors"
           >
-            {isPaused ? <Play className="w-3.5 h-3.5 text-[#10B981]" /> : <Pause className="w-3.5 h-3.5 text-[#F5B942]" />}
-            <span>{isPaused ? 'RESUME' : 'PAUSE'}</span>
+            {isPaused ? (
+              <Play className="w-3.5 h-3.5 text-[#10B981]" />
+            ) : (
+              <Pause className="w-3.5 h-3.5 text-[#F5B942]" />
+            )}
+            <span>{isPaused ? "RESUME" : "PAUSE"}</span>
           </button>
           <button
             onClick={handleReset}
@@ -283,12 +354,33 @@ export const MicrogravityDemo3D: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* 3D Canvas Viewport (7 cols) */}
         <div className="lg:col-span-7 h-[540px] lg:h-[580px] rounded-xl relative border border-[#1E2E4A] bg-[#070D1A] overflow-hidden shadow-2xl">
-          <Suspense fallback={<div className="w-full h-full flex items-center justify-center text-[#42D9F5] font-mono text-xs">CALCULATING ACCELERATION VECTORS...</div>}>
+          <Suspense
+            fallback={
+              <div className="w-full h-full flex items-center justify-center text-[#42D9F5] font-mono text-xs">
+                CALCULATING ACCELERATION VECTORS...
+              </div>
+            }
+          >
             <Canvas key={resetKey} camera={{ position: [0, 0, 3.8], fov: 50 }}>
               <ambientLight intensity={0.5} />
-              <pointLight position={[0, 1.8, 0]} intensity={2.0} color="#FFFFFF" />
-              <directionalLight position={[0, 0, -3]} intensity={0.6} color="#42D9F5" />
-              <Stars radius={40} depth={20} count={1000} factor={3} saturation={0.5} fade />
+              <pointLight
+                position={[0, 1.8, 0]}
+                intensity={2.0}
+                color="#FFFFFF"
+              />
+              <directionalLight
+                position={[0, 0, -3]}
+                intensity={0.6}
+                color="#42D9F5"
+              />
+              <Stars
+                radius={40}
+                depth={20}
+                count={1000}
+                factor={3}
+                saturation={0.5}
+                fade
+              />
 
               <SpacecraftCabin />
 
@@ -342,7 +434,9 @@ export const MicrogravityDemo3D: React.FC = () => {
               className="w-2 h-2 rounded-full animate-ping"
               style={{ backgroundColor: activeMode.color }}
             />
-            <span className="text-white font-semibold">g = {activeMode.gValue.toFixed(2)} m/s²</span>
+            <span className="text-white font-semibold">
+              g = {activeMode.gValue.toFixed(2)} m/s²
+            </span>
             <span className="text-[#94A3B8]">({activeMode.relativeG})</span>
           </div>
 
@@ -361,7 +455,7 @@ export const MicrogravityDemo3D: React.FC = () => {
               <span
                 className="px-2 py-0.5 rounded text-[10px] font-mono font-bold border"
                 style={{
-                  backgroundColor: '#111E32',
+                  backgroundColor: "#111E32",
                   borderColor: activeMode.color,
                   color: activeMode.color,
                 }}
@@ -385,11 +479,13 @@ export const MicrogravityDemo3D: React.FC = () => {
               </div>
               <div className="flex items-center justify-between text-[#E2E8F0] border-b border-[#1E2E4A] pb-1.5">
                 <span>Free Fall Condition:</span>
-                <span className="text-[#F5B942] font-bold">a = g  ⟹  N = 0</span>
+                <span className="text-[#F5B942] font-bold">a = g ⟹ N = 0</span>
               </div>
               <div className="flex items-center justify-between text-[#E2E8F0]">
                 <span>Earth Gravity at 400 km:</span>
-                <span className="text-[#10B981] font-bold">~8.9 m/s² (89% of 1g)</span>
+                <span className="text-[#10B981] font-bold">
+                  ~8.9 m/s² (89% of 1g)
+                </span>
               </div>
             </div>
 
@@ -400,7 +496,11 @@ export const MicrogravityDemo3D: React.FC = () => {
                 Educational Takeaway for Trainees:
               </h4>
               <p className="leading-relaxed">
-                "Zero gravity" is a scientific misnomer. Gravity does not shut off in space. The ISS, astronauts, and inside objects are in permanent free fall toward Earth, but because the station moves sideways at 27,600 km/h, the Earth's surface curves away at the same rate.
+                "Zero gravity" is a scientific misnomer. Gravity does not shut
+                off in space. The ISS, astronauts, and inside objects are in
+                permanent free fall toward Earth, but because the station moves
+                sideways at 27,600 km/h, the Earth's surface curves away at the
+                same rate.
               </p>
             </div>
           </div>
