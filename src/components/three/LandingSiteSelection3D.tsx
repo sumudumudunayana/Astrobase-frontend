@@ -1,7 +1,7 @@
-import React, { useState, useRef, Suspense } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, Stars, Text } from '@react-three/drei';
-import * as THREE from 'three';
+import React, { useState, useRef, Suspense } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
+import { OrbitControls, Stars, Text } from "@react-three/drei";
+import * as THREE from "three";
 import {
   RotateCcw,
   Globe2,
@@ -15,12 +15,12 @@ import {
   Sun,
   Radio,
   Sparkles,
-} from 'lucide-react';
+} from "lucide-react";
 
 interface CandidateSite {
   id: string;
   name: string;
-  targetBody: 'Moon' | 'Mars';
+  targetBody: "Moon" | "Mars";
   position: [number, number, number]; // 3D coordinates on sphere
   slopeDeg: number;
   boulderDensityPct: number;
@@ -33,9 +33,9 @@ interface CandidateSite {
 const CANDIDATE_SITES: CandidateSite[] = [
   // Moon Artemis Candidates
   {
-    id: 'shackleton_rim',
-    name: 'Shackleton Crater Connecting Rim',
-    targetBody: 'Moon',
+    id: "shackleton_rim",
+    name: "Shackleton Crater Connecting Rim",
+    targetBody: "Moon",
     position: [0.1, -1.85, 0.4], // Near lunar south pole
     slopeDeg: 6.8,
     boulderDensityPct: 14,
@@ -43,12 +43,12 @@ const CANDIDATE_SITES: CandidateSite[] = [
     commsVisibilityPct: 88,
     scientificValueScore: 98,
     rationale:
-      'Direct rim access to permanently shadowed cryogenic cold traps containing water ice volatiles. Highly continuous solar illumination.',
+      "Direct rim access to permanently shadowed cryogenic cold traps containing water ice volatiles. Highly continuous solar illumination.",
   },
   {
-    id: 'malapert_mountain',
-    name: 'Malapert Mountain (Massif)',
-    targetBody: 'Moon',
+    id: "malapert_mountain",
+    name: "Malapert Mountain (Massif)",
+    targetBody: "Moon",
     position: [-0.3, -1.8, 0.6],
     slopeDeg: 12.4,
     boulderDensityPct: 22,
@@ -56,12 +56,12 @@ const CANDIDATE_SITES: CandidateSite[] = [
     commsVisibilityPct: 95,
     scientificValueScore: 84,
     rationale:
-      'Elevated peak provides uninterrupted Direct-to-Earth line-of-sight communication relay and panoramic line of sight.',
+      "Elevated peak provides uninterrupted Direct-to-Earth line-of-sight communication relay and panoramic line of sight.",
   },
   {
-    id: 'haworth_crater',
-    name: 'Haworth Crater Ridge',
-    targetBody: 'Moon',
+    id: "haworth_crater",
+    name: "Haworth Crater Ridge",
+    targetBody: "Moon",
     position: [0.4, -1.75, -0.3],
     slopeDeg: 16.2, // Exceeds safe 12 deg landing threshold
     boulderDensityPct: 35,
@@ -69,14 +69,14 @@ const CANDIDATE_SITES: CandidateSite[] = [
     commsVisibilityPct: 70,
     scientificValueScore: 90,
     rationale:
-      'Extremely steep terrain rim. Rich volatile signatures but severe landing hazard for lunar lander stability.',
+      "Extremely steep terrain rim. Rich volatile signatures but severe landing hazard for lunar lander stability.",
   },
 
   // Mars Candidates
   {
-    id: 'jezero_delta',
-    name: 'Jezero Crater Fan Delta',
-    targetBody: 'Mars',
+    id: "jezero_delta",
+    name: "Jezero Crater Fan Delta",
+    targetBody: "Mars",
     position: [1.1, 0.6, 1.4],
     slopeDeg: 4.5,
     boulderDensityPct: 12,
@@ -84,12 +84,12 @@ const CANDIDATE_SITES: CandidateSite[] = [
     commsVisibilityPct: 92,
     scientificValueScore: 99,
     rationale:
-      'Ancient river-lake system with deltaic clay and carbonate deposits optimal for fossilized microbial biosignature discovery.',
+      "Ancient river-lake system with deltaic clay and carbonate deposits optimal for fossilized microbial biosignature discovery.",
   },
   {
-    id: 'gale_crater',
-    name: 'Gale Crater (Mount Sharp Floor)',
-    targetBody: 'Mars',
+    id: "gale_crater",
+    name: "Gale Crater (Mount Sharp Floor)",
+    targetBody: "Mars",
     position: [1.5, -0.4, 1.0],
     slopeDeg: 5.2,
     boulderDensityPct: 16,
@@ -97,12 +97,12 @@ const CANDIDATE_SITES: CandidateSite[] = [
     commsVisibilityPct: 90,
     scientificValueScore: 92,
     rationale:
-      'Thick layered sedimentary strata recording billions of years of climatic transition from aqueous warm to arid freeze.',
+      "Thick layered sedimentary strata recording billions of years of climatic transition from aqueous warm to arid freeze.",
   },
   {
-    id: 'valles_marineris',
-    name: 'Valles Marineris Chasma Floor',
-    targetBody: 'Mars',
+    id: "valles_marineris",
+    name: "Valles Marineris Chasma Floor",
+    targetBody: "Mars",
     position: [-1.4, -0.2, 1.2],
     slopeDeg: 21.0, // High slope danger
     boulderDensityPct: 48,
@@ -110,13 +110,13 @@ const CANDIDATE_SITES: CandidateSite[] = [
     commsVisibilityPct: 60,
     scientificValueScore: 95,
     rationale:
-      'Immense canyon floor exposes deep planetary crust, but catastrophic slope gradients and sheer rock walls preclude safe touchdown.',
+      "Immense canyon floor exposes deep planetary crust, but catastrophic slope gradients and sheer rock walls preclude safe touchdown.",
   },
 ];
 
 // 3D Planetary Globe with Candidate Landing Beacons
 const PlanetaryBodyGlobe: React.FC<{
-  targetBody: 'Moon' | 'Mars';
+  targetBody: "Moon" | "Mars";
   selectedSite: CandidateSite;
   onSelectSite: (site: CandidateSite) => void;
 }> = ({ targetBody, selectedSite, onSelectSite }) => {
@@ -136,7 +136,7 @@ const PlanetaryBodyGlobe: React.FC<{
       <mesh ref={globeRef} receiveShadow castShadow>
         <sphereGeometry args={[1.9, 64, 64]} />
         <meshStandardMaterial
-          color={targetBody === 'Moon' ? '#94a3b8' : '#c2410c'}
+          color={targetBody === "Moon" ? "#94a3b8" : "#c2410c"}
           roughness={0.8}
           metalness={0.1}
         />
@@ -160,7 +160,9 @@ const PlanetaryBodyGlobe: React.FC<{
             <mesh>
               <ringGeometry args={[0.08, 0.16, 24]} />
               <meshBasicMaterial
-                color={isSelected ? '#38bdf8' : isDangerous ? '#ef4444' : '#10b981'}
+                color={
+                  isSelected ? "#38bdf8" : isDangerous ? "#ef4444" : "#10b981"
+                }
                 side={THREE.DoubleSide}
               />
             </mesh>
@@ -169,8 +171,10 @@ const PlanetaryBodyGlobe: React.FC<{
             <mesh position={[0, 0, 0.1]}>
               <sphereGeometry args={[0.06, 12, 12]} />
               <meshStandardMaterial
-                color={isSelected ? '#38bdf8' : isDangerous ? '#f87171' : '#34d399'}
-                emissive={isSelected ? '#0284c7' : '#000000'}
+                color={
+                  isSelected ? "#38bdf8" : isDangerous ? "#f87171" : "#34d399"
+                }
+                emissive={isSelected ? "#0284c7" : "#000000"}
                 emissiveIntensity={0.8}
               />
             </mesh>
@@ -179,10 +183,10 @@ const PlanetaryBodyGlobe: React.FC<{
             <Text
               position={[0, 0.28, 0.1]}
               fontSize={0.1}
-              color={isSelected ? '#38bdf8' : '#ffffff'}
+              color={isSelected ? "#38bdf8" : "#ffffff"}
               anchorX="center"
             >
-              {site.name.split(' (')[0]}
+              {site.name.split(" (")[0]}
             </Text>
           </group>
         );
@@ -192,26 +196,35 @@ const PlanetaryBodyGlobe: React.FC<{
 };
 
 export const LandingSiteSelection3D: React.FC = () => {
-  const [targetBody, setTargetBody] = useState<'Moon' | 'Mars'>('Moon');
-  const [selectedSite, setSelectedSite] = useState<CandidateSite>(CANDIDATE_SITES[0]);
+  const [targetBody, setTargetBody] = useState<"Moon" | "Mars">("Moon");
+  const [selectedSite, setSelectedSite] = useState<CandidateSite>(
+    CANDIDATE_SITES[0],
+  );
 
   // Criteria Weightings for Trade Study
   const [safetyWeight, setSafetyWeight] = useState<number>(50); // 0-100
   const [scienceWeight, setScienceWeight] = useState<number>(50); // 0-100
 
   // Calculate composite landing suitability score (0-100%)
-  const slopeSafetyScore = Math.max(0, 100 - (selectedSite.slopeDeg / 20) * 100);
-  const boulderSafetyScore = Math.max(0, 100 - (selectedSite.boulderDensityPct / 50) * 100);
-  const engineeringSafety = (slopeSafetyScore * 0.6 + boulderSafetyScore * 0.4);
+  const slopeSafetyScore = Math.max(
+    0,
+    100 - (selectedSite.slopeDeg / 20) * 100,
+  );
+  const boulderSafetyScore = Math.max(
+    0,
+    100 - (selectedSite.boulderDensityPct / 50) * 100,
+  );
+  const engineeringSafety = slopeSafetyScore * 0.6 + boulderSafetyScore * 0.4;
 
   const missionOpsScore =
-    (selectedSite.solarIlluminationPct * 0.5 + selectedSite.commsVisibilityPct * 0.5);
+    selectedSite.solarIlluminationPct * 0.5 +
+    selectedSite.commsVisibilityPct * 0.5;
 
   const compositeScore = Math.round(
     (engineeringSafety * (safetyWeight / 100) +
       selectedSite.scientificValueScore * (scienceWeight / 100) +
       missionOpsScore * 0.3) /
-      (safetyWeight / 100 + scienceWeight / 100 + 0.3)
+      (safetyWeight / 100 + scienceWeight / 100 + 0.3),
   );
 
   const isGoForLanding =
@@ -219,7 +232,7 @@ export const LandingSiteSelection3D: React.FC = () => {
     selectedSite.boulderDensityPct <= 30 &&
     compositeScore >= 75;
 
-  const handleBodySwitch = (body: 'Moon' | 'Mars') => {
+  const handleBodySwitch = (body: "Moon" | "Mars") => {
     setTargetBody(body);
     const first = CANDIDATE_SITES.find((s) => s.targetBody === body);
     if (first) setSelectedSite(first);
@@ -241,7 +254,8 @@ export const LandingSiteSelection3D: React.FC = () => {
               </span>
             </h2>
             <p className="text-xs text-[#94a3b8] font-mono">
-              Slope Hazard Contours // DTE Line-of-Sight // Multi-Attribute Trade Matrix
+              Slope Hazard Contours // DTE Line-of-Sight // Multi-Attribute
+              Trade Matrix
             </p>
           </div>
         </div>
@@ -249,21 +263,21 @@ export const LandingSiteSelection3D: React.FC = () => {
         {/* Target Body Selector */}
         <div className="flex items-center gap-1.5 bg-[#050914] p-1 rounded-xl border border-[#1e293b]">
           <button
-            onClick={() => handleBodySwitch('Moon')}
+            onClick={() => handleBodySwitch("Moon")}
             className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-colors ${
-              targetBody === 'Moon'
-                ? 'bg-slate-600 text-white shadow-sm'
-                : 'text-[#94a3b8] hover:text-white'
+              targetBody === "Moon"
+                ? "bg-slate-600 text-white shadow-sm"
+                : "text-[#94a3b8] hover:text-white"
             }`}
           >
             Moon (Artemis Polar)
           </button>
           <button
-            onClick={() => handleBodySwitch('Mars')}
+            onClick={() => handleBodySwitch("Mars")}
             className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-colors ${
-              targetBody === 'Mars'
-                ? 'bg-orange-700 text-white shadow-sm'
-                : 'text-[#94a3b8] hover:text-white'
+              targetBody === "Mars"
+                ? "bg-orange-700 text-white shadow-sm"
+                : "text-[#94a3b8] hover:text-white"
             }`}
           >
             Mars (Equatorial & Delta)
@@ -274,11 +288,22 @@ export const LandingSiteSelection3D: React.FC = () => {
       {/* 3D Globe Canvas */}
       <div className="relative w-full h-[480px] bg-[#030712] cursor-grab active:cursor-grabbing">
         <Canvas camera={{ position: [0, 0, 4.8], fov: 45 }}>
-          <color attach="background" args={['#030712']} />
+          <color attach="background" args={["#030712"]} />
           <ambientLight intensity={0.4} />
           <directionalLight position={[6, 8, 6]} intensity={1.8} castShadow />
-          <directionalLight position={[-8, -4, -4]} intensity={0.3} color="#38bdf8" />
-          <Stars radius={100} depth={50} count={2200} factor={4} saturation={0} fade />
+          <directionalLight
+            position={[-8, -4, -4]}
+            intensity={0.3}
+            color="#38bdf8"
+          />
+          <Stars
+            radius={100}
+            depth={50}
+            count={2200}
+            factor={4}
+            saturation={0}
+            fade
+          />
 
           <Suspense fallback={null}>
             <PlanetaryBodyGlobe
@@ -303,11 +328,11 @@ export const LandingSiteSelection3D: React.FC = () => {
             <span
               className={`font-bold px-2 py-0.5 rounded ${
                 isGoForLanding
-                  ? 'bg-emerald-950 text-emerald-400 border border-emerald-600'
-                  : 'bg-rose-950 text-rose-400 border border-rose-600'
+                  ? "bg-emerald-950 text-emerald-400 border border-emerald-600"
+                  : "bg-rose-950 text-rose-400 border border-rose-600"
               }`}
             >
-              {isGoForLanding ? 'GO FOR TOUCHDOWN' : 'NO-GO / ABORT SITE'}
+              {isGoForLanding ? "GO FOR TOUCHDOWN" : "NO-GO / ABORT SITE"}
             </span>
           </div>
           <div className="flex items-center justify-between text-[11px] text-[#94a3b8]">
@@ -317,7 +342,7 @@ export const LandingSiteSelection3D: React.FC = () => {
           <div className="w-full bg-[#1e293b] h-1.5 rounded-full overflow-hidden">
             <div
               className={`h-full transition-all duration-300 ${
-                compositeScore >= 75 ? 'bg-emerald-400' : 'bg-amber-400'
+                compositeScore >= 75 ? "bg-emerald-400" : "bg-amber-400"
               }`}
               style={{ width: `${compositeScore}%` }}
             />
@@ -334,29 +359,34 @@ export const LandingSiteSelection3D: React.FC = () => {
             Candidate Landing Targets
           </label>
           <div className="space-y-2">
-            {CANDIDATE_SITES.filter((s) => s.targetBody === targetBody).map((site) => (
-              <button
-                key={site.id}
-                onClick={() => setSelectedSite(site)}
-                className={`w-full text-left p-2.5 rounded-xl text-xs font-mono transition-all border ${
-                  selectedSite.id === site.id
-                    ? 'bg-cyan-950/70 border-cyan-500 text-white'
-                    : 'bg-[#0f172a]/60 border-[#1e293b] text-[#94a3b8] hover:border-slate-600 hover:text-white'
-                }`}
-              >
-                <div className="flex items-center justify-between">
-                  <span className="font-semibold text-slate-200">{site.name}</span>
-                  {site.slopeDeg > 12 ? (
-                    <AlertTriangle className="w-3.5 h-3.5 text-rose-400 shrink-0" />
-                  ) : (
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                  )}
-                </div>
-                <div className="text-[10px] text-[#64748b] mt-0.5">
-                  Slope: {site.slopeDeg}° // Sci Score: {site.scientificValueScore}/100
-                </div>
-              </button>
-            ))}
+            {CANDIDATE_SITES.filter((s) => s.targetBody === targetBody).map(
+              (site) => (
+                <button
+                  key={site.id}
+                  onClick={() => setSelectedSite(site)}
+                  className={`w-full text-left p-2.5 rounded-xl text-xs font-mono transition-all border ${
+                    selectedSite.id === site.id
+                      ? "bg-cyan-950/70 border-cyan-500 text-white"
+                      : "bg-[#0f172a]/60 border-[#1e293b] text-[#94a3b8] hover:border-slate-600 hover:text-white"
+                  }`}
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="font-semibold text-slate-200">
+                      {site.name}
+                    </span>
+                    {site.slopeDeg > 12 ? (
+                      <AlertTriangle className="w-3.5 h-3.5 text-rose-400 shrink-0" />
+                    ) : (
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                    )}
+                  </div>
+                  <div className="text-[10px] text-[#64748b] mt-0.5">
+                    Slope: {site.slopeDeg}° // Sci Score:{" "}
+                    {site.scientificValueScore}/100
+                  </div>
+                </button>
+              ),
+            )}
           </div>
         </div>
 
@@ -371,7 +401,9 @@ export const LandingSiteSelection3D: React.FC = () => {
               <span className="text-[#64748b]">Max Terrain Slope:</span>
               <span
                 className={`font-bold ${
-                  selectedSite.slopeDeg > 12 ? 'text-rose-400' : 'text-emerald-400'
+                  selectedSite.slopeDeg > 12
+                    ? "text-rose-400"
+                    : "text-emerald-400"
                 }`}
               >
                 {selectedSite.slopeDeg}° (Max Limit: 12°)
@@ -381,7 +413,9 @@ export const LandingSiteSelection3D: React.FC = () => {
               <span className="text-[#64748b]">Boulder Density:</span>
               <span
                 className={`font-bold ${
-                  selectedSite.boulderDensityPct > 30 ? 'text-rose-400' : 'text-slate-200'
+                  selectedSite.boulderDensityPct > 30
+                    ? "text-rose-400"
+                    : "text-slate-200"
                 }`}
               >
                 {selectedSite.boulderDensityPct}%
@@ -389,11 +423,15 @@ export const LandingSiteSelection3D: React.FC = () => {
             </div>
             <div className="flex justify-between">
               <span className="text-[#64748b]">Solar Illumination:</span>
-              <span className="text-amber-400 font-bold">{selectedSite.solarIlluminationPct}%</span>
+              <span className="text-amber-400 font-bold">
+                {selectedSite.solarIlluminationPct}%
+              </span>
             </div>
             <div className="flex justify-between">
               <span className="text-[#64748b]">Direct-to-Earth Comms:</span>
-              <span className="text-cyan-400 font-bold">{selectedSite.commsVisibilityPct}%</span>
+              <span className="text-cyan-400 font-bold">
+                {selectedSite.commsVisibilityPct}%
+              </span>
             </div>
             <div className="pt-1 border-t border-[#1e293b] text-[11px] text-[#94a3b8]">
               {selectedSite.rationale}
@@ -447,8 +485,9 @@ export const LandingSiteSelection3D: React.FC = () => {
             </div>
 
             <div className="p-2 rounded-lg bg-[#050914] border border-[#1e293b] text-[10px] text-[#64748b]">
-              Aerospace flight safety principle: Regardless of science merit, if slope &gt; 12° or
-              boulders &gt; 30cm, landing gear collapse risk triggers an automatic abort.
+              Aerospace flight safety principle: Regardless of science merit, if
+              slope &gt; 12° or boulders &gt; 30cm, landing gear collapse risk
+              triggers an automatic abort.
             </div>
           </div>
         </div>
