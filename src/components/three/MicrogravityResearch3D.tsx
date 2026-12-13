@@ -1,14 +1,14 @@
-import React, { useRef, useState, Suspense } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, Html } from '@react-three/drei';
-import * as THREE from 'three';
+import React, { useRef, useState, Suspense } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
+import { OrbitControls, Html } from "@react-three/drei";
+import * as THREE from "three";
 
 function MicrogravityComparisonScene({
   gravityG,
   experimentType,
 }: {
   gravityG: number;
-  experimentType: 'FLUID' | 'CRYSTAL' | 'FLAME';
+  experimentType: "FLUID" | "CRYSTAL" | "FLAME";
 }) {
   const earthDroplet = useRef<THREE.Mesh>(null);
   const spaceDroplet = useRef<THREE.Mesh>(null);
@@ -36,7 +36,8 @@ function MicrogravityComparisonScene({
     // Gentle floating motion for space droplet
     if (spaceDroplet.current) {
       spaceDroplet.current.rotation.y += delta * 0.3;
-      spaceDroplet.current.position.y = Math.sin(state.clock.elapsedTime * 1.5) * 0.08;
+      spaceDroplet.current.position.y =
+        Math.sin(state.clock.elapsedTime * 1.5) * 0.08;
     }
   });
 
@@ -58,16 +59,24 @@ function MicrogravityComparisonScene({
           <meshStandardMaterial color="#0f172a" roughness={0.8} />
         </mesh>
 
-        <Html center position={[0, 1.35, 0]} className="pointer-events-none select-none whitespace-nowrap">
+        <Html
+          center
+          position={[0, 1.35, 0]}
+          className="pointer-events-none select-none whitespace-nowrap"
+        >
           <div className="px-2 py-0.5 rounded bg-[#09172a]/90 border border-slate-700 text-[11px] font-mono font-bold text-slate-300">
             EARTH 1.0G CHAMBER
           </div>
         </Html>
 
-        {experimentType === 'FLUID' && (
+        {experimentType === "FLUID" && (
           <group position={[0, -0.6, 0]}>
             {/* Gravity-sagged flattened droplet on surface */}
-            <mesh ref={earthDroplet} position={[0, 0.15, 0]} scale={[1.4, 0.35 * Math.max(0.3, gravityG), 1.4]}>
+            <mesh
+              ref={earthDroplet}
+              position={[0, 0.15, 0]}
+              scale={[1.4, 0.35 * Math.max(0.3, gravityG), 1.4]}
+            >
               <sphereGeometry args={[0.5, 32, 16]} />
               <meshStandardMaterial
                 color="#0284c7"
@@ -88,16 +97,23 @@ function MicrogravityComparisonScene({
             {/* Rising thermal buoyant convection plume particles */}
             <group ref={plumeGroup} position={[0, 0.2, 0]}>
               {Array.from({ length: 8 }).map((_, i) => (
-                <mesh key={i} position={[(Math.sin(i * 1.5) * 0.15), -0.3 + (i * 0.2), 0]}>
+                <mesh
+                  key={i}
+                  position={[Math.sin(i * 1.5) * 0.15, -0.3 + i * 0.2, 0]}
+                >
                   <sphereGeometry args={[0.03, 8, 8]} />
-                  <meshBasicMaterial color="#f59e0b" transparent opacity={0.6} />
+                  <meshBasicMaterial
+                    color="#f59e0b"
+                    transparent
+                    opacity={0.6}
+                  />
                 </mesh>
               ))}
             </group>
           </group>
         )}
 
-        {experimentType === 'CRYSTAL' && (
+        {experimentType === "CRYSTAL" && (
           <group position={[0, -0.8, 0]}>
             {/* Settled disordered micro-crystals on container floor */}
             <group ref={crystalGround}>
@@ -105,7 +121,7 @@ function MicrogravityComparisonScene({
                 <mesh
                   key={i}
                   position={[
-                    (i % 3 - 1) * 0.28,
+                    ((i % 3) - 1) * 0.28,
                     0.08 + (i > 3 ? 0.08 : 0),
                     (Math.floor(i / 3) - 0.5) * 0.28,
                   ]}
@@ -116,7 +132,11 @@ function MicrogravityComparisonScene({
                 </mesh>
               ))}
             </group>
-            <Html center position={[0, -0.25, 0]} className="pointer-events-none select-none whitespace-nowrap">
+            <Html
+              center
+              position={[0, -0.25, 0]}
+              className="pointer-events-none select-none whitespace-nowrap"
+            >
               <div className="text-[10px] font-mono text-rose-400 font-bold bg-rose-950/80 px-2 py-0.5 rounded border border-rose-800">
                 Sedimentation Clump // High Dislocations
               </div>
@@ -124,7 +144,7 @@ function MicrogravityComparisonScene({
           </group>
         )}
 
-        {experimentType === 'FLAME' && (
+        {experimentType === "FLAME" && (
           <group position={[0, -0.4, 0]}>
             {/* Teardrop-shaped buoyant rising flame */}
             <mesh position={[0, 0.2, 0]} scale={[0.5, 1.2, 0.5]}>
@@ -135,7 +155,11 @@ function MicrogravityComparisonScene({
               <sphereGeometry args={[0.12, 16, 16]} />
               <meshBasicMaterial color="#fbbf24" />
             </mesh>
-            <Html center position={[0, -0.3, 0]} className="pointer-events-none select-none whitespace-nowrap">
+            <Html
+              center
+              position={[0, -0.3, 0]}
+              className="pointer-events-none select-none whitespace-nowrap"
+            >
               <div className="text-[10px] font-mono text-amber-300 font-bold bg-amber-950/80 px-2 py-0.5 rounded border border-amber-800">
                 Buoyant Teardrop // Sooting
               </div>
@@ -154,13 +178,17 @@ function MicrogravityComparisonScene({
           <meshStandardMaterial color="#0f172a" roughness={0.8} />
         </mesh>
 
-        <Html center position={[0, 1.35, 0]} className="pointer-events-none select-none whitespace-nowrap">
+        <Html
+          center
+          position={[0, 1.35, 0]}
+          className="pointer-events-none select-none whitespace-nowrap"
+        >
           <div className="px-2 py-0.5 rounded bg-[#09172a]/90 border border-cyan-700 text-[11px] font-mono font-bold text-cyan-300">
             MICROGRAVITY (10^-4 g)
           </div>
         </Html>
 
-        {experimentType === 'FLUID' && (
+        {experimentType === "FLUID" && (
           <group position={[0, 0, 0]}>
             {/* Perfect suspended floating spherical droplet */}
             <mesh ref={spaceDroplet}>
@@ -181,7 +209,11 @@ function MicrogravityComparisonScene({
               <torusGeometry args={[0.62, 0.02, 16, 32]} />
               <meshBasicMaterial color="#22d3ee" transparent opacity={0.7} />
             </mesh>
-            <Html center position={[0, -0.75, 0]} className="pointer-events-none select-none whitespace-nowrap">
+            <Html
+              center
+              position={[0, -0.75, 0]}
+              className="pointer-events-none select-none whitespace-nowrap"
+            >
               <div className="text-[10px] font-mono text-cyan-300 font-bold bg-cyan-950/80 px-2 py-0.5 rounded border border-cyan-800">
                 Spherical Surface Tension Dominance
               </div>
@@ -189,7 +221,7 @@ function MicrogravityComparisonScene({
           </group>
         )}
 
-        {experimentType === 'CRYSTAL' && (
+        {experimentType === "CRYSTAL" && (
           <group position={[0, 0, 0]} ref={crystalSpace}>
             {/* Suspended high-symmetry macromolecular crystal */}
             <mesh>
@@ -209,7 +241,11 @@ function MicrogravityComparisonScene({
               <octahedronGeometry args={[0.58, 1]} />
               <meshBasicMaterial color="#e0f2fe" wireframe />
             </mesh>
-            <Html center position={[0, -0.85, 0]} className="pointer-events-none select-none whitespace-nowrap">
+            <Html
+              center
+              position={[0, -0.85, 0]}
+              className="pointer-events-none select-none whitespace-nowrap"
+            >
               <div className="text-[10px] font-mono text-emerald-300 font-bold bg-emerald-950/80 px-2 py-0.5 rounded border border-emerald-800">
                 Diffusion-Grown Lattice // 1.18 Å Resolution
               </div>
@@ -217,7 +253,7 @@ function MicrogravityComparisonScene({
           </group>
         )}
 
-        {experimentType === 'FLAME' && (
+        {experimentType === "FLAME" && (
           <group position={[0, 0, 0]}>
             {/* Perfectly spherical blue/orange flame with radial diffusion */}
             <mesh>
@@ -228,7 +264,11 @@ function MicrogravityComparisonScene({
               <sphereGeometry args={[0.48, 32, 32]} />
               <meshBasicMaterial color="#f97316" transparent opacity={0.85} />
             </mesh>
-            <Html center position={[0, -0.75, 0]} className="pointer-events-none select-none whitespace-nowrap">
+            <Html
+              center
+              position={[0, -0.75, 0]}
+              className="pointer-events-none select-none whitespace-nowrap"
+            >
               <div className="text-[10px] font-mono text-cyan-300 font-bold bg-cyan-950/80 px-2 py-0.5 rounded border border-cyan-800">
                 Soot-Free Spherical Diffusion Flame
               </div>
@@ -242,7 +282,9 @@ function MicrogravityComparisonScene({
 
 export const MicrogravityResearch3D: React.FC = () => {
   const [gravityG, setGravityG] = useState<number>(0.0001);
-  const [experimentType, setExperimentType] = useState<'FLUID' | 'CRYSTAL' | 'FLAME'>('FLUID');
+  const [experimentType, setExperimentType] = useState<
+    "FLUID" | "CRYSTAL" | "FLAME"
+  >("FLUID");
 
   return (
     <div className="w-full rounded-2xl bg-[#050b14] border border-cyan-800/40 p-4 space-y-4 select-none">
@@ -264,7 +306,10 @@ export const MicrogravityResearch3D: React.FC = () => {
 
         <div className="flex items-center gap-2 text-xs font-mono">
           <span className="px-2.5 py-1 rounded bg-[#0b1526] text-cyan-300 border border-cyan-800/60">
-            Bo Number: {gravityG < 0.05 ? '< 0.001 (Capillary Dominated)' : '14.8 (Gravity Dominated)'}
+            Bo Number:{" "}
+            {gravityG < 0.05
+              ? "< 0.001 (Capillary Dominated)"
+              : "14.8 (Gravity Dominated)"}
           </span>
         </div>
       </div>
@@ -273,12 +318,28 @@ export const MicrogravityResearch3D: React.FC = () => {
       <div className="relative w-full h-[400px] md:h-[480px] rounded-xl bg-gradient-to-b from-[#020610] to-[#07111f] border border-slate-800 overflow-hidden">
         <Canvas camera={{ position: [0, 0.2, 4.6], fov: 48 }}>
           <ambientLight intensity={0.7} />
-          <directionalLight position={[4, 6, 4]} intensity={1.5} color="#bae6fd" />
-          <directionalLight position={[-4, 6, 4]} intensity={1.0} color="#fed7aa" />
+          <directionalLight
+            position={[4, 6, 4]}
+            intensity={1.5}
+            color="#bae6fd"
+          />
+          <directionalLight
+            position={[-4, 6, 4]}
+            intensity={1.0}
+            color="#fed7aa"
+          />
           <Suspense fallback={null}>
-            <MicrogravityComparisonScene gravityG={gravityG} experimentType={experimentType} />
+            <MicrogravityComparisonScene
+              gravityG={gravityG}
+              experimentType={experimentType}
+            />
           </Suspense>
-          <OrbitControls enablePan={true} enableZoom={true} minDistance={2.5} maxDistance={7.5} />
+          <OrbitControls
+            enablePan={true}
+            enableZoom={true}
+            minDistance={2.5}
+            maxDistance={7.5}
+          />
         </Canvas>
 
         {/* Real-time comparison HUD */}
@@ -286,9 +347,30 @@ export const MicrogravityResearch3D: React.FC = () => {
           <div className="text-[10px] text-cyan-400 font-bold uppercase tracking-wider">
             SCIENTIFIC TELEMETRY
           </div>
-          <div>Gravity Setting: <span className="text-white font-bold">{gravityG} g</span></div>
-          <div>Convection: <span className={gravityG < 0.05 ? 'text-emerald-400' : 'text-amber-400'}>{gravityG < 0.05 ? 'Suppressed (Pure Diffusion)' : 'Turbulent Natural Plumes'}</span></div>
-          <div>Diffraction Limit: <span className="text-cyan-300">{gravityG < 0.05 ? '1.18 Å (Sub-Atomic)' : '1.82 Å (Lattice Strain)'}</span></div>
+          <div>
+            Gravity Setting:{" "}
+            <span className="text-white font-bold">{gravityG} g</span>
+          </div>
+          <div>
+            Convection:{" "}
+            <span
+              className={
+                gravityG < 0.05 ? "text-emerald-400" : "text-amber-400"
+              }
+            >
+              {gravityG < 0.05
+                ? "Suppressed (Pure Diffusion)"
+                : "Turbulent Natural Plumes"}
+            </span>
+          </div>
+          <div>
+            Diffraction Limit:{" "}
+            <span className="text-cyan-300">
+              {gravityG < 0.05
+                ? "1.18 Å (Sub-Atomic)"
+                : "1.82 Å (Lattice Strain)"}
+            </span>
+          </div>
         </div>
 
         <div className="absolute bottom-3 left-3 text-[10px] font-mono text-slate-400 bg-black/60 px-2.5 py-1 rounded border border-slate-800">
@@ -305,31 +387,31 @@ export const MicrogravityResearch3D: React.FC = () => {
           </span>
           <div className="grid grid-cols-3 gap-2">
             <button
-              onClick={() => setExperimentType('FLUID')}
+              onClick={() => setExperimentType("FLUID")}
               className={`py-2 px-3 rounded text-xs font-mono font-semibold transition-all ${
-                experimentType === 'FLUID'
-                  ? 'bg-cyan-600 text-white shadow-md shadow-cyan-900/40'
-                  : 'bg-[#0f1b2d] text-slate-300 hover:bg-[#16253c]'
+                experimentType === "FLUID"
+                  ? "bg-cyan-600 text-white shadow-md shadow-cyan-900/40"
+                  : "bg-[#0f1b2d] text-slate-300 hover:bg-[#16253c]"
               }`}
             >
               Fluid Droplet
             </button>
             <button
-              onClick={() => setExperimentType('CRYSTAL')}
+              onClick={() => setExperimentType("CRYSTAL")}
               className={`py-2 px-3 rounded text-xs font-mono font-semibold transition-all ${
-                experimentType === 'CRYSTAL'
-                  ? 'bg-cyan-600 text-white shadow-md shadow-cyan-900/40'
-                  : 'bg-[#0f1b2d] text-slate-300 hover:bg-[#16253c]'
+                experimentType === "CRYSTAL"
+                  ? "bg-cyan-600 text-white shadow-md shadow-cyan-900/40"
+                  : "bg-[#0f1b2d] text-slate-300 hover:bg-[#16253c]"
               }`}
             >
               Crystal Lattice
             </button>
             <button
-              onClick={() => setExperimentType('FLAME')}
+              onClick={() => setExperimentType("FLAME")}
               className={`py-2 px-3 rounded text-xs font-mono font-semibold transition-all ${
-                experimentType === 'FLAME'
-                  ? 'bg-cyan-600 text-white shadow-md shadow-cyan-900/40'
-                  : 'bg-[#0f1b2d] text-slate-300 hover:bg-[#16253c]'
+                experimentType === "FLAME"
+                  ? "bg-cyan-600 text-white shadow-md shadow-cyan-900/40"
+                  : "bg-[#0f1b2d] text-slate-300 hover:bg-[#16253c]"
               }`}
             >
               Combustion Sphere
@@ -343,13 +425,17 @@ export const MicrogravityResearch3D: React.FC = () => {
             <span className="text-xs font-mono text-amber-400 font-semibold uppercase">
               Chamber Gravitational Vector
             </span>
-            <span className="text-xs font-mono font-bold text-white">{gravityG} g</span>
+            <span className="text-xs font-mono font-bold text-white">
+              {gravityG} g
+            </span>
           </div>
           <div className="grid grid-cols-4 gap-2">
             <button
               onClick={() => setGravityG(1.0)}
               className={`py-2 px-2 rounded text-xs font-mono font-semibold transition-all ${
-                gravityG === 1.0 ? 'bg-amber-600 text-white' : 'bg-[#0f1b2d] text-slate-300'
+                gravityG === 1.0
+                  ? "bg-amber-600 text-white"
+                  : "bg-[#0f1b2d] text-slate-300"
               }`}
             >
               Earth (1.0g)
@@ -357,7 +443,9 @@ export const MicrogravityResearch3D: React.FC = () => {
             <button
               onClick={() => setGravityG(0.38)}
               className={`py-2 px-2 rounded text-xs font-mono font-semibold transition-all ${
-                gravityG === 0.38 ? 'bg-amber-600 text-white' : 'bg-[#0f1b2d] text-slate-300'
+                gravityG === 0.38
+                  ? "bg-amber-600 text-white"
+                  : "bg-[#0f1b2d] text-slate-300"
               }`}
             >
               Mars (0.38g)
@@ -365,7 +453,9 @@ export const MicrogravityResearch3D: React.FC = () => {
             <button
               onClick={() => setGravityG(0.166)}
               className={`py-2 px-2 rounded text-xs font-mono font-semibold transition-all ${
-                gravityG === 0.166 ? 'bg-amber-600 text-white' : 'bg-[#0f1b2d] text-slate-300'
+                gravityG === 0.166
+                  ? "bg-amber-600 text-white"
+                  : "bg-[#0f1b2d] text-slate-300"
               }`}
             >
               Moon (0.166g)
@@ -373,7 +463,9 @@ export const MicrogravityResearch3D: React.FC = () => {
             <button
               onClick={() => setGravityG(0.0001)}
               className={`py-2 px-2 rounded text-xs font-mono font-semibold transition-all ${
-                gravityG === 0.0001 ? 'bg-cyan-600 text-white' : 'bg-[#0f1b2d] text-slate-300'
+                gravityG === 0.0001
+                  ? "bg-cyan-600 text-white"
+                  : "bg-[#0f1b2d] text-slate-300"
               }`}
             >
               ISS (10^-4g)
