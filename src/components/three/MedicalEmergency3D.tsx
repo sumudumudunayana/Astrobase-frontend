@@ -1,7 +1,7 @@
-import React, { useState, useRef, Suspense } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, Stars } from '@react-three/drei';
-import * as THREE from 'three';
+import React, { useState, useRef, Suspense } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
+import { OrbitControls, Stars } from "@react-three/drei";
+import * as THREE from "three";
 import {
   RotateCcw,
   HeartPulse,
@@ -11,7 +11,7 @@ import {
   Layers,
   Droplet,
   CheckCircle,
-} from 'lucide-react';
+} from "lucide-react";
 
 interface MedicalHotspot {
   id: string;
@@ -23,36 +23,39 @@ interface MedicalHotspot {
 
 const HOTSPOTS: MedicalHotspot[] = [
   {
-    id: 'mask',
-    title: 'High-Flow 100% O2 Aviator Mask',
+    id: "mask",
+    title: "High-Flow 100% O2 Aviator Mask",
     position: [0.3, 0.75, 0.2],
-    description: 'Demand-valve mask delivering positive-pressure 100% pure oxygen at 15 L/min to create an alveolar nitrogen gradient and wash dissolved nitrogen microbubbles from tissue.',
+    description:
+      "Demand-valve mask delivering positive-pressure 100% pure oxygen at 15 L/min to create an alveolar nitrogen gradient and wash dissolved nitrogen microbubbles from tissue.",
     specs: {
-      'Oxygen Fraction': '100% Normobaric O2',
-      'Delivery Rate': '15 Liters / minute continuous',
-      'Clinical Purpose': 'Nitrogen desaturation & bubble resorption',
+      "Oxygen Fraction": "100% Normobaric O2",
+      "Delivery Rate": "15 Liters / minute continuous",
+      "Clinical Purpose": "Nitrogen desaturation & bubble resorption",
     },
   },
   {
-    id: 'dcs_joint',
-    title: 'Type II DCS Joint Microbubble Nodule',
+    id: "dcs_joint",
+    title: "Type II DCS Joint Microbubble Nodule",
     position: [0.75, 0.3, 0.15],
-    description: 'Supersaturated nitrogen bubble formation in synovial fluids and periarticular tissues of right shoulder and elbow following prolonged 29.6 kPa spacewalk.',
+    description:
+      "Supersaturated nitrogen bubble formation in synovial fluids and periarticular tissues of right shoulder and elbow following prolonged 29.6 kPa spacewalk.",
     specs: {
-      'Symptom Severity': 'Type II Musculoskeletal / Neurological',
-      'Mottling': 'Cutis marmorata on right arm',
-      'Primary Hazard': 'Venous gas embolism (VGE) escalation',
+      "Symptom Severity": "Type II Musculoskeletal / Neurological",
+      Mottling: "Cutis marmorata on right arm",
+      "Primary Hazard": "Venous gas embolism (VGE) escalation",
     },
   },
   {
-    id: 'telemedicine',
-    title: 'Flight Surgeon Telemedicine Terminal',
+    id: "telemedicine",
+    title: "Flight Surgeon Telemedicine Terminal",
     position: [-0.9, 0.6, 0.3],
-    description: 'Encrypted Space-to-Ground Medical Loop (SG-Med) streaming real-time 12-lead ECG, pulse oximetry, and high-definition video to NASA Flight Surgeons.',
+    description:
+      "Encrypted Space-to-Ground Medical Loop (SG-Med) streaming real-time 12-lead ECG, pulse oximetry, and high-definition video to NASA Flight Surgeons.",
     specs: {
-      'Bandwidth': 'Dedicated Ku-band medical channel',
-      'Telemetry': 'ECG, SpO2, NIBP, core body temp',
-      'Command Authority': 'Flight Surgeon directs pharmaceutical protocol',
+      Bandwidth: "Dedicated Ku-band medical channel",
+      Telemetry: "ECG, SpO2, NIBP, core body temp",
+      "Command Authority": "Flight Surgeon directs pharmaceutical protocol",
     },
   },
 ];
@@ -129,8 +132,8 @@ function MedicalSickbayAssembly({
         >
           <boxGeometry args={[0.6, 0.1, 0.1]} />
           <meshStandardMaterial
-            color={hyperbaricActive ? '#E2E8F0' : '#FCA5A5'}
-            emissive={hyperbaricActive ? '#000000' : '#EF4444'}
+            color={hyperbaricActive ? "#E2E8F0" : "#FCA5A5"}
+            emissive={hyperbaricActive ? "#000000" : "#EF4444"}
             emissiveIntensity={0.6}
           />
         </mesh>
@@ -148,7 +151,10 @@ function MedicalSickbayAssembly({
       </group>
 
       {/* Telemedicine Monitor Screen (Top Left) */}
-      <group position={[-0.9, 0.6, 0.2]} onClick={() => onSelectHotspot(HOTSPOTS[2])}>
+      <group
+        position={[-0.9, 0.6, 0.2]}
+        onClick={() => onSelectHotspot(HOTSPOTS[2])}
+      >
         <mesh>
           <boxGeometry args={[0.7, 0.5, 0.08]} />
           <meshStandardMaterial color="#1E293B" metalness={0.8} />
@@ -156,7 +162,9 @@ function MedicalSickbayAssembly({
         {/* Screen Display */}
         <mesh position={[0, 0, 0.045]}>
           <planeGeometry args={[0.64, 0.44]} />
-          <meshBasicMaterial color={telemedicineActive ? '#0369A1' : '#334155'} />
+          <meshBasicMaterial
+            color={telemedicineActive ? "#0369A1" : "#334155"}
+          />
         </mesh>
       </group>
 
@@ -193,12 +201,16 @@ function MedicalSickbayAssembly({
       {HOTSPOTS.map((h) => {
         const isSelected = selectedHotspot?.id === h.id;
         return (
-          <group key={h.id} position={h.position} onClick={() => onSelectHotspot(h)}>
+          <group
+            key={h.id}
+            position={h.position}
+            onClick={() => onSelectHotspot(h)}
+          >
             <mesh>
               <sphereGeometry args={[isSelected ? 0.08 : 0.05, 16, 16]} />
               <meshStandardMaterial
-                color={isSelected ? '#38BDF8' : '#F59E0B'}
-                emissive={isSelected ? '#0284C7' : '#B45309'}
+                color={isSelected ? "#38BDF8" : "#F59E0B"}
+                emissive={isSelected ? "#0284C7" : "#B45309"}
                 emissiveIntensity={0.8}
               />
             </mesh>
@@ -215,7 +227,9 @@ export const MedicalEmergency3D: React.FC = () => {
   const [telemedicineActive, setTelemedicineActive] = useState(false);
   const [ivAdministered, setIvAdministered] = useState(false);
   const [hyperbaricActive, setHyperbaricActive] = useState(false);
-  const [selectedHotspot, setSelectedHotspot] = useState<MedicalHotspot | null>(HOTSPOTS[0]);
+  const [selectedHotspot, setSelectedHotspot] = useState<MedicalHotspot | null>(
+    HOTSPOTS[0],
+  );
 
   // Derived Telemetry
   const heartRateBpm = hyperbaricActive ? 76 : o2Administered ? 94 : 118;
@@ -260,36 +274,38 @@ export const MedicalEmergency3D: React.FC = () => {
             onClick={() => setRestrained(!restrained)}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all ${
               restrained
-                ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40'
-                : 'bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700'
+                ? "bg-cyan-500/20 text-cyan-300 border border-cyan-500/40"
+                : "bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700"
             }`}
           >
             <Shield className="w-3.5 h-3.5" />
-            {restrained ? 'PATIENT RESTRAINED' : 'SECURE RESTRAINTS'}
+            {restrained ? "PATIENT RESTRAINED" : "SECURE RESTRAINTS"}
           </button>
 
           <button
             onClick={() => setO2Administered(!o2Administered)}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all ${
               o2Administered
-                ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shadow-[0_0_10px_rgba(16,185,129,0.2)]'
-                : 'bg-rose-500/20 text-rose-300 border border-rose-500/40 hover:bg-rose-500/30 animate-bounce'
+                ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shadow-[0_0_10px_rgba(16,185,129,0.2)]"
+                : "bg-rose-500/20 text-rose-300 border border-rose-500/40 hover:bg-rose-500/30 animate-bounce"
             }`}
           >
             <Activity className="w-3.5 h-3.5" />
-            {o2Administered ? '100% O2 MASK ON' : 'ADMINISTER 100% O2'}
+            {o2Administered ? "100% O2 MASK ON" : "ADMINISTER 100% O2"}
           </button>
 
           <button
             onClick={() => setTelemedicineActive(!telemedicineActive)}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all ${
               telemedicineActive
-                ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40'
-                : 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 hover:bg-indigo-500/30'
+                ? "bg-cyan-500/20 text-cyan-300 border border-cyan-500/40"
+                : "bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 hover:bg-indigo-500/30"
             }`}
           >
             <Video className="w-3.5 h-3.5" />
-            {telemedicineActive ? 'FLIGHT SURGEON CONNECTED' : 'TELEMEDICINE LINK'}
+            {telemedicineActive
+              ? "FLIGHT SURGEON CONNECTED"
+              : "TELEMEDICINE LINK"}
           </button>
 
           <button
@@ -297,14 +313,16 @@ export const MedicalEmergency3D: React.FC = () => {
             disabled={!o2Administered}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all ${
               !o2Administered
-                ? 'bg-slate-800/40 text-slate-500 border border-slate-800 cursor-not-allowed'
+                ? "bg-slate-800/40 text-slate-500 border border-slate-800 cursor-not-allowed"
                 : hyperbaricActive
-                ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-                : 'bg-amber-500/20 text-amber-300 border border-amber-500/40 hover:bg-amber-500/30 animate-pulse'
+                  ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40"
+                  : "bg-amber-500/20 text-amber-300 border border-amber-500/40 hover:bg-amber-500/30 animate-pulse"
             }`}
           >
             <Layers className="w-3.5 h-3.5" />
-            {hyperbaricActive ? 'HYPERBARIC ACTIVE (+50 kPa)' : 'START RECOMPRESSION'}
+            {hyperbaricActive
+              ? "HYPERBARIC ACTIVE (+50 kPa)"
+              : "START RECOMPRESSION"}
           </button>
 
           <button
@@ -320,11 +338,22 @@ export const MedicalEmergency3D: React.FC = () => {
       {/* Main 3D Canvas */}
       <div className="h-[480px] lg:h-[540px] w-full relative">
         <Canvas camera={{ position: [0, 1.4, 3.2], fov: 45 }}>
-          <color attach="background" args={['#030712']} />
+          <color attach="background" args={["#030712"]} />
           <ambientLight intensity={0.5} />
           <directionalLight position={[4, 6, 4]} intensity={1.2} />
-          <directionalLight position={[-4, -2, -2]} intensity={0.3} color="#38BDF8" />
-          <Stars radius={50} depth={30} count={2000} factor={2} fade speed={1} />
+          <directionalLight
+            position={[-4, -2, -2]}
+            intensity={0.3}
+            color="#38BDF8"
+          />
+          <Stars
+            radius={50}
+            depth={30}
+            count={2000}
+            factor={2}
+            fade
+            speed={1}
+          />
 
           <Suspense fallback={null}>
             <MedicalSickbayAssembly
@@ -357,10 +386,10 @@ export const MedicalEmergency3D: React.FC = () => {
               <span
                 className={`text-2xl font-mono font-bold ${
                   heartRateBpm > 100
-                    ? 'text-rose-400 animate-pulse'
+                    ? "text-rose-400 animate-pulse"
                     : heartRateBpm > 85
-                    ? 'text-amber-400'
-                    : 'text-emerald-400'
+                      ? "text-amber-400"
+                      : "text-emerald-400"
                 }`}
               >
                 {heartRateBpm}
@@ -375,7 +404,7 @@ export const MedicalEmergency3D: React.FC = () => {
               <span className="text-slate-400">N2 WASHOUT:</span>
               <span
                 className={`font-bold ${
-                  washoutPercent > 80 ? 'text-emerald-400' : 'text-amber-400'
+                  washoutPercent > 80 ? "text-emerald-400" : "text-amber-400"
                 }`}
               >
                 {washoutPercent}% COMPLETE
@@ -387,17 +416,17 @@ export const MedicalEmergency3D: React.FC = () => {
               <span
                 className={`font-bold ${
                   hyperbaricActive
-                    ? 'text-emerald-400'
+                    ? "text-emerald-400"
                     : o2Administered
-                    ? 'text-cyan-300'
-                    : 'text-rose-400'
+                      ? "text-cyan-300"
+                      : "text-rose-400"
                 }`}
               >
                 {hyperbaricActive
-                  ? 'RECOVERING'
+                  ? "RECOVERING"
                   : o2Administered
-                  ? 'STABILIZING'
-                  : 'ACUTE DCS BENDS'}
+                    ? "STABILIZING"
+                    : "ACUTE DCS BENDS"}
               </span>
             </div>
 
@@ -405,10 +434,10 @@ export const MedicalEmergency3D: React.FC = () => {
               <span className="text-slate-400">FLIGHT SURGEON:</span>
               <span
                 className={`font-bold ${
-                  telemedicineActive ? 'text-emerald-400' : 'text-slate-500'
+                  telemedicineActive ? "text-emerald-400" : "text-slate-500"
                 }`}
               >
-                {telemedicineActive ? 'ONLINE (SG-MED)' : 'STANDBY'}
+                {telemedicineActive ? "ONLINE (SG-MED)" : "STANDBY"}
               </span>
             </div>
           </div>
@@ -425,10 +454,15 @@ export const MedicalEmergency3D: React.FC = () => {
                 </h4>
               </div>
             </div>
-            <p className="text-xs text-slate-300 leading-relaxed">{selectedHotspot.description}</p>
+            <p className="text-xs text-slate-300 leading-relaxed">
+              {selectedHotspot.description}
+            </p>
             <div className="mt-2.5 pt-2 border-t border-slate-800/80 grid grid-cols-1 gap-1">
               {Object.entries(selectedHotspot.specs).map(([key, val]) => (
-                <div key={key} className="flex justify-between text-[11px] font-mono">
+                <div
+                  key={key}
+                  className="flex justify-between text-[11px] font-mono"
+                >
                   <span className="text-slate-400">{key}:</span>
                   <span className="text-cyan-300 font-semibold">{val}</span>
                 </div>
