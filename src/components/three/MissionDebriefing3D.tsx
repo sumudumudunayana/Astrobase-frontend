@@ -1,7 +1,7 @@
-import React, { useRef, useState, Suspense } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, Text } from '@react-three/drei';
-import * as THREE from 'three';
+import React, { useRef, useState, Suspense } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
+import { OrbitControls, Text } from "@react-three/drei";
+import * as THREE from "three";
 import {
   FileText,
   Clock,
@@ -11,7 +11,7 @@ import {
   AlertCircle,
   HelpCircle,
   RotateCcw,
-} from 'lucide-react';
+} from "lucide-react";
 
 interface TimelineNodeProps {
   position: [number, number, number];
@@ -33,11 +33,12 @@ function TimelineEventNode({
   const nodeRef = useRef<THREE.Group>(null);
 
   const isGood = score >= 85;
-  const color = isGood ? '#10b981' : score >= 70 ? '#f59e0b' : '#ef4444';
+  const color = isGood ? "#10b981" : score >= 70 ? "#f59e0b" : "#ef4444";
 
   useFrame((state, delta) => {
     if (nodeRef.current && isSelected) {
-      nodeRef.current.position.y = position[1] + Math.sin(state.clock.elapsedTime * 3) * 0.05;
+      nodeRef.current.position.y =
+        position[1] + Math.sin(state.clock.elapsedTime * 3) * 0.05;
     }
   });
 
@@ -64,10 +65,20 @@ function TimelineEventNode({
         />
       </mesh>
 
-      <Text position={[0, 0.35, 0]} fontSize={0.10} color="#f8fafc" anchorX="center">
+      <Text
+        position={[0, 0.35, 0]}
+        fontSize={0.1}
+        color="#f8fafc"
+        anchorX="center"
+      >
         {title}
       </Text>
-      <Text position={[0, 0.22, 0]} fontSize={0.08} color={color} anchorX="center">
+      <Text
+        position={[0, 0.22, 0]}
+        fontSize={0.08}
+        color={color}
+        anchorX="center"
+      >
         {score}% Performance
       </Text>
     </group>
@@ -87,17 +98,48 @@ function DebriefTimelineScene({
 
   useFrame((state, delta) => {
     if (arcRef.current) {
-      arcRef.current.rotation.y = Math.sin(state.clock.elapsedTime * 0.2) * 0.08;
+      arcRef.current.rotation.y =
+        Math.sin(state.clock.elapsedTime * 0.2) * 0.08;
     }
   });
 
   // 5 Major Flight Phases along an orbital arc
   const phases = [
-    { id: 1, pos: [-2.4, -0.4, 0] as [number, number, number], title: 'Launch & Ascent', phase: 'T+0 to Orbit', score: 92 },
-    { id: 2, pos: [-1.2, 0.3, 0] as [number, number, number], title: 'Trans-Lunar Injection', phase: 'Deep Space Transit', score: 88 },
-    { id: 3, pos: [0, 0.8, 0] as [number, number, number], title: 'Lunar Orbit Insertion', phase: 'Propulsion Burn', score: 74 },
-    { id: 4, pos: [1.2, 0.3, 0] as [number, number, number], title: 'Surface Descent & EVA', phase: 'Artemis Ops', score: 90 },
-    { id: 5, pos: [2.4, -0.4, 0] as [number, number, number], title: 'Earth Return & Entry', phase: 'Splashdown Recovery', score: 95 },
+    {
+      id: 1,
+      pos: [-2.4, -0.4, 0] as [number, number, number],
+      title: "Launch & Ascent",
+      phase: "T+0 to Orbit",
+      score: 92,
+    },
+    {
+      id: 2,
+      pos: [-1.2, 0.3, 0] as [number, number, number],
+      title: "Trans-Lunar Injection",
+      phase: "Deep Space Transit",
+      score: 88,
+    },
+    {
+      id: 3,
+      pos: [0, 0.8, 0] as [number, number, number],
+      title: "Lunar Orbit Insertion",
+      phase: "Propulsion Burn",
+      score: 74,
+    },
+    {
+      id: 4,
+      pos: [1.2, 0.3, 0] as [number, number, number],
+      title: "Surface Descent & EVA",
+      phase: "Artemis Ops",
+      score: 90,
+    },
+    {
+      id: 5,
+      pos: [2.4, -0.4, 0] as [number, number, number],
+      title: "Earth Return & Entry",
+      phase: "Splashdown Recovery",
+      score: 95,
+    },
   ];
 
   return (
@@ -105,7 +147,12 @@ function DebriefTimelineScene({
       {/* Curved Mission Trajectory Arc */}
       <mesh rotation={[0, 0, 0]}>
         <ringGeometry args={[2.8, 2.85, 64, 1, Math.PI * 0.2, Math.PI * 0.6]} />
-        <meshBasicMaterial color="#38bdf8" side={THREE.DoubleSide} transparent opacity={0.6} />
+        <meshBasicMaterial
+          color="#38bdf8"
+          side={THREE.DoubleSide}
+          transparent
+          opacity={0.6}
+        />
       </mesh>
 
       {/* Holographic Debrief Floor Grid */}
@@ -113,7 +160,10 @@ function DebriefTimelineScene({
         <planeGeometry args={[6.0, 3.0]} />
         <meshStandardMaterial color="#091424" metalness={0.9} roughness={0.3} />
       </mesh>
-      <gridHelper args={[6.0, 12, '#1e293b', '#0f172a']} position={[0, -0.99, 0]} />
+      <gridHelper
+        args={[6.0, 12, "#1e293b", "#0f172a"]}
+        position={[0, -0.99, 0]}
+      />
 
       {/* 5 Phase Nodes */}
       {phases.map((p) => (
@@ -134,7 +184,12 @@ function DebriefTimelineScene({
           <boxGeometry args={[1.6, 0.3, 0.6]} />
           <meshStandardMaterial color="#1e293b" metalness={0.8} />
         </mesh>
-        <Text position={[0, 0.05, 0.32]} fontSize={0.09} color="#38bdf8" anchorX="center">
+        <Text
+          position={[0, 0.05, 0.32]}
+          fontSize={0.09}
+          color="#38bdf8"
+          anchorX="center"
+        >
           JUST CULTURE CAUSAL MAP: {filterCause}
         </Text>
       </group>
@@ -144,52 +199,72 @@ function DebriefTimelineScene({
 
 export const MissionDebriefing3D: React.FC = () => {
   const [activePhase, setActivePhase] = useState<number>(3); // Default to Lunar Orbit Insertion
-  const [filterCause, setFilterCause] = useState<string>('ALL');
+  const [filterCause, setFilterCause] = useState<string>("ALL");
 
   const getPhaseData = () => {
     switch (activePhase) {
       case 1:
         return {
-          name: 'Phase 1: Launch & Ascent Insertion',
-          score: '92% (Exemplary)',
-          strengths: ['Verbatim 3-way readback executed flawlessly across all callouts.', 'High situational awareness during staging transient.'],
-          findings: ['Minor comm loop chatter at T+3:15, quickly re-disciplined by Commander.'],
-          crmCategory: 'Communication Discipline',
+          name: "Phase 1: Launch & Ascent Insertion",
+          score: "92% (Exemplary)",
+          strengths: [
+            "Verbatim 3-way readback executed flawlessly across all callouts.",
+            "High situational awareness during staging transient.",
+          ],
+          findings: [
+            "Minor comm loop chatter at T+3:15, quickly re-disciplined by Commander.",
+          ],
+          crmCategory: "Communication Discipline",
         };
       case 2:
         return {
-          name: 'Phase 2: Trans-Lunar Injection Transit',
-          score: '88% (Good)',
-          strengths: ['Fatigue mitigation protocol followed with 8.5-hr sleep schedules.', 'Workload shared evenly between Pilot and Flight Engineer.'],
-          findings: ['Glovebox scheduling friction observed; resolved with DESC script.'],
-          crmCategory: 'Fatigue & Conflict Management',
+          name: "Phase 2: Trans-Lunar Injection Transit",
+          score: "88% (Good)",
+          strengths: [
+            "Fatigue mitigation protocol followed with 8.5-hr sleep schedules.",
+            "Workload shared evenly between Pilot and Flight Engineer.",
+          ],
+          findings: [
+            "Glovebox scheduling friction observed; resolved with DESC script.",
+          ],
+          crmCategory: "Fatigue & Conflict Management",
         };
       case 3:
         return {
-          name: 'Phase 3: Lunar Orbit Insertion (LOI)',
-          score: '74% (Acceptable - Needs Focus)',
-          strengths: ['Conservative decision made to cross-check sensor anomaly before secondary burn.'],
-          findings: [
-            'Attentional fixation occurred on Valve 3 caution indicator for 18 seconds.',
-            'Two-person cross-check missed on secondary helium isolation valve line.',
+          name: "Phase 3: Lunar Orbit Insertion (LOI)",
+          score: "74% (Acceptable - Needs Focus)",
+          strengths: [
+            "Conservative decision made to cross-check sensor anomaly before secondary burn.",
           ],
-          crmCategory: 'Situational Awareness & Cross-Check Verification',
+          findings: [
+            "Attentional fixation occurred on Valve 3 caution indicator for 18 seconds.",
+            "Two-person cross-check missed on secondary helium isolation valve line.",
+          ],
+          crmCategory: "Situational Awareness & Cross-Check Verification",
         };
       case 4:
         return {
-          name: 'Phase 4: Surface Descent & Artemis EVA Ops',
-          score: '90% (Exemplary)',
-          strengths: ['Superb buddy-system checks on PLSS umbilical pressure and tether hooks.', 'Rapid non-punitive reporting of sample container latch sticking.'],
-          findings: ['Time compression on final EVA egress leg required pacing adjustment.'],
-          crmCategory: 'Team Coordination & Mutual Support',
+          name: "Phase 4: Surface Descent & Artemis EVA Ops",
+          score: "90% (Exemplary)",
+          strengths: [
+            "Superb buddy-system checks on PLSS umbilical pressure and tether hooks.",
+            "Rapid non-punitive reporting of sample container latch sticking.",
+          ],
+          findings: [
+            "Time compression on final EVA egress leg required pacing adjustment.",
+          ],
+          crmCategory: "Team Coordination & Mutual Support",
         };
       default:
         return {
-          name: 'Phase 5: Earth Return & Splashdown Recovery',
-          score: '95% (Exemplary)',
-          strengths: ['Re-entry checklist verified with 100% ground confirmation.', 'Seamless handover to naval recovery team.'],
-          findings: ['None recorded.'],
-          crmCategory: 'Operational Perfection',
+          name: "Phase 5: Earth Return & Splashdown Recovery",
+          score: "95% (Exemplary)",
+          strengths: [
+            "Re-entry checklist verified with 100% ground confirmation.",
+            "Seamless handover to naval recovery team.",
+          ],
+          findings: ["None recorded."],
+          crmCategory: "Operational Perfection",
         };
     }
   };
@@ -233,7 +308,7 @@ export const MissionDebriefing3D: React.FC = () => {
         <Canvas
           camera={{ position: [0, 2.2, 4.4], fov: 48 }}
           gl={{ antialias: true }}
-          style={{ width: '100%', height: '100%' }}
+          style={{ width: "100%", height: "100%" }}
         >
           <ambientLight intensity={0.7} />
           <pointLight position={[0, 4, 2]} intensity={1.5} color="#38bdf8" />
@@ -293,13 +368,16 @@ export const MissionDebriefing3D: React.FC = () => {
           </div>
           <div className="space-y-1.5 text-xs font-mono">
             <div className="p-2 rounded bg-emerald-950/40 border border-emerald-800/60 text-emerald-200">
-              <strong>Human Error:</strong> Inadvertent slip or lapse. Response: System redesign & coaching.
+              <strong>Human Error:</strong> Inadvertent slip or lapse. Response:
+              System redesign & coaching.
             </div>
             <div className="p-2 rounded bg-amber-950/40 border border-amber-800/60 text-amber-200">
-              <strong>At-Risk Behavior:</strong> Choice where risk is not seen or mistakenly believed justified. Response: Retraining.
+              <strong>At-Risk Behavior:</strong> Choice where risk is not seen
+              or mistakenly believed justified. Response: Retraining.
             </div>
             <div className="p-2 rounded bg-rose-950/40 border border-rose-800/60 text-rose-200">
-              <strong>Reckless Behavior:</strong> Conscious disregard of substantial safety rules. Response: Remedial sanctions.
+              <strong>Reckless Behavior:</strong> Conscious disregard of
+              substantial safety rules. Response: Remedial sanctions.
             </div>
           </div>
         </div>
@@ -314,8 +392,8 @@ export const MissionDebriefing3D: React.FC = () => {
               onClick={() => setActivePhase(pNum)}
               className={`px-3 py-1.5 rounded text-xs font-mono transition-all ${
                 activePhase === pNum
-                  ? 'bg-cyan-600 text-white font-bold shadow-md shadow-cyan-900/50'
-                  : 'bg-[#0f1d33] text-slate-300 hover:bg-[#162a4a]'
+                  ? "bg-cyan-600 text-white font-bold shadow-md shadow-cyan-900/50"
+                  : "bg-[#0f1d33] text-slate-300 hover:bg-[#162a4a]"
               }`}
             >
               Phase {pNum}
@@ -325,7 +403,9 @@ export const MissionDebriefing3D: React.FC = () => {
 
         <div className="text-xs text-slate-400 font-mono">
           <span>Continuous Improvement: </span>
-          <span className="text-emerald-300 font-bold">Never conceal near-misses; analyze to strengthen crew safety</span>
+          <span className="text-emerald-300 font-bold">
+            Never conceal near-misses; analyze to strengthen crew safety
+          </span>
         </div>
       </div>
     </div>
