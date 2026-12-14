@@ -1,7 +1,7 @@
-import React, { useState, useRef, Suspense } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, Stars, Text } from '@react-three/drei';
-import * as THREE from 'three';
+import React, { useState, useRef, Suspense } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
+import { OrbitControls, Stars, Text } from "@react-three/drei";
+import * as THREE from "three";
 import {
   Activity,
   AlertTriangle,
@@ -13,8 +13,8 @@ import {
   Shield,
   Sliders,
   Terminal,
-} from 'lucide-react';
-import type { MissionControlTelemetry } from '../../types/training';
+} from "lucide-react";
+import type { MissionControlTelemetry } from "../../types/training";
 
 // 3D Mission Control Center Floor & Giant Video Wall
 const MissionControlRoom: React.FC<{
@@ -25,7 +25,8 @@ const MissionControlRoom: React.FC<{
 
   useFrame((state, delta) => {
     if (roomRef.current) {
-      roomRef.current.position.y = Math.sin(state.clock.elapsedTime * 0.2) * 0.02;
+      roomRef.current.position.y =
+        Math.sin(state.clock.elapsedTime * 0.2) * 0.02;
     }
   });
 
@@ -58,7 +59,12 @@ const MissionControlRoom: React.FC<{
             emissiveIntensity={0.6}
           />
         </mesh>
-        <Text position={[0, 1.2, 0.15]} fontSize={0.22} color="#ffffff" anchorX="center">
+        <Text
+          position={[0, 1.2, 0.15]}
+          fontSize={0.22}
+          color="#ffffff"
+          anchorX="center"
+        >
           ORBITAL GROUND TRACK // APOGEE 384,400 KM
         </Text>
 
@@ -66,26 +72,36 @@ const MissionControlRoom: React.FC<{
         <mesh position={[-3.3, 0.2, 0.12]}>
           <planeGeometry args={[1.5, 2.6]} />
           <meshStandardMaterial
-            color={anomalyActive ? '#e11d48' : '#047857'}
-            emissive={anomalyActive ? '#be123c' : '#059669'}
+            color={anomalyActive ? "#e11d48" : "#047857"}
+            emissive={anomalyActive ? "#be123c" : "#059669"}
             emissiveIntensity={0.7}
           />
         </mesh>
-        <Text position={[-3.3, 1.2, 0.15]} fontSize={0.16} color="#ffffff" anchorX="center">
-          EECOM: {anomalyActive ? 'LOOP 2 LEAK' : 'NOMINAL'}
+        <Text
+          position={[-3.3, 1.2, 0.15]}
+          fontSize={0.16}
+          color="#ffffff"
+          anchorX="center"
+        >
+          EECOM: {anomalyActive ? "LOOP 2 LEAK" : "NOMINAL"}
         </Text>
 
         {/* Right Polling Status Panel */}
         <mesh position={[3.3, 0.2, 0.12]}>
           <planeGeometry args={[1.5, 2.6]} />
           <meshStandardMaterial
-            color={isPolledGo ? '#059669' : '#d97706'}
-            emissive={isPolledGo ? '#10b981' : '#b45309'}
+            color={isPolledGo ? "#059669" : "#d97706"}
+            emissive={isPolledGo ? "#10b981" : "#b45309"}
             emissiveIntensity={0.7}
           />
         </mesh>
-        <Text position={[3.3, 1.2, 0.15]} fontSize={0.16} color="#ffffff" anchorX="center">
-          POLL: {isPolledGo ? 'ALL GO' : 'PENDING'}
+        <Text
+          position={[3.3, 1.2, 0.15]}
+          fontSize={0.16}
+          color="#ffffff"
+          anchorX="center"
+        >
+          POLL: {isPolledGo ? "ALL GO" : "PENDING"}
         </Text>
       </group>
 
@@ -96,19 +112,31 @@ const MissionControlRoom: React.FC<{
             {/* Desk */}
             <mesh position={[0, 0.2, 0]}>
               <boxGeometry args={[1.8, 0.5, 0.7]} />
-              <meshStandardMaterial color="#1e293b" metalness={0.7} roughness={0.3} />
+              <meshStandardMaterial
+                color="#1e293b"
+                metalness={0.7}
+                roughness={0.3}
+              />
             </mesh>
             {/* Monitor Banks */}
             <mesh position={[-0.4, 0.65, -0.1]} rotation={[-0.2, 0.1, 0]}>
               <boxGeometry args={[0.6, 0.35, 0.04]} />
-              <meshStandardMaterial color="#38bdf8" emissive="#0284c7" emissiveIntensity={0.8} />
+              <meshStandardMaterial
+                color="#38bdf8"
+                emissive="#0284c7"
+                emissiveIntensity={0.8}
+              />
             </mesh>
             <mesh position={[0.4, 0.65, -0.1]} rotation={[-0.2, -0.1, 0]}>
               <boxGeometry args={[0.6, 0.35, 0.04]} />
-              <meshStandardMaterial color="#38bdf8" emissive="#0284c7" emissiveIntensity={0.8} />
+              <meshStandardMaterial
+                color="#38bdf8"
+                emissive="#0284c7"
+                emissiveIntensity={0.8}
+              />
             </mesh>
           </group>
-        ))
+        )),
       )}
     </group>
   );
@@ -129,9 +157,9 @@ export const MissionControl3D: React.FC<MissionControl3DProps> = ({
 }) => {
   const [telemetry, setTelemetry] = useState<MissionControlTelemetry>(
     externalTelemetry || {
-      missionId: 'LUNAR_EXPEDITION_01',
-      targetBody: 'Moon',
-      missionPhase: 'LUNAR_SURFACE_EVA_01',
+      missionId: "LUNAR_EXPEDITION_01",
+      targetBody: "Moon",
+      missionPhase: "LUNAR_SURFACE_EVA_01",
       metHours: 74.5,
       cabinPressureKpa: 101.3,
       cabinO2Percent: 21.0,
@@ -139,45 +167,49 @@ export const MissionControl3D: React.FC<MissionControl3DProps> = ({
       batteryReservePercent: 92.0,
       waterRemainingLiters: 412.0,
       deltaVRemainingMps: 1840.0,
-      commsLinkStatus: 'DSN_GOLDSTONE_ACTIVE',
+      commsLinkStatus: "DSN_GOLDSTONE_ACTIVE",
       commsLatencySeconds: 1.3,
-      anomalyAlert: 'COOLANT_LOOP_2_PRESSURE_DROP',
-      goNoGoStatus: 'PENDING_POLL',
-    }
+      anomalyAlert: "COOLANT_LOOP_2_PRESSURE_DROP",
+      goNoGoStatus: "PENDING_POLL",
+    },
   );
 
-  const [consoleStatuses, setConsoleStatuses] = useState<Record<string, 'GO' | 'NO_GO' | 'POLLING'>>({
-    FLIGHT: 'GO',
-    CAPCOM: 'GO',
-    EECOM: externalTelemetry?.anomalyAlert === 'NONE' ? 'GO' : 'NO_GO',
-    GNC: 'GO',
-    FAO: 'GO',
-    SURGEON: 'GO',
-    INCO: 'GO',
+  const [consoleStatuses, setConsoleStatuses] = useState<
+    Record<string, "GO" | "NO_GO" | "POLLING">
+  >({
+    FLIGHT: "GO",
+    CAPCOM: "GO",
+    EECOM: externalTelemetry?.anomalyAlert === "NONE" ? "GO" : "NO_GO",
+    GNC: "GO",
+    FAO: "GO",
+    SURGEON: "GO",
+    INCO: "GO",
   });
 
   React.useEffect(() => {
     if (externalTelemetry) {
       setTelemetry(externalTelemetry);
-      if (externalTelemetry.anomalyAlert === 'NONE') {
-        setConsoleStatuses((prev) => ({ ...prev, EECOM: 'GO' }));
+      if (externalTelemetry.anomalyAlert === "NONE") {
+        setConsoleStatuses((prev) => ({ ...prev, EECOM: "GO" }));
       } else {
-        setConsoleStatuses((prev) => ({ ...prev, EECOM: 'NO_GO' }));
+        setConsoleStatuses((prev) => ({ ...prev, EECOM: "NO_GO" }));
       }
     }
   }, [externalTelemetry]);
 
-  const anomalyActive = telemetry.anomalyAlert !== 'NONE';
-  const isPolledGo = telemetry.goNoGoStatus === 'ALL_STATIONS_GO' || telemetry.goNoGoStatus === 'GO';
+  const anomalyActive = telemetry.anomalyAlert !== "NONE";
+  const isPolledGo =
+    telemetry.goNoGoStatus === "ALL_STATIONS_GO" ||
+    telemetry.goNoGoStatus === "GO";
 
   const handleResolveAnomaly = () => {
     setTelemetry((prev) => ({
       ...prev,
-      anomalyAlert: 'NONE',
+      anomalyAlert: "NONE",
       powerDrawKilowatts: 7.2,
       batteryReservePercent: 94.0,
     }));
-    setConsoleStatuses((prev) => ({ ...prev, EECOM: 'GO' }));
+    setConsoleStatuses((prev) => ({ ...prev, EECOM: "GO" }));
     if (onResolveAnomaly) {
       onResolveAnomaly();
     }
@@ -185,9 +217,9 @@ export const MissionControl3D: React.FC<MissionControl3DProps> = ({
 
   const handleExecutePoll = () => {
     if (anomalyActive) {
-      setTelemetry((prev) => ({ ...prev, goNoGoStatus: 'HOLD_NO_GO' }));
+      setTelemetry((prev) => ({ ...prev, goNoGoStatus: "HOLD_NO_GO" }));
     } else {
-      setTelemetry((prev) => ({ ...prev, goNoGoStatus: 'ALL_STATIONS_GO' }));
+      setTelemetry((prev) => ({ ...prev, goNoGoStatus: "ALL_STATIONS_GO" }));
     }
     if (onExecutePoll) {
       onExecutePoll();
@@ -210,7 +242,8 @@ export const MissionControl3D: React.FC<MissionControl3DProps> = ({
               </span>
             </h2>
             <p className="text-xs text-[#94a3b8] font-mono">
-              Real-Time Subsystem Telemetry // Formal GO/NO-GO Polling Sequence // Anomaly Resolution
+              Real-Time Subsystem Telemetry // Formal GO/NO-GO Polling Sequence
+              // Anomaly Resolution
             </p>
           </div>
         </div>
@@ -220,10 +253,10 @@ export const MissionControl3D: React.FC<MissionControl3DProps> = ({
           <span
             className={`px-3 py-1.5 rounded-xl border font-mono text-xs font-bold flex items-center gap-1.5 ${
               isPolledGo
-                ? 'bg-emerald-950 text-emerald-400 border-emerald-600'
+                ? "bg-emerald-950 text-emerald-400 border-emerald-600"
                 : anomalyActive
-                ? 'bg-rose-950 text-rose-400 border-rose-600 animate-pulse'
-                : 'bg-amber-950 text-amber-400 border-amber-600'
+                  ? "bg-rose-950 text-rose-400 border-rose-600 animate-pulse"
+                  : "bg-amber-950 text-amber-400 border-amber-600"
             }`}
           >
             {isPolledGo ? (
@@ -239,11 +272,22 @@ export const MissionControl3D: React.FC<MissionControl3DProps> = ({
       {/* 3D Mission Control Room Canvas */}
       <div className="relative w-full h-[460px] bg-[#030712] cursor-grab active:cursor-grabbing">
         <Canvas camera={{ position: [0, 2.5, 5.0], fov: 52 }}>
-          <color attach="background" args={['#030712']} />
+          <color attach="background" args={["#030712"]} />
           <ambientLight intensity={0.4} />
           <directionalLight position={[6, 8, 6]} intensity={1.8} castShadow />
-          <directionalLight position={[-6, 4, -4]} intensity={0.3} color="#38bdf8" />
-          <Stars radius={100} depth={50} count={2200} factor={4} saturation={0} fade />
+          <directionalLight
+            position={[-6, 4, -4]}
+            intensity={0.3}
+            color="#38bdf8"
+          />
+          <Stars
+            radius={100}
+            depth={50}
+            count={2200}
+            factor={4}
+            saturation={0}
+            fade
+          />
 
           <Suspense fallback={null}>
             <MissionControlRoom
@@ -265,10 +309,13 @@ export const MissionControl3D: React.FC<MissionControl3DProps> = ({
           <div className="absolute top-4 left-4 p-3 rounded-xl bg-rose-950/90 backdrop-blur-md border border-rose-500 text-rose-200 text-xs font-mono space-y-1 max-w-[320px] animate-pulse">
             <div className="flex items-center gap-2">
               <AlertTriangle className="w-5 h-5 text-rose-400 shrink-0" />
-              <span className="font-bold text-white">EECOM TELEMETRY ALERT</span>
+              <span className="font-bold text-white">
+                EECOM TELEMETRY ALERT
+              </span>
             </div>
             <p className="text-[11px] text-rose-200/90">
-              Coolant Loop 2 pressure dropping (42 kPa vs 101 kPa nominal). Sublimator bypass required.
+              Coolant Loop 2 pressure dropping (42 kPa vs 101 kPa nominal).
+              Sublimator bypass required.
             </p>
           </div>
         )}
@@ -292,9 +339,9 @@ export const MissionControl3D: React.FC<MissionControl3DProps> = ({
                   <span className="text-slate-300 font-bold">{name}:</span>
                   <span
                     className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
-                      stat === 'GO'
-                        ? 'bg-emerald-950 text-emerald-400 border border-emerald-800'
-                        : 'bg-rose-950 text-rose-400 border border-rose-800 animate-pulse'
+                      stat === "GO"
+                        ? "bg-emerald-950 text-emerald-400 border border-emerald-800"
+                        : "bg-rose-950 text-rose-400 border border-rose-800 animate-pulse"
                     }`}
                   >
                     {stat}
@@ -320,15 +367,21 @@ export const MissionControl3D: React.FC<MissionControl3DProps> = ({
               <div className="space-y-2 text-xs font-mono">
                 <div className="flex justify-between">
                   <span className="text-[#64748b]">ANOMALY:</span>
-                  <span className="text-white font-bold">{telemetry.anomalyAlert}</span>
+                  <span className="text-white font-bold">
+                    {telemetry.anomalyAlert}
+                  </span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-[#64748b]">CABIN PRESSURE:</span>
-                  <span className="text-cyan-300 font-bold">{telemetry.cabinPressureKpa} kPa</span>
+                  <span className="text-cyan-300 font-bold">
+                    {telemetry.cabinPressureKpa} kPa
+                  </span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-[#64748b]">POWER DRAW:</span>
-                  <span className="text-amber-400 font-bold">{telemetry.powerDrawKilowatts} kW</span>
+                  <span className="text-amber-400 font-bold">
+                    {telemetry.powerDrawKilowatts} kW
+                  </span>
                 </div>
               </div>
             </div>
@@ -338,7 +391,9 @@ export const MissionControl3D: React.FC<MissionControl3DProps> = ({
               disabled={!anomalyActive}
               className="w-full py-2.5 px-3 rounded-xl bg-amber-600 hover:bg-amber-500 disabled:opacity-40 text-white font-mono text-xs font-bold transition-all cursor-pointer shadow-md shadow-amber-950/50"
             >
-              {anomalyActive ? 'ISOLATE LOOP 2 & CROSS-TIE EECOM' : 'ANOMALY ISOLATED & RESOLVED'}
+              {anomalyActive
+                ? "ISOLATE LOOP 2 & CROSS-TIE EECOM"
+                : "ANOMALY ISOLATED & RESOLVED"}
             </button>
           </div>
 
@@ -358,8 +413,9 @@ export const MissionControl3D: React.FC<MissionControl3DProps> = ({
                 <span className="text-rose-400 font-bold">Immediate Hold</span>
               </div>
               <p className="text-[11px] text-[#64748b] pt-1 border-t border-[#1e293b]">
-                Flight Rules govern every contingency. Never make improvised decisions when established
-                procedural workarounds exist in the Flight Operations manual.
+                Flight Rules govern every contingency. Never make improvised
+                decisions when established procedural workarounds exist in the
+                Flight Operations manual.
               </p>
             </div>
           </div>
