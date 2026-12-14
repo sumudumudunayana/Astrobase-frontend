@@ -1,7 +1,7 @@
-import React, { useState, useRef, Suspense } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, Stars, Text, Line } from '@react-three/drei';
-import * as THREE from 'three';
+import React, { useState, useRef, Suspense } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
+import { OrbitControls, Stars, Text, Line } from "@react-three/drei";
+import * as THREE from "three";
 import {
   Radio,
   Send,
@@ -13,13 +13,13 @@ import {
   Activity,
   Globe2,
   Compass,
-} from 'lucide-react';
-import type { MissionCommsMessage } from '../../types/training';
+} from "lucide-react";
+import type { MissionCommsMessage } from "../../types/training";
 
 // 3D Deep Space Network (DSN) 70m Parabolic Dish & Spacecraft Receiver
 const DSNStationAndSatellite: React.FC<{
   isTransmitting: boolean;
-  targetBody: 'Moon' | 'Mars';
+  targetBody: "Moon" | "Mars";
 }> = ({ isTransmitting, targetBody }) => {
   const dishRef = useRef<THREE.Group>(null);
   const beamRef = useRef<THREE.Mesh>(null);
@@ -27,16 +27,22 @@ const DSNStationAndSatellite: React.FC<{
   useFrame((state, delta) => {
     // Gentle dish tracking sweep
     if (dishRef.current) {
-      dishRef.current.rotation.y = Math.sin(state.clock.elapsedTime * 0.2) * 0.2;
+      dishRef.current.rotation.y =
+        Math.sin(state.clock.elapsedTime * 0.2) * 0.2;
     }
   });
 
-  const satPos: [number, number, number] = targetBody === 'Mars' ? [4.5, 3.0, -4.0] : [3.0, 2.5, -2.5];
+  const satPos: [number, number, number] =
+    targetBody === "Mars" ? [4.5, 3.0, -4.0] : [3.0, 2.5, -2.5];
 
   return (
     <group>
       {/* Ground DSN Facility Base */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[-3.0, -1.2, 0]} receiveShadow>
+      <mesh
+        rotation={[-Math.PI / 2, 0, 0]}
+        position={[-3.0, -1.2, 0]}
+        receiveShadow
+      >
         <cylinderGeometry args={[2.0, 2.2, 0.4, 32]} />
         <meshStandardMaterial color="#334155" roughness={0.8} />
       </mesh>
@@ -52,7 +58,12 @@ const DSNStationAndSatellite: React.FC<{
         <group position={[0, 1.2, 0]} rotation={[0.6, 0.4, 0]}>
           <mesh>
             <cylinderGeometry args={[1.6, 0.2, 0.4, 32, 1, true]} />
-            <meshStandardMaterial color="#f8fafc" metalness={0.9} roughness={0.2} side={THREE.DoubleSide} />
+            <meshStandardMaterial
+              color="#f8fafc"
+              metalness={0.9}
+              roughness={0.2}
+              side={THREE.DoubleSide}
+            />
           </mesh>
           {/* Subreflector tripod feed */}
           <mesh position={[0, 0.6, 0]}>
@@ -62,7 +73,12 @@ const DSNStationAndSatellite: React.FC<{
         </group>
       </group>
 
-      <Text position={[-3.0, 1.8, 0]} fontSize={0.22} color="#38bdf8" anchorX="center">
+      <Text
+        position={[-3.0, 1.8, 0]}
+        fontSize={0.22}
+        color="#38bdf8"
+        anchorX="center"
+      >
         DSN Goldstone (70m Dish)
       </Text>
 
@@ -81,8 +97,15 @@ const DSNStationAndSatellite: React.FC<{
           <boxGeometry args={[0.7, 0.25, 0.05]} />
           <meshStandardMaterial color="#0284c7" metalness={0.9} />
         </mesh>
-        <Text position={[0, 0.6, 0]} fontSize={0.2} color="#f59e0b" anchorX="center">
-          {targetBody === 'Mars' ? 'Ares Outpost (Mars Orbit)' : 'Artemis Crew (Lunar Surface)'}
+        <Text
+          position={[0, 0.6, 0]}
+          fontSize={0.2}
+          color="#f59e0b"
+          anchorX="center"
+        >
+          {targetBody === "Mars"
+            ? "Ares Outpost (Mars Orbit)"
+            : "Artemis Crew (Lunar Surface)"}
         </Text>
       </group>
 
@@ -103,37 +126,41 @@ const DSNStationAndSatellite: React.FC<{
 };
 
 export const MissionComms3D: React.FC = () => {
-  const [targetBody, setTargetBody] = useState<'Moon' | 'Mars'>('Moon');
+  const [targetBody, setTargetBody] = useState<"Moon" | "Mars">("Moon");
   const [messages, setMessages] = useState<MissionCommsMessage[]>([
     {
-      messageId: 'm1',
-      sender: 'CAPCOM',
-      recipient: 'COMMANDER',
-      priority: 'ROUTINE',
-      subject: 'Descent Gate Clearance',
-      messageText: 'Artemis, Houston CAPCOM. Telemetry verifies descent stage helium pressure nominal. You are GO for powered descent initiation (PDI).',
+      messageId: "m1",
+      sender: "CAPCOM",
+      recipient: "COMMANDER",
+      priority: "ROUTINE",
+      subject: "Descent Gate Clearance",
+      messageText:
+        "Artemis, Houston CAPCOM. Telemetry verifies descent stage helium pressure nominal. You are GO for powered descent initiation (PDI).",
       simulatedDelaySeconds: 1.3,
-      sentAtUtc: 'MET 74:15:20',
+      sentAtUtc: "MET 74:15:20",
       isReadBackConfirmed: true,
     },
     {
-      messageId: 'm2',
-      sender: 'COMMANDER',
-      recipient: 'CAPCOM',
-      priority: 'ROUTINE',
-      subject: 'PDI Read-Back',
-      messageText: 'Houston, Artemis copies GO for PDI. Radar altimeter locked at 15 km, master arm energized, thrusters burning.',
+      messageId: "m2",
+      sender: "COMMANDER",
+      recipient: "CAPCOM",
+      priority: "ROUTINE",
+      subject: "PDI Read-Back",
+      messageText:
+        "Houston, Artemis copies GO for PDI. Radar altimeter locked at 15 km, master arm energized, thrusters burning.",
       simulatedDelaySeconds: 1.3,
-      sentAtUtc: 'MET 74:15:24',
+      sentAtUtc: "MET 74:15:24",
       isReadBackConfirmed: true,
     },
   ]);
 
-  const [inputMessage, setInputMessage] = useState<string>('Verify secondary oxygen loop pressure prior to hatch ingress.');
+  const [inputMessage, setInputMessage] = useState<string>(
+    "Verify secondary oxygen loop pressure prior to hatch ingress.",
+  );
   const [isTransmitting, setIsTransmitting] = useState<boolean>(false);
   const [transitCountdown, setTransitCountdown] = useState<number>(0);
 
-  const delaySec = targetBody === 'Moon' ? 1.3 : 180.0; // Mars 3-min delay simulated
+  const delaySec = targetBody === "Moon" ? 1.3 : 180.0; // Mars 3-min delay simulated
 
   const handleSendMessage = () => {
     if (!inputMessage.trim() || isTransmitting) return;
@@ -151,23 +178,26 @@ export const MissionComms3D: React.FC = () => {
       });
     }, 1000);
 
-    setTimeout(() => {
-      setIsTransmitting(false);
-      setMessages((prev) => [
-        ...prev,
-        {
-          messageId: `msg-${Date.now()}`,
-          sender: 'CAPCOM',
-          recipient: 'CREW',
-          priority: 'PRIORITY',
-          subject: 'Flight Directive',
-          messageText: inputMessage,
-          simulatedDelaySeconds: delaySec,
-          sentAtUtc: 'MET 74:18:02',
-          isReadBackConfirmed: true,
-        },
-      ]);
-    }, Math.min(3500, delaySec * 1000));
+    setTimeout(
+      () => {
+        setIsTransmitting(false);
+        setMessages((prev) => [
+          ...prev,
+          {
+            messageId: `msg-${Date.now()}`,
+            sender: "CAPCOM",
+            recipient: "CREW",
+            priority: "PRIORITY",
+            subject: "Flight Directive",
+            messageText: inputMessage,
+            simulatedDelaySeconds: delaySec,
+            sentAtUtc: "MET 74:18:02",
+            isReadBackConfirmed: true,
+          },
+        ]);
+      },
+      Math.min(3500, delaySec * 1000),
+    );
   };
 
   return (
@@ -186,7 +216,8 @@ export const MissionComms3D: React.FC = () => {
               </span>
             </h2>
             <p className="text-xs text-[#94a3b8] font-mono">
-              CAPCOM Voice Conduit // 3-Way Read-Back Syntax // Interplanetary Latency Buffer
+              CAPCOM Voice Conduit // 3-Way Read-Back Syntax // Interplanetary
+              Latency Buffer
             </p>
           </div>
         </div>
@@ -194,21 +225,21 @@ export const MissionComms3D: React.FC = () => {
         {/* Destination Toggle */}
         <div className="flex items-center gap-1.5 bg-[#050914] p-1 rounded-xl border border-[#1e293b]">
           <button
-            onClick={() => setTargetBody('Moon')}
+            onClick={() => setTargetBody("Moon")}
             className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-colors ${
-              targetBody === 'Moon'
-                ? 'bg-cyan-600 text-white shadow-sm'
-                : 'text-[#94a3b8] hover:text-white'
+              targetBody === "Moon"
+                ? "bg-cyan-600 text-white shadow-sm"
+                : "text-[#94a3b8] hover:text-white"
             }`}
           >
             Moon (~1.3s DSN)
           </button>
           <button
-            onClick={() => setTargetBody('Mars')}
+            onClick={() => setTargetBody("Mars")}
             className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-colors ${
-              targetBody === 'Mars'
-                ? 'bg-amber-600 text-white shadow-sm'
-                : 'text-[#94a3b8] hover:text-white'
+              targetBody === "Mars"
+                ? "bg-amber-600 text-white shadow-sm"
+                : "text-[#94a3b8] hover:text-white"
             }`}
           >
             Mars (~180s Buffer)
@@ -219,11 +250,22 @@ export const MissionComms3D: React.FC = () => {
       {/* 3D Antenna & Spacecraft Canvas */}
       <div className="relative w-full h-[460px] bg-[#030712] cursor-grab active:cursor-grabbing">
         <Canvas camera={{ position: [0, 4.0, 9.0], fov: 46 }}>
-          <color attach="background" args={['#030712']} />
+          <color attach="background" args={["#030712"]} />
           <ambientLight intensity={0.4} />
           <directionalLight position={[10, 15, 8]} intensity={1.7} castShadow />
-          <directionalLight position={[-8, 4, -4]} intensity={0.3} color="#38bdf8" />
-          <Stars radius={100} depth={50} count={2200} factor={4} saturation={0} fade />
+          <directionalLight
+            position={[-8, 4, -4]}
+            intensity={0.3}
+            color="#38bdf8"
+          />
+          <Stars
+            radius={100}
+            depth={50}
+            count={2200}
+            factor={4}
+            saturation={0}
+            fade
+          />
 
           <Suspense fallback={null}>
             <DSNStationAndSatellite
@@ -245,9 +287,12 @@ export const MissionComms3D: React.FC = () => {
           <div className="absolute top-4 left-4 p-3 rounded-xl bg-amber-950/90 backdrop-blur-md border border-amber-500 text-amber-200 text-xs font-mono flex items-center gap-2 animate-pulse">
             <Radio className="w-5 h-5 text-amber-400 shrink-0" />
             <div>
-              <p className="font-bold text-amber-300">MICROWAVE PACKET IN FLIGHT...</p>
+              <p className="font-bold text-amber-300">
+                MICROWAVE PACKET IN FLIGHT...
+              </p>
               <p className="text-[11px] text-amber-200/80">
-                Speed-of-light propagation delay: {delaySec}s ({targetBody} orbital range)
+                Speed-of-light propagation delay: {delaySec}s ({targetBody}{" "}
+                orbital range)
               </p>
             </div>
           </div>
@@ -317,7 +362,9 @@ export const MissionComms3D: React.FC = () => {
             className="w-full mt-2 py-2 px-3 rounded-xl bg-cyan-600 hover:bg-cyan-500 disabled:opacity-40 text-white font-mono text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md shadow-cyan-950/50"
           >
             <Send className="w-3.5 h-3.5" />
-            {isTransmitting ? `UPLINKING (${transitCountdown}s)...` : `DISPATCH OVER DSN (${delaySec}s)`}
+            {isTransmitting
+              ? `UPLINKING (${transitCountdown}s)...`
+              : `DISPATCH OVER DSN (${delaySec}s)`}
           </button>
         </div>
       </div>
