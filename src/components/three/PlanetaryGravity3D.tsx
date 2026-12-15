@@ -1,7 +1,7 @@
-import React, { useState, useRef, Suspense } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, Stars } from '@react-three/drei';
-import * as THREE from 'three';
+import React, { useState, useRef, Suspense } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
+import { OrbitControls, Stars } from "@react-three/drei";
+import * as THREE from "three";
 import {
   RotateCcw,
   Activity,
@@ -12,7 +12,7 @@ import {
   Play,
   Layers,
   Wind,
-} from 'lucide-react';
+} from "lucide-react";
 
 interface GravityBody {
   id: string;
@@ -25,28 +25,28 @@ interface GravityBody {
 
 const BODIES: Record<string, GravityBody> = {
   Earth: {
-    id: 'Earth',
-    name: 'Earth (1.0g)',
+    id: "Earth",
+    name: "Earth (1.0g)",
     gravityMps2: 9.81,
     pressureKpa: 101.3,
-    atmosphereName: '78% N2, 21% O2 (Dense)',
-    terrainColor: '#15803D',
+    atmosphereName: "78% N2, 21% O2 (Dense)",
+    terrainColor: "#15803D",
   },
   Mars: {
-    id: 'Mars',
-    name: 'Mars (0.38g)',
+    id: "Mars",
+    name: "Mars (0.38g)",
     gravityMps2: 3.72,
     pressureKpa: 0.636,
-    atmosphereName: '95% CO2 (Thin, 6 mbar)',
-    terrainColor: '#B45309',
+    atmosphereName: "95% CO2 (Thin, 6 mbar)",
+    terrainColor: "#B45309",
   },
   Moon: {
-    id: 'Moon',
-    name: 'Moon (0.165g)',
+    id: "Moon",
+    name: "Moon (0.165g)",
     gravityMps2: 1.62,
     pressureKpa: 0.0000000001,
-    atmosphereName: 'Hard Vacuum (<10^-10 Torr)',
-    terrainColor: '#475569',
+    atmosphereName: "Hard Vacuum (<10^-10 Torr)",
+    terrainColor: "#475569",
   },
 };
 
@@ -177,7 +177,11 @@ function PhysicsSimulationScene({
         {/* Visor */}
         <mesh position={[0, 1.04, 0.09]}>
           <sphereGeometry args={[0.14, 16, 16, 0, Math.PI]} />
-          <meshStandardMaterial color="#FFD700" metalness={0.9} roughness={0.1} />
+          <meshStandardMaterial
+            color="#FFD700"
+            metalness={0.9}
+            roughness={0.1}
+          />
         </mesh>
       </group>
 
@@ -191,7 +195,7 @@ function PhysicsSimulationScene({
 }
 
 export const PlanetaryGravity3D: React.FC = () => {
-  const [selectedBodyKey, setSelectedBodyKey] = useState<string>('Mars');
+  const [selectedBodyKey, setSelectedBodyKey] = useState<string>("Mars");
   const [isJumping, setIsJumping] = useState(false);
   const [isThrowing, setIsThrowing] = useState(false);
 
@@ -243,8 +247,8 @@ export const PlanetaryGravity3D: React.FC = () => {
               }}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                 selectedBodyKey === k
-                  ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 shadow-[0_0_10px_rgba(6,182,212,0.2)]'
-                  : 'bg-slate-800 text-slate-400 border border-slate-700 hover:text-white'
+                  ? "bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 shadow-[0_0_10px_rgba(6,182,212,0.2)]"
+                  : "bg-slate-800 text-slate-400 border border-slate-700 hover:text-white"
               }`}
             >
               {BODIES[k].name}
@@ -256,11 +260,22 @@ export const PlanetaryGravity3D: React.FC = () => {
       {/* Main 3D Canvas */}
       <div className="h-[480px] lg:h-[540px] w-full relative">
         <Canvas camera={{ position: [0, 1.8, 4.2], fov: 45 }}>
-          <color attach="background" args={['#030712']} />
+          <color attach="background" args={["#030712"]} />
           <ambientLight intensity={0.4} />
           <directionalLight position={[5, 8, 4]} intensity={1.2} />
-          <directionalLight position={[-4, -2, -2]} intensity={0.3} color="#38BDF8" />
-          <Stars radius={50} depth={30} count={2000} factor={2} fade speed={1} />
+          <directionalLight
+            position={[-4, -2, -2]}
+            intensity={0.3}
+            color="#38BDF8"
+          />
+          <Stars
+            radius={50}
+            depth={30}
+            count={2000}
+            factor={2}
+            fade
+            speed={1}
+          />
 
           <Suspense fallback={null}>
             <PhysicsSimulationScene
@@ -301,17 +316,21 @@ export const PlanetaryGravity3D: React.FC = () => {
             <div className="mt-2.5 pt-2.5 border-t border-slate-800 space-y-1.5 text-xs font-mono">
               <div className="flex justify-between">
                 <span className="text-slate-400">JUMP PEAK:</span>
-                <span className="text-emerald-400 font-bold">{peakHeightM.toFixed(2)} m</span>
+                <span className="text-emerald-400 font-bold">
+                  {peakHeightM.toFixed(2)} m
+                </span>
               </div>
               <div className="flex justify-between">
                 <span className="text-slate-400">HANG TIME:</span>
-                <span className="text-amber-400 font-bold">{hangTimeSec.toFixed(2)} s</span>
+                <span className="text-amber-400 font-bold">
+                  {hangTimeSec.toFixed(2)} s
+                </span>
               </div>
               <div className="flex justify-between">
                 <span className="text-slate-400">PRESSURE:</span>
                 <span className="text-slate-200">
                   {activeBody.pressureKpa < 0.001
-                    ? '<0.001 kPa'
+                    ? "<0.001 kPa"
                     : `${activeBody.pressureKpa.toFixed(2)} kPa`}
                 </span>
               </div>
@@ -332,12 +351,12 @@ export const PlanetaryGravity3D: React.FC = () => {
             disabled={isJumping}
             className={`px-4 py-2 rounded-xl text-xs font-mono font-bold transition-all flex items-center gap-2 shadow-lg ${
               isJumping
-                ? 'bg-emerald-500/30 text-emerald-300 border border-emerald-500/50'
-                : 'bg-cyan-500 hover:bg-cyan-400 text-slate-950 shadow-[0_0_15px_rgba(6,182,212,0.4)]'
+                ? "bg-emerald-500/30 text-emerald-300 border border-emerald-500/50"
+                : "bg-cyan-500 hover:bg-cyan-400 text-slate-950 shadow-[0_0_15px_rgba(6,182,212,0.4)]"
             }`}
           >
             <ArrowUp className="w-4 h-4" />
-            {isJumping ? 'IN HANG TIME...' : 'EXECUTE JUMP TEST'}
+            {isJumping ? "IN HANG TIME..." : "EXECUTE JUMP TEST"}
           </button>
 
           <button
