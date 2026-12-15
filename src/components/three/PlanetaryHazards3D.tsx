@@ -1,7 +1,7 @@
-import React, { useState, useRef, Suspense } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, Stars } from '@react-three/drei';
-import * as THREE from 'three';
+import React, { useState, useRef, Suspense } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
+import { OrbitControls, Stars } from "@react-three/drei";
+import * as THREE from "three";
 import {
   RotateCcw,
   Sun,
@@ -11,7 +11,7 @@ import {
   Layers,
   Thermometer,
   AlertTriangle,
-} from 'lucide-react';
+} from "lucide-react";
 
 interface HazardSiteMode {
   id: string;
@@ -19,37 +19,40 @@ interface HazardSiteMode {
   radiationMicroSvYr: number;
   tempMinC: number;
   tempMaxC: number;
-  dustHazardLevel: 'SEVERE' | 'MODERATE' | 'NONE';
+  dustHazardLevel: "SEVERE" | "MODERATE" | "NONE";
   description: string;
 }
 
 const MODES: Record<string, HazardSiteMode> = {
   exposed: {
-    id: 'exposed',
-    name: 'Unshielded Surface Site',
+    id: "exposed",
+    name: "Unshielded Surface Site",
     radiationMicroSvYr: 240000,
     tempMinC: -125,
     tempMaxC: 20,
-    dustHazardLevel: 'SEVERE',
-    description: 'Direct surface exposure with zero mass shielding. Incurring continuous Galactic Cosmic Rays, periodic Solar Particle Events, and electrostatic perchlorate dust accumulation.',
+    dustHazardLevel: "SEVERE",
+    description:
+      "Direct surface exposure with zero mass shielding. Incurring continuous Galactic Cosmic Rays, periodic Solar Particle Events, and electrostatic perchlorate dust accumulation.",
   },
   berm: {
-    id: 'berm',
-    name: '2.5m Regolith Berm Burial',
+    id: "berm",
+    name: "2.5m Regolith Berm Burial",
     radiationMicroSvYr: 12000,
     tempMinC: -40,
     tempMaxC: 0,
-    dustHazardLevel: 'MODERATE',
-    description: 'Habitat covered by 2.5 meters of processed regolith overburden (500 g/cm2). Blocks 95% of cosmic rays and micrometeoroids while damping thermal extremes.',
+    dustHazardLevel: "MODERATE",
+    description:
+      "Habitat covered by 2.5 meters of processed regolith overburden (500 g/cm2). Blocks 95% of cosmic rays and micrometeoroids while damping thermal extremes.",
   },
   lava_tube: {
-    id: 'lava_tube',
-    name: 'Subsurface Basaltic Lava Tube',
+    id: "lava_tube",
+    name: "Subsurface Basaltic Lava Tube",
     radiationMicroSvYr: 2500,
     tempMinC: -20,
     tempMaxC: -20,
-    dustHazardLevel: 'NONE',
-    description: 'Natural underground cavern beneath 15 meters of solid basaltic bedrock. Complete protection from cosmic radiation, zero surface dust storms, and a perpetual stable temperature.',
+    dustHazardLevel: "NONE",
+    description:
+      "Natural underground cavern beneath 15 meters of solid basaltic bedrock. Complete protection from cosmic radiation, zero surface dust storms, and a perpetual stable temperature.",
   },
 };
 
@@ -70,7 +73,8 @@ function DustStormParticles({ active }: { active: boolean }) {
 
   useFrame((_, delta) => {
     if (!active || !pointsRef.current) return;
-    const array = pointsRef.current.geometry.attributes.position.array as Float32Array;
+    const array = pointsRef.current.geometry.attributes.position
+      .array as Float32Array;
     for (let i = 0; i < count; i++) {
       array[i * 3] += 3.0 * delta; // Horizontal wind
       array[i * 3 + 1] += (Math.random() - 0.5) * 0.4 * delta;
@@ -98,8 +102,8 @@ function DustStormParticles({ active }: { active: boolean }) {
 }
 
 function HabitatShieldingScene({ mode }: { mode: string }) {
-  const isBerm = mode === 'berm';
-  const isLavaTube = mode === 'lava_tube';
+  const isBerm = mode === "berm";
+  const isLavaTube = mode === "lava_tube";
 
   return (
     <group>
@@ -107,7 +111,7 @@ function HabitatShieldingScene({ mode }: { mode: string }) {
       <mesh position={[0, -0.05, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[14, 14]} />
         <meshStandardMaterial
-          color={isLavaTube ? '#1E293B' : '#9A3412'}
+          color={isLavaTube ? "#1E293B" : "#9A3412"}
           roughness={0.9}
         />
       </mesh>
@@ -116,7 +120,12 @@ function HabitatShieldingScene({ mode }: { mode: string }) {
       {isLavaTube && (
         <mesh position={[0, 2.2, 0]} rotation={[0, 0, 0]}>
           <cylinderGeometry args={[2.8, 2.8, 6.0, 24, 1, true, 0, Math.PI]} />
-          <meshStandardMaterial color="#0F172A" metalness={0.8} roughness={0.9} side={THREE.DoubleSide} />
+          <meshStandardMaterial
+            color="#0F172A"
+            metalness={0.8}
+            roughness={0.9}
+            side={THREE.DoubleSide}
+          />
         </mesh>
       )}
 
@@ -131,7 +140,9 @@ function HabitatShieldingScene({ mode }: { mode: string }) {
           />
         </mesh>
         <mesh position={[0, 0.6, 0]}>
-          <sphereGeometry args={[1.1, 24, 16, 0, Math.PI * 2, 0, Math.PI / 2]} />
+          <sphereGeometry
+            args={[1.1, 24, 16, 0, Math.PI * 2, 0, Math.PI / 2]}
+          />
           <meshStandardMaterial color="#E2E8F0" />
         </mesh>
 
@@ -145,7 +156,9 @@ function HabitatShieldingScene({ mode }: { mode: string }) {
       {/* Regolith Berm Mounding (If Berm Mode) */}
       {isBerm && (
         <mesh position={[0, 0.8, 0]}>
-          <sphereGeometry args={[1.7, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2]} />
+          <sphereGeometry
+            args={[1.7, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2]}
+          />
           <meshStandardMaterial
             color="#7C2D12"
             roughness={0.95}
@@ -160,7 +173,11 @@ function HabitatShieldingScene({ mode }: { mode: string }) {
         <group position={[-2.4, 0.8, 0]} rotation={[0.4, 0, 0]}>
           <mesh>
             <boxGeometry args={[1.4, 1.8, 0.05]} />
-            <meshStandardMaterial color="#0284C7" metalness={0.9} roughness={0.1} />
+            <meshStandardMaterial
+              color="#0284C7"
+              metalness={0.9}
+              roughness={0.1}
+            />
           </mesh>
           {/* Mast Support */}
           <mesh position={[0, -0.6, -0.2]}>
@@ -171,13 +188,13 @@ function HabitatShieldingScene({ mode }: { mode: string }) {
       )}
 
       {/* Dust Particles */}
-      <DustStormParticles active={mode === 'exposed'} />
+      <DustStormParticles active={mode === "exposed"} />
     </group>
   );
 }
 
 export const PlanetaryHazards3D: React.FC = () => {
-  const [selectedModeKey, setSelectedModeKey] = useState<string>('exposed');
+  const [selectedModeKey, setSelectedModeKey] = useState<string>("exposed");
   const activeMode = MODES[selectedModeKey] || MODES.exposed;
 
   return (
@@ -198,7 +215,8 @@ export const PlanetaryHazards3D: React.FC = () => {
               </span>
             </div>
             <p className="text-xs text-slate-400 mt-0.5">
-              GCR Radiation • SPE Solar Storms • Perchlorate Dust • Lava Tube Shelters
+              GCR Radiation • SPE Solar Storms • Perchlorate Dust • Lava Tube
+              Shelters
             </p>
           </div>
         </div>
@@ -211,8 +229,8 @@ export const PlanetaryHazards3D: React.FC = () => {
               onClick={() => setSelectedModeKey(k)}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                 selectedModeKey === k
-                  ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40 shadow-[0_0_10px_rgba(245,158,11,0.2)]'
-                  : 'bg-slate-800 text-slate-400 border border-slate-700 hover:text-white'
+                  ? "bg-amber-500/20 text-amber-300 border border-amber-500/40 shadow-[0_0_10px_rgba(245,158,11,0.2)]"
+                  : "bg-slate-800 text-slate-400 border border-slate-700 hover:text-white"
               }`}
             >
               {MODES[k].name}
@@ -224,15 +242,28 @@ export const PlanetaryHazards3D: React.FC = () => {
       {/* Main 3D Canvas */}
       <div className="h-[480px] lg:h-[540px] w-full relative">
         <Canvas camera={{ position: [0, 2.2, 5.2], fov: 45 }}>
-          <color attach="background" args={['#030712']} />
-          <ambientLight intensity={selectedModeKey === 'lava_tube' ? 0.2 : 0.4} />
+          <color attach="background" args={["#030712"]} />
+          <ambientLight
+            intensity={selectedModeKey === "lava_tube" ? 0.2 : 0.4}
+          />
           <directionalLight
             position={[5, 7, 4]}
-            intensity={selectedModeKey === 'lava_tube' ? 0.3 : 1.4}
+            intensity={selectedModeKey === "lava_tube" ? 0.3 : 1.4}
             color="#F59E0B"
           />
-          <directionalLight position={[-4, -2, -2]} intensity={0.2} color="#38BDF8" />
-          <Stars radius={50} depth={30} count={2000} factor={2} fade speed={1} />
+          <directionalLight
+            position={[-4, -2, -2]}
+            intensity={0.2}
+            color="#38BDF8"
+          />
+          <Stars
+            radius={50}
+            depth={30}
+            count={2000}
+            factor={2}
+            fade
+            speed={1}
+          />
 
           <Suspense fallback={null}>
             <HabitatShieldingScene mode={selectedModeKey} />
@@ -258,15 +289,17 @@ export const PlanetaryHazards3D: React.FC = () => {
               <span
                 className={`text-2xl font-mono font-bold ${
                   activeMode.radiationMicroSvYr > 100000
-                    ? 'text-rose-400'
+                    ? "text-rose-400"
                     : activeMode.radiationMicroSvYr > 10000
-                    ? 'text-amber-400'
-                    : 'text-emerald-400'
+                      ? "text-amber-400"
+                      : "text-emerald-400"
                 }`}
               >
                 {(activeMode.radiationMicroSvYr / 1000).toFixed(1)}
               </span>
-              <span className="text-xs font-mono text-slate-400">mSv / year</span>
+              <span className="text-xs font-mono text-slate-400">
+                mSv / year
+              </span>
             </div>
 
             <div className="mt-2.5 pt-2.5 border-t border-slate-800 space-y-1.5 text-xs font-mono">
@@ -280,11 +313,11 @@ export const PlanetaryHazards3D: React.FC = () => {
                 <span className="text-slate-400">DUST HAZARD:</span>
                 <span
                   className={`font-bold ${
-                    activeMode.dustHazardLevel === 'SEVERE'
-                      ? 'text-rose-400'
-                      : activeMode.dustHazardLevel === 'MODERATE'
-                      ? 'text-amber-400'
-                      : 'text-emerald-400'
+                    activeMode.dustHazardLevel === "SEVERE"
+                      ? "text-rose-400"
+                      : activeMode.dustHazardLevel === "MODERATE"
+                        ? "text-amber-400"
+                        : "text-emerald-400"
                   }`}
                 >
                   {activeMode.dustHazardLevel}
@@ -293,11 +326,11 @@ export const PlanetaryHazards3D: React.FC = () => {
               <div className="flex justify-between">
                 <span className="text-slate-400">GCR SHIELDING:</span>
                 <span className="text-emerald-400 font-bold">
-                  {selectedModeKey === 'lava_tube'
-                    ? '99% (SOLID BASALT)'
-                    : selectedModeKey === 'berm'
-                    ? '95% (2.5m REGOLITH)'
-                    : '0% (UNSHIELDED)'}
+                  {selectedModeKey === "lava_tube"
+                    ? "99% (SOLID BASALT)"
+                    : selectedModeKey === "berm"
+                      ? "95% (2.5m REGOLITH)"
+                      : "0% (UNSHIELDED)"}
                 </span>
               </div>
             </div>
@@ -312,7 +345,9 @@ export const PlanetaryHazards3D: React.FC = () => {
               {activeMode.name}
             </h4>
           </div>
-          <p className="text-xs text-slate-300 leading-relaxed">{activeMode.description}</p>
+          <p className="text-xs text-slate-300 leading-relaxed">
+            {activeMode.description}
+          </p>
         </div>
       </div>
     </div>
