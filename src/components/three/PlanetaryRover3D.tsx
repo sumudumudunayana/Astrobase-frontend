@@ -1,7 +1,7 @@
-import React, { useState, useRef, useEffect, Suspense } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, Stars, Text } from '@react-three/drei';
-import * as THREE from 'three';
+import React, { useState, useRef, useEffect, Suspense } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
+import { OrbitControls, Stars, Text } from "@react-three/drei";
+import * as THREE from "three";
 import {
   Compass,
   RotateCcw,
@@ -22,7 +22,7 @@ import {
   CheckCircle2,
   AlertTriangle,
   Cpu,
-} from 'lucide-react';
+} from "lucide-react";
 
 interface RoverState {
   x: number;
@@ -54,7 +54,9 @@ const RockerBogieRover: React.FC<{
 
     // Articulate rocker suspension slightly if driving over uneven surface
     if (leftRockerRef.current && rightRockerRef.current) {
-      const wobble = Math.sin(state.clock.elapsedTime * 4) * roverState.rockerSuspensionAngle;
+      const wobble =
+        Math.sin(state.clock.elapsedTime * 4) *
+        roverState.rockerSuspensionAngle;
       leftRockerRef.current.rotation.z = wobble;
       rightRockerRef.current.rotation.z = -wobble * 0.8;
     }
@@ -85,7 +87,11 @@ const RockerBogieRover: React.FC<{
       <group position={[0, 0.55, 1.2]} rotation={[0.2, 0, 0]}>
         <mesh>
           <cylinderGeometry args={[0.28, 0.28, 0.8, 16]} />
-          <meshStandardMaterial color="#475569" metalness={0.8} roughness={0.3} />
+          <meshStandardMaterial
+            color="#475569"
+            metalness={0.8}
+            roughness={0.3}
+          />
         </mesh>
         {/* Cooling fins */}
         {[0, Math.PI / 4, Math.PI / 2, (3 * Math.PI) / 4].map((rot, idx) => (
@@ -112,16 +118,28 @@ const RockerBogieRover: React.FC<{
           {/* Dual NavCam lenses */}
           <mesh position={[-0.09, 0, -0.16]} rotation={[Math.PI / 2, 0, 0]}>
             <cylinderGeometry args={[0.04, 0.04, 0.08, 12]} />
-            <meshStandardMaterial color="#0284c7" metalness={0.9} roughness={0.1} />
+            <meshStandardMaterial
+              color="#0284c7"
+              metalness={0.9}
+              roughness={0.1}
+            />
           </mesh>
           <mesh position={[0.09, 0, -0.16]} rotation={[Math.PI / 2, 0, 0]}>
             <cylinderGeometry args={[0.04, 0.04, 0.08, 12]} />
-            <meshStandardMaterial color="#0284c7" metalness={0.9} roughness={0.1} />
+            <meshStandardMaterial
+              color="#0284c7"
+              metalness={0.9}
+              roughness={0.1}
+            />
           </mesh>
           {/* SuperCam laser optics */}
           <mesh position={[0, 0.06, -0.16]} rotation={[Math.PI / 2, 0, 0]}>
             <cylinderGeometry args={[0.03, 0.03, 0.09, 12]} />
-            <meshStandardMaterial color="#ef4444" emissive="#b91c1c" emissiveIntensity={0.8} />
+            <meshStandardMaterial
+              color="#ef4444"
+              emissive="#b91c1c"
+              emissiveIntensity={0.8}
+            />
           </mesh>
         </group>
       </group>
@@ -158,7 +176,11 @@ const RockerBogieRover: React.FC<{
           ref={(el) => el && (wheelsRef.current[0] = el)}
         >
           <cylinderGeometry args={[0.24, 0.24, 0.22, 24]} />
-          <meshStandardMaterial color="#1e293b" roughness={0.8} metalness={0.3} />
+          <meshStandardMaterial
+            color="#1e293b"
+            roughness={0.8}
+            metalness={0.3}
+          />
         </mesh>
         {/* Mid Wheel */}
         <mesh
@@ -167,7 +189,11 @@ const RockerBogieRover: React.FC<{
           ref={(el) => el && (wheelsRef.current[1] = el)}
         >
           <cylinderGeometry args={[0.24, 0.24, 0.22, 24]} />
-          <meshStandardMaterial color="#1e293b" roughness={0.8} metalness={0.3} />
+          <meshStandardMaterial
+            color="#1e293b"
+            roughness={0.8}
+            metalness={0.3}
+          />
         </mesh>
         {/* Rear Wheel */}
         <mesh
@@ -176,7 +202,11 @@ const RockerBogieRover: React.FC<{
           ref={(el) => el && (wheelsRef.current[2] = el)}
         >
           <cylinderGeometry args={[0.24, 0.24, 0.22, 24]} />
-          <meshStandardMaterial color="#1e293b" roughness={0.8} metalness={0.3} />
+          <meshStandardMaterial
+            color="#1e293b"
+            roughness={0.8}
+            metalness={0.3}
+          />
         </mesh>
       </group>
 
@@ -194,7 +224,11 @@ const RockerBogieRover: React.FC<{
           ref={(el) => el && (wheelsRef.current[3] = el)}
         >
           <cylinderGeometry args={[0.24, 0.24, 0.22, 24]} />
-          <meshStandardMaterial color="#1e293b" roughness={0.8} metalness={0.3} />
+          <meshStandardMaterial
+            color="#1e293b"
+            roughness={0.8}
+            metalness={0.3}
+          />
         </mesh>
         {/* Mid Wheel */}
         <mesh
@@ -203,7 +237,11 @@ const RockerBogieRover: React.FC<{
           ref={(el) => el && (wheelsRef.current[4] = el)}
         >
           <cylinderGeometry args={[0.24, 0.24, 0.22, 24]} />
-          <meshStandardMaterial color="#1e293b" roughness={0.8} metalness={0.3} />
+          <meshStandardMaterial
+            color="#1e293b"
+            roughness={0.8}
+            metalness={0.3}
+          />
         </mesh>
         {/* Rear Wheel */}
         <mesh
@@ -212,7 +250,11 @@ const RockerBogieRover: React.FC<{
           ref={(el) => el && (wheelsRef.current[5] = el)}
         >
           <cylinderGeometry args={[0.24, 0.24, 0.22, 24]} />
-          <meshStandardMaterial color="#1e293b" roughness={0.8} metalness={0.3} />
+          <meshStandardMaterial
+            color="#1e293b"
+            roughness={0.8}
+            metalness={0.3}
+          />
         </mesh>
       </group>
     </group>
@@ -258,32 +300,36 @@ export const PlanetaryRover3D: React.FC = () => {
     isAutoNavActive: true,
   });
 
-  const [latencyMode, setLatencyMode] = useState<'moon' | 'mars'>('mars');
+  const [latencyMode, setLatencyMode] = useState<"moon" | "mars">("mars");
   const [commandQueue, setCommandQueue] = useState<
-    { id: string; command: string; status: 'queued' | 'transmitting' | 'executed' }[]
+    {
+      id: string;
+      command: string;
+      status: "queued" | "transmitting" | "executed";
+    }[]
   >([]);
   const [isDriving, setIsDriving] = useState(false);
 
   // Communication delay in seconds
-  const delaySec = latencyMode === 'moon' ? 1.3 : 3.5; // Mars 3.5s simulated buffer
+  const delaySec = latencyMode === "moon" ? 1.3 : 3.5; // Mars 3.5s simulated buffer
 
   const queueCommand = (cmd: string, actionFn: () => void) => {
     const cmdId = Math.random().toString(36).substring(2, 9);
     setCommandQueue((prev) => [
       ...prev.slice(-3),
-      { id: cmdId, command: cmd, status: 'transmitting' },
+      { id: cmdId, command: cmd, status: "transmitting" },
     ]);
 
     setTimeout(() => {
       setCommandQueue((prev) =>
-        prev.map((c) => (c.id === cmdId ? { ...c, status: 'executed' } : c))
+        prev.map((c) => (c.id === cmdId ? { ...c, status: "executed" } : c)),
       );
       actionFn();
     }, delaySec * 1000);
   };
 
   const handleDriveForward = () => {
-    queueCommand('DRIVE_FORWARD (0.8m)', () => {
+    queueCommand("DRIVE_FORWARD (0.8m)", () => {
       setIsDriving(true);
       setRoverState((prev) => {
         const dist = 0.8;
@@ -301,7 +347,7 @@ export const PlanetaryRover3D: React.FC = () => {
   };
 
   const handleDriveReverse = () => {
-    queueCommand('DRIVE_REVERSE (0.6m)', () => {
+    queueCommand("DRIVE_REVERSE (0.6m)", () => {
       setIsDriving(true);
       setRoverState((prev) => {
         const dist = 0.6;
@@ -319,7 +365,7 @@ export const PlanetaryRover3D: React.FC = () => {
   };
 
   const handleSteerLeft = () => {
-    queueCommand('STEER_AZIMUTH (-25°)', () => {
+    queueCommand("STEER_AZIMUTH (-25°)", () => {
       setRoverState((prev) => ({
         ...prev,
         heading: prev.heading + 0.43,
@@ -329,7 +375,7 @@ export const PlanetaryRover3D: React.FC = () => {
   };
 
   const handleSteerRight = () => {
-    queueCommand('STEER_AZIMUTH (+25°)', () => {
+    queueCommand("STEER_AZIMUTH (+25°)", () => {
       setRoverState((prev) => ({
         ...prev,
         heading: prev.heading - 0.43,
@@ -375,7 +421,8 @@ export const PlanetaryRover3D: React.FC = () => {
               </span>
             </h2>
             <p className="text-xs text-[#94a3b8] font-mono">
-              6-Wheel Independent Steer // Speed of Light Signal Delay Buffer // AutoNav Stereo Vision
+              6-Wheel Independent Steer // Speed of Light Signal Delay Buffer //
+              AutoNav Stereo Vision
             </p>
           </div>
         </div>
@@ -384,21 +431,21 @@ export const PlanetaryRover3D: React.FC = () => {
         <div className="flex items-center gap-2">
           <div className="flex items-center gap-1.5 bg-[#050914] p-1 rounded-xl border border-[#1e293b]">
             <button
-              onClick={() => setLatencyMode('moon')}
+              onClick={() => setLatencyMode("moon")}
               className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-colors ${
-                latencyMode === 'moon'
-                  ? 'bg-cyan-600 text-white shadow-sm'
-                  : 'text-[#94a3b8] hover:text-white'
+                latencyMode === "moon"
+                  ? "bg-cyan-600 text-white shadow-sm"
+                  : "text-[#94a3b8] hover:text-white"
               }`}
             >
               Moon (~1.3s DTE)
             </button>
             <button
-              onClick={() => setLatencyMode('mars')}
+              onClick={() => setLatencyMode("mars")}
               className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-colors ${
-                latencyMode === 'mars'
-                  ? 'bg-amber-600 text-white shadow-sm'
-                  : 'text-[#94a3b8] hover:text-white'
+                latencyMode === "mars"
+                  ? "bg-amber-600 text-white shadow-sm"
+                  : "text-[#94a3b8] hover:text-white"
               }`}
             >
               Mars (~3.5s Buffer)
@@ -418,11 +465,22 @@ export const PlanetaryRover3D: React.FC = () => {
       {/* 3D Canvas Viewport */}
       <div className="relative w-full h-[480px] bg-[#030712] cursor-grab active:cursor-grabbing">
         <Canvas camera={{ position: [3.5, 3.2, 4.5], fov: 45 }}>
-          <color attach="background" args={['#030712']} />
+          <color attach="background" args={["#030712"]} />
           <ambientLight intensity={0.4} />
           <directionalLight position={[8, 12, 6]} intensity={1.6} castShadow />
-          <directionalLight position={[-6, 4, -4]} intensity={0.3} color="#f97316" />
-          <Stars radius={100} depth={50} count={2200} factor={4} saturation={0} fade />
+          <directionalLight
+            position={[-6, 4, -4]}
+            intensity={0.3}
+            color="#f97316"
+          />
+          <Stars
+            radius={100}
+            depth={50}
+            count={2200}
+            factor={4}
+            saturation={0}
+            fade
+          />
 
           <Suspense fallback={null}>
             <RockerBogieRover roverState={roverState} isDriving={isDriving} />
@@ -442,13 +500,13 @@ export const PlanetaryRover3D: React.FC = () => {
         <div className="absolute top-4 left-4 p-3 rounded-xl bg-[#090d1a]/85 backdrop-blur-md border border-[#1e293b] text-xs font-mono space-y-2 min-w-[260px]">
           <div className="flex items-center justify-between">
             <span className="text-[#64748b]">COMMAND UPLINK QUEUE:</span>
-            <span className="text-cyan-400 font-bold">
-              {delaySec}s Latency
-            </span>
+            <span className="text-cyan-400 font-bold">{delaySec}s Latency</span>
           </div>
 
           {commandQueue.length === 0 ? (
-            <p className="text-[11px] text-[#64748b] italic">No pending packet commands...</p>
+            <p className="text-[11px] text-[#64748b] italic">
+              No pending packet commands...
+            </p>
           ) : (
             <div className="space-y-1.5">
               {commandQueue.map((item) => (
@@ -456,9 +514,13 @@ export const PlanetaryRover3D: React.FC = () => {
                   key={item.id}
                   className="flex items-center justify-between text-[11px] bg-[#050914] p-1.5 rounded-lg border border-[#1e293b]"
                 >
-                  <span className="text-slate-200 truncate">{item.command}</span>
-                  {item.status === 'transmitting' ? (
-                    <span className="text-amber-400 font-bold animate-pulse">UPLINKING...</span>
+                  <span className="text-slate-200 truncate">
+                    {item.command}
+                  </span>
+                  {item.status === "transmitting" ? (
+                    <span className="text-amber-400 font-bold animate-pulse">
+                      UPLINKING...
+                    </span>
                   ) : (
                     <span className="text-emerald-400 font-bold">EXECUTED</span>
                   )}
@@ -472,7 +534,9 @@ export const PlanetaryRover3D: React.FC = () => {
         <div className="absolute top-4 right-4 p-3 rounded-xl bg-[#090d1a]/85 backdrop-blur-md border border-[#1e293b] text-xs font-mono space-y-1 min-w-[220px]">
           <div className="flex items-center justify-between text-[#94a3b8]">
             <span>ROVER BATTERY:</span>
-            <span className="text-emerald-400 font-bold">{roverState.batteryPct.toFixed(1)}%</span>
+            <span className="text-emerald-400 font-bold">
+              {roverState.batteryPct.toFixed(1)}%
+            </span>
           </div>
           <div className="w-full bg-[#1e293b] h-1.5 rounded-full overflow-hidden">
             <div
@@ -488,7 +552,9 @@ export const PlanetaryRover3D: React.FC = () => {
           </div>
           <div className="flex items-center justify-between text-[#64748b]">
             <span>AUTONAV HAZARD:</span>
-            <span className="text-cyan-300 font-semibold">CLEAR (No rollover)</span>
+            <span className="text-cyan-300 font-semibold">
+              CLEAR (No rollover)
+            </span>
           </div>
         </div>
       </div>
@@ -563,8 +629,8 @@ export const PlanetaryRover3D: React.FC = () => {
               </button>
             </div>
             <div className="p-2 rounded-lg bg-[#050914] border border-[#1e293b] text-[11px] text-[#94a3b8]">
-              Stereoscopic NavCam pairs generate 3D stereo point clouds for real-time Autonomous
-              Hazard Avoidance (AutoNav).
+              Stereoscopic NavCam pairs generate 3D stereo point clouds for
+              real-time Autonomous Hazard Avoidance (AutoNav).
             </div>
           </div>
         </div>
@@ -578,19 +644,25 @@ export const PlanetaryRover3D: React.FC = () => {
           <div className="space-y-1.5 text-xs font-mono">
             <div className="flex justify-between">
               <span className="text-[#64748b]">Obstacle Clearance:</span>
-              <span className="text-cyan-300 font-bold">Up to 2x Wheel Dia</span>
+              <span className="text-cyan-300 font-bold">
+                Up to 2x Wheel Dia
+              </span>
             </div>
             <div className="flex justify-between">
-              <span className="text-[#64748b]">Differential Pitch Equalizer:</span>
+              <span className="text-[#64748b]">
+                Differential Pitch Equalizer:
+              </span>
               <span className="text-emerald-400 font-bold">Active Passive</span>
             </div>
             <div className="flex justify-between">
               <span className="text-[#64748b]">Wheel Drive Motors:</span>
-              <span className="text-white font-bold">6 Independent Brushless</span>
+              <span className="text-white font-bold">
+                6 Independent Brushless
+              </span>
             </div>
             <p className="text-[11px] text-[#64748b] pt-1 border-t border-[#1e293b]">
-              No springs or axels: distributes weight equally across all 6 wheels even when
-              climbing steep obstacles up to 45°.
+              No springs or axels: distributes weight equally across all 6
+              wheels even when climbing steep obstacles up to 45°.
             </p>
           </div>
         </div>
