@@ -1,13 +1,13 @@
-import React, { useRef, Suspense } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, Stars, Text, Line } from '@react-three/drei';
-import * as THREE from 'three';
-import type { RoverTelemetry, ScientificSample } from '../../types/training';
+import React, { useRef, Suspense } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
+import { OrbitControls, Stars, Text, Line } from "@react-three/drei";
+import * as THREE from "three";
+import type { RoverTelemetry, ScientificSample } from "../../types/training";
 
 interface PlanetaryMission3DProps {
   telemetry: RoverTelemetry;
   samples: ScientificSample[];
-  targetBody: 'Mars' | 'Moon' | string;
+  targetBody: "Mars" | "Moon" | string;
   isDrilling: boolean;
   drillProgress: number;
 }
@@ -34,27 +34,22 @@ const MissionRover: React.FC<{
       // Smooth lerp to telemetry coordinates
       const currentX = roverRef.current.position.x;
       const currentZ = roverRef.current.position.z;
-      roverRef.current.position.x = THREE.MathUtils.lerp(
-        currentX,
-        posX,
-        0.1
-      );
-      roverRef.current.position.z = THREE.MathUtils.lerp(
-        currentZ,
-        posZ,
-        0.1
-      );
+      roverRef.current.position.x = THREE.MathUtils.lerp(currentX, posX, 0.1);
+      roverRef.current.position.z = THREE.MathUtils.lerp(currentZ, posZ, 0.1);
       roverRef.current.rotation.y = THREE.MathUtils.lerp(
         roverRef.current.rotation.y,
         (heading * Math.PI) / 180,
-        0.1
+        0.1,
       );
 
       // Distance moved calculation
       const dx = roverRef.current.position.x - prevPosRef.current.x;
       const dz = roverRef.current.position.z - prevPosRef.current.z;
       const dist = Math.hypot(dx, dz);
-      prevPosRef.current = { x: roverRef.current.position.x, z: roverRef.current.position.z };
+      prevPosRef.current = {
+        x: roverRef.current.position.x,
+        z: roverRef.current.position.z,
+      };
 
       if (dist > 0.0002) {
         wheelAngleRef.current += (dist / 0.24) * 4;
@@ -75,7 +70,8 @@ const MissionRover: React.FC<{
 
     // Drill dust particle agitation
     if (dustParticlesRef.current && isDrilling) {
-      const positions = dustParticlesRef.current.geometry.attributes.position.array as Float32Array;
+      const positions = dustParticlesRef.current.geometry.attributes.position
+        .array as Float32Array;
       for (let i = 0; i < positions.length; i += 3) {
         positions[i + 1] += Math.random() * 0.015;
         if (positions[i + 1] > 0.35) {
@@ -193,7 +189,11 @@ const MissionRover: React.FC<{
             >
               <mesh rotation={[0, 0, Math.PI / 2]} castShadow>
                 <cylinderGeometry args={[0.24, 0.24, 0.22, 20]} />
-                <meshStandardMaterial color="#1e293b" metalness={0.6} roughness={0.4} />
+                <meshStandardMaterial
+                  color="#1e293b"
+                  metalness={0.6}
+                  roughness={0.4}
+                />
               </mesh>
               {/* Visible Wheel Treads */}
               <mesh position={[0, 0.22, 0]} rotation={[0, 0, Math.PI / 2]}>
@@ -206,7 +206,7 @@ const MissionRover: React.FC<{
               </mesh>
             </group>
           );
-        })
+        }),
       )}
 
       {/* High-Gain Comms Antenna */}
@@ -220,11 +220,11 @@ const MissionRover: React.FC<{
 
 // Surface Terrain with Crater Formations and Science Targets
 const MissionSurfaceTerrain: React.FC<{
-  targetBody: 'Mars' | 'Moon';
+  targetBody: "Mars" | "Moon";
   samples: ScientificSample[];
 }> = ({ targetBody, samples }) => {
-  const isMars = targetBody === 'Mars';
-  const groundColor = isMars ? '#994d22' : '#78716c';
+  const isMars = targetBody === "Mars";
+  const groundColor = isMars ? "#994d22" : "#78716c";
 
   return (
     <group>
@@ -237,31 +237,44 @@ const MissionSurfaceTerrain: React.FC<{
       {/* Natural Craters */}
       <mesh position={[6, 0.05, -5]} rotation={[-Math.PI / 2, 0, 0]}>
         <ringGeometry args={[1.5, 3.5, 32]} />
-        <meshStandardMaterial color={isMars ? '#7c2d12' : '#57534e'} />
+        <meshStandardMaterial color={isMars ? "#7c2d12" : "#57534e"} />
       </mesh>
       <mesh position={[-8, 0.05, 4]} rotation={[-Math.PI / 2, 0, 0]}>
         <ringGeometry args={[1.2, 2.8, 32]} />
-        <meshStandardMaterial color={isMars ? '#7c2d12' : '#57534e'} />
+        <meshStandardMaterial color={isMars ? "#7c2d12" : "#57534e"} />
       </mesh>
 
       {/* Boulder obstacles */}
       <mesh position={[3, 0.25, -2]} castShadow>
         <dodecahedronGeometry args={[0.5, 1]} />
-        <meshStandardMaterial color={isMars ? '#5c1d0a' : '#44403c'} roughness={0.9} />
+        <meshStandardMaterial
+          color={isMars ? "#5c1d0a" : "#44403c"}
+          roughness={0.9}
+        />
       </mesh>
       <mesh position={[-3.5, 0.35, -4]} castShadow>
         <dodecahedronGeometry args={[0.7, 1]} />
-        <meshStandardMaterial color={isMars ? '#5c1d0a' : '#44403c'} roughness={0.9} />
+        <meshStandardMaterial
+          color={isMars ? "#5c1d0a" : "#44403c"}
+          roughness={0.9}
+        />
       </mesh>
       <mesh position={[2, 0.2, 5]} castShadow>
         <dodecahedronGeometry args={[0.4, 1]} />
-        <meshStandardMaterial color={isMars ? '#5c1d0a' : '#44403c'} roughness={0.9} />
+        <meshStandardMaterial
+          color={isMars ? "#5c1d0a" : "#44403c"}
+          roughness={0.9}
+        />
       </mesh>
 
       {/* Scientific Drill Target Beacons */}
       {samples.map((sample, idx) => {
-        const coords = sample.locationCoords || [(idx % 2 === 0 ? 4 : -4), (idx * 3 - 3)];
-        const sampleLabel = sample.targetName || sample.sampleName || `Sample ${idx + 1}`;
+        const coords = sample.locationCoords || [
+          idx % 2 === 0 ? 4 : -4,
+          idx * 3 - 3,
+        ];
+        const sampleLabel =
+          sample.targetName || sample.sampleName || `Sample ${idx + 1}`;
         const collected = !!sample.isCollected;
 
         return (
@@ -273,7 +286,7 @@ const MissionSurfaceTerrain: React.FC<{
             <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.05, 0]}>
               <ringGeometry args={[0.3, 0.5, 24]} />
               <meshBasicMaterial
-                color={collected ? '#10b981' : '#38bdf8'}
+                color={collected ? "#10b981" : "#38bdf8"}
                 side={THREE.DoubleSide}
               />
             </mesh>
@@ -281,8 +294,8 @@ const MissionSurfaceTerrain: React.FC<{
             <mesh position={[0, 0.2, 0]} castShadow>
               <dodecahedronGeometry args={[0.35, 1]} />
               <meshStandardMaterial
-                color={collected ? '#10b981' : '#f59e0b'}
-                emissive={collected ? '#047857' : '#b45309'}
+                color={collected ? "#10b981" : "#f59e0b"}
+                emissive={collected ? "#047857" : "#b45309"}
                 emissiveIntensity={0.4}
               />
             </mesh>
@@ -290,10 +303,10 @@ const MissionSurfaceTerrain: React.FC<{
             <Text
               position={[0, 0.8, 0]}
               fontSize={0.25}
-              color={collected ? '#34d399' : '#38bdf8'}
+              color={collected ? "#34d399" : "#38bdf8"}
               anchorX="center"
             >
-              {sampleLabel.split(' ')[0]}
+              {sampleLabel.split(" ")[0]}
             </Text>
           </group>
         );
@@ -315,15 +328,22 @@ export const PlanetaryMission3D: React.FC<PlanetaryMission3DProps> = ({
   return (
     <div className="relative w-full h-[520px] bg-[#030712] cursor-grab active:cursor-grabbing">
       <Canvas camera={{ position: [posX, 6, posZ + 8], fov: 46 }}>
-        <color attach="background" args={['#030712']} />
+        <color attach="background" args={["#030712"]} />
         <ambientLight intensity={0.4} />
         <directionalLight position={[10, 15, 8]} intensity={1.7} castShadow />
         <directionalLight
           position={[-10, 5, -5]}
           intensity={0.3}
-          color={targetBody === 'Mars' ? '#ea580c' : '#38bdf8'}
+          color={targetBody === "Mars" ? "#ea580c" : "#38bdf8"}
         />
-        <Stars radius={100} depth={50} count={2500} factor={4} saturation={0} fade />
+        <Stars
+          radius={100}
+          depth={50}
+          count={2500}
+          factor={4}
+          saturation={0}
+          fade
+        />
 
         <Suspense fallback={null}>
           <MissionRover
@@ -331,7 +351,10 @@ export const PlanetaryMission3D: React.FC<PlanetaryMission3DProps> = ({
             isDrilling={isDrilling}
             drillProgress={drillProgress}
           />
-          <MissionSurfaceTerrain targetBody={targetBody === 'Mars' ? 'Mars' : 'Moon'} samples={samples} />
+          <MissionSurfaceTerrain
+            targetBody={targetBody === "Mars" ? "Mars" : "Moon"}
+            samples={samples}
+          />
         </Suspense>
 
         <OrbitControls
