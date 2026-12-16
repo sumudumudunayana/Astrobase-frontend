@@ -1,7 +1,7 @@
-import React, { useState, useRef, Suspense } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, Stars } from '@react-three/drei';
-import * as THREE from 'three';
+import React, { useState, useRef, Suspense } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
+import { OrbitControls, Stars } from "@react-three/drei";
+import * as THREE from "three";
 import {
   RotateCcw,
   Sun,
@@ -11,7 +11,7 @@ import {
   Layers,
   Radio,
   CheckCircle,
-} from 'lucide-react';
+} from "lucide-react";
 
 interface RadiationHotspot {
   id: string;
@@ -23,42 +23,51 @@ interface RadiationHotspot {
 
 const HOTSPOTS: RadiationHotspot[] = [
   {
-    id: 'water_wall',
-    title: 'Hydrogen-Rich Water Wall Bladders',
+    id: "water_wall",
+    title: "Hydrogen-Rich Water Wall Bladders",
     position: [-0.6, 0.4, 0.4],
-    description: '10cm thick flexible water containment bladders surrounding the central sleep and storm quarters. Hydrogen nuclei absorb proton kinetic energy without creating secondary spallation.',
+    description:
+      "10cm thick flexible water containment bladders surrounding the central sleep and storm quarters. Hydrogen nuclei absorb proton kinetic energy without creating secondary spallation.",
     specs: {
-      'Shielding Mass': '10 to 12 g/cm2',
-      'Material': 'High-density H2O bladders',
-      'Proton Attenuation': '65% reduction in primary flux',
+      "Shielding Mass": "10 to 12 g/cm2",
+      Material: "High-density H2O bladders",
+      "Proton Attenuation": "65% reduction in primary flux",
     },
   },
   {
-    id: 'polyethylene',
-    title: 'High-Density Polyethylene (HDPE) Tiles',
+    id: "polyethylene",
+    title: "High-Density Polyethylene (HDPE) Tiles",
     position: [0.6, -0.2, 0.4],
-    description: 'Dense hydrocarbon polymer tiles (CH2) lining the forward and zenith hull bulkheads where solar proton exposure is maximum.',
+    description:
+      "Dense hydrocarbon polymer tiles (CH2) lining the forward and zenith hull bulkheads where solar proton exposure is maximum.",
     specs: {
-      'Density': '0.97 g/cm3',
-      'Hydrocarbon Ratio': '2:1 Hydrogen-to-Carbon',
-      'Bremsstrahlung': 'Virtually zero secondary X-ray generation',
+      Density: "0.97 g/cm3",
+      "Hydrocarbon Ratio": "2:1 Hydrogen-to-Carbon",
+      Bremsstrahlung: "Virtually zero secondary X-ray generation",
     },
   },
   {
-    id: 'dosimeter',
-    title: 'TEPC Real-Time Tissue Dosimeter',
+    id: "dosimeter",
+    title: "TEPC Real-Time Tissue Dosimeter",
     position: [0, 0.6, 0.6],
-    description: 'Tissue Equivalent Proportional Counter continuously recording absorbed dose in micro-Sieverts and biological dose equivalent (micro-Gy).',
+    description:
+      "Tissue Equivalent Proportional Counter continuously recording absorbed dose in micro-Sieverts and biological dose equivalent (micro-Gy).",
     specs: {
-      'Sensor Type': 'Low-pressure tissue equivalent gas sphere',
-      'External Rate': '3,450 uSv / hr (CME peak)',
-      'Shelter Target': '<50 uSv / hr',
+      "Sensor Type": "Low-pressure tissue equivalent gas sphere",
+      "External Rate": "3,450 uSv / hr (CME peak)",
+      "Shelter Target": "<50 uSv / hr",
     },
   },
 ];
 
 // High-Energy Proton Flux Streams
-function ProtonFluxParticles({ active, shielded }: { active: boolean; shielded: boolean }) {
+function ProtonFluxParticles({
+  active,
+  shielded,
+}: {
+  active: boolean;
+  shielded: boolean;
+}) {
   const pointsRef = useRef<THREE.Points>(null!);
   const count = 500;
 
@@ -74,7 +83,8 @@ function ProtonFluxParticles({ active, shielded }: { active: boolean; shielded: 
 
   useFrame((_, delta) => {
     if (!pointsRef.current) return;
-    const array = pointsRef.current.geometry.attributes.position.array as Float32Array;
+    const array = pointsRef.current.geometry.attributes.position
+      .array as Float32Array;
     for (let i = 0; i < count; i++) {
       // Protons travelling rapidly from left (sunward) to right
       array[i * 3] += (4.5 + Math.random() * 3.0) * delta;
@@ -96,7 +106,7 @@ function ProtonFluxParticles({ active, shielded }: { active: boolean; shielded: 
       </bufferGeometry>
       <pointsMaterial
         size={0.04}
-        color={shielded ? '#38BDF8' : '#F59E0B'}
+        color={shielded ? "#38BDF8" : "#F59E0B"}
         transparent
         opacity={0.8}
         blending={THREE.AdditiveBlending}
@@ -172,7 +182,10 @@ function StormShelterAssembly({
 
       {/* Polyethylene Cargo Blocks (Sunward Facing Wall) */}
       {polyethyleneStacked && (
-        <group position={[-0.9, 0, 0]} onClick={() => onSelectHotspot(HOTSPOTS[1])}>
+        <group
+          position={[-0.9, 0, 0]}
+          onClick={() => onSelectHotspot(HOTSPOTS[1])}
+        >
           {[-0.4, 0, 0.4].map((y, i) => (
             <mesh key={i} position={[0, y, 0]}>
               <boxGeometry args={[0.15, 0.35, 1.2]} />
@@ -183,10 +196,17 @@ function StormShelterAssembly({
       )}
 
       {/* TEPC Dosimeter Sensor */}
-      <group position={[0, 0.6, 0.6]} onClick={() => onSelectHotspot(HOTSPOTS[2])}>
+      <group
+        position={[0, 0.6, 0.6]}
+        onClick={() => onSelectHotspot(HOTSPOTS[2])}
+      >
         <mesh>
           <sphereGeometry args={[0.08, 16, 16]} />
-          <meshStandardMaterial color="#10B981" emissive="#059669" emissiveIntensity={0.6} />
+          <meshStandardMaterial
+            color="#10B981"
+            emissive="#059669"
+            emissiveIntensity={0.6}
+          />
         </mesh>
       </group>
 
@@ -194,7 +214,7 @@ function StormShelterAssembly({
       {crewMustered ? (
         <group position={[0, -0.2, 0]}>
           {[-0.3, -0.1, 0.1, 0.3].map((x, i) => (
-            <group key={i} position={[x, 0, (i % 2 === 0 ? 0.1 : -0.1)]}>
+            <group key={i} position={[x, 0, i % 2 === 0 ? 0.1 : -0.1]}>
               <mesh position={[0, 0.2, 0]}>
                 <cylinderGeometry args={[0.1, 0.08, 0.35, 12]} />
                 <meshStandardMaterial color="#E2E8F0" />
@@ -227,12 +247,16 @@ function StormShelterAssembly({
       {HOTSPOTS.map((h) => {
         const isSelected = selectedHotspot?.id === h.id;
         return (
-          <group key={h.id} position={h.position} onClick={() => onSelectHotspot(h)}>
+          <group
+            key={h.id}
+            position={h.position}
+            onClick={() => onSelectHotspot(h)}
+          >
             <mesh>
               <sphereGeometry args={[isSelected ? 0.09 : 0.06, 16, 16]} />
               <meshStandardMaterial
-                color={isSelected ? '#38BDF8' : '#F59E0B'}
-                emissive={isSelected ? '#0284C7' : '#B45309'}
+                color={isSelected ? "#38BDF8" : "#F59E0B"}
+                emissive={isSelected ? "#0284C7" : "#B45309"}
                 emissiveIntensity={0.8}
               />
             </mesh>
@@ -247,17 +271,19 @@ export const RadiationEvent3D: React.FC = () => {
   const [waterWallsDeployed, setWaterWallsDeployed] = useState(false);
   const [polyethyleneStacked, setPolyethyleneStacked] = useState(false);
   const [crewMustered, setCrewMustered] = useState(false);
-  const [selectedHotspot, setSelectedHotspot] = useState<RadiationHotspot | null>(HOTSPOTS[0]);
+  const [selectedHotspot, setSelectedHotspot] =
+    useState<RadiationHotspot | null>(HOTSPOTS[0]);
 
   // Derived telemetry
   const externalDoseRate = 3450; // uSv/h
-  const internalDoseRate = waterWallsDeployed && polyethyleneStacked && crewMustered
-    ? 42
-    : waterWallsDeployed && polyethyleneStacked
-    ? 280
-    : waterWallsDeployed
-    ? 850
-    : 3100;
+  const internalDoseRate =
+    waterWallsDeployed && polyethyleneStacked && crewMustered
+      ? 42
+      : waterWallsDeployed && polyethyleneStacked
+        ? 280
+        : waterWallsDeployed
+          ? 850
+          : 3100;
 
   const handleReset = () => {
     setWaterWallsDeployed(false);
@@ -295,36 +321,36 @@ export const RadiationEvent3D: React.FC = () => {
             onClick={() => setWaterWallsDeployed(!waterWallsDeployed)}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all ${
               waterWallsDeployed
-                ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40'
-                : 'bg-amber-500/20 text-amber-300 border border-amber-500/40 hover:bg-amber-500/30 animate-pulse'
+                ? "bg-cyan-500/20 text-cyan-300 border border-cyan-500/40"
+                : "bg-amber-500/20 text-amber-300 border border-amber-500/40 hover:bg-amber-500/30 animate-pulse"
             }`}
           >
             <Shield className="w-3.5 h-3.5" />
-            {waterWallsDeployed ? 'WATER WALLS DEPLOYED' : 'DEPLOY WATER WALLS'}
+            {waterWallsDeployed ? "WATER WALLS DEPLOYED" : "DEPLOY WATER WALLS"}
           </button>
 
           <button
             onClick={() => setPolyethyleneStacked(!polyethyleneStacked)}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all ${
               polyethyleneStacked
-                ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40'
-                : 'bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700'
+                ? "bg-cyan-500/20 text-cyan-300 border border-cyan-500/40"
+                : "bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700"
             }`}
           >
             <Layers className="w-3.5 h-3.5" />
-            {polyethyleneStacked ? 'HDPE CARGO STACKED' : 'STACK HDPE CARGO'}
+            {polyethyleneStacked ? "HDPE CARGO STACKED" : "STACK HDPE CARGO"}
           </button>
 
           <button
             onClick={() => setCrewMustered(!crewMustered)}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all ${
               crewMustered
-                ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-                : 'bg-rose-500/20 text-rose-300 border border-rose-500/40 hover:bg-rose-500/30 animate-bounce'
+                ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40"
+                : "bg-rose-500/20 text-rose-300 border border-rose-500/40 hover:bg-rose-500/30 animate-bounce"
             }`}
           >
             <Users className="w-3.5 h-3.5" />
-            {crewMustered ? 'ALL 4 CREW IN SHELTER' : 'MUSTER CREW TO CORE'}
+            {crewMustered ? "ALL 4 CREW IN SHELTER" : "MUSTER CREW TO CORE"}
           </button>
 
           <button
@@ -340,11 +366,26 @@ export const RadiationEvent3D: React.FC = () => {
       {/* Main 3D Canvas */}
       <div className="h-[480px] lg:h-[540px] w-full relative">
         <Canvas camera={{ position: [0, 1.8, 3.8], fov: 45 }}>
-          <color attach="background" args={['#030712']} />
+          <color attach="background" args={["#030712"]} />
           <ambientLight intensity={0.4} />
-          <directionalLight position={[-6, 4, 3]} intensity={1.5} color="#F59E0B" />
-          <directionalLight position={[4, -2, -2]} intensity={0.3} color="#38BDF8" />
-          <Stars radius={50} depth={30} count={2200} factor={2} fade speed={1} />
+          <directionalLight
+            position={[-6, 4, 3]}
+            intensity={1.5}
+            color="#F59E0B"
+          />
+          <directionalLight
+            position={[4, -2, -2]}
+            intensity={0.3}
+            color="#38BDF8"
+          />
+          <Stars
+            radius={50}
+            depth={30}
+            count={2200}
+            factor={2}
+            fade
+            speed={1}
+          />
 
           <Suspense fallback={null}>
             <StormShelterAssembly
@@ -375,10 +416,10 @@ export const RadiationEvent3D: React.FC = () => {
               <span
                 className={`text-2xl font-mono font-bold ${
                   internalDoseRate > 200
-                    ? 'text-rose-400 animate-pulse'
+                    ? "text-rose-400 animate-pulse"
                     : internalDoseRate > 50
-                    ? 'text-amber-400'
-                    : 'text-emerald-400'
+                      ? "text-amber-400"
+                      : "text-emerald-400"
                 }`}
               >
                 {internalDoseRate}
@@ -388,24 +429,29 @@ export const RadiationEvent3D: React.FC = () => {
 
             <div className="mt-2 pt-2 border-t border-slate-800 text-[11px] font-mono flex items-center justify-between">
               <span className="text-slate-400">EXTERNAL FLUX:</span>
-              <span className="font-bold text-rose-400">{externalDoseRate} μSv / hr</span>
+              <span className="font-bold text-rose-400">
+                {externalDoseRate} μSv / hr
+              </span>
             </div>
 
             <div className="mt-1 text-[11px] font-mono flex items-center justify-between">
               <span className="text-slate-400">ATTENUATION:</span>
               <span
                 className={`font-bold ${
-                  internalDoseRate <= 50 ? 'text-emerald-400' : 'text-amber-400'
+                  internalDoseRate <= 50 ? "text-emerald-400" : "text-amber-400"
                 }`}
               >
-                {(100 - (internalDoseRate / externalDoseRate) * 100).toFixed(1)}% PROTECTED
+                {(100 - (internalDoseRate / externalDoseRate) * 100).toFixed(1)}
+                % PROTECTED
               </span>
             </div>
 
             <div className="mt-1 text-[11px] font-mono flex items-center justify-between">
               <span className="text-slate-400">CREW MUSTER:</span>
-              <span className={`font-bold ${crewMustered ? 'text-emerald-400' : 'text-rose-400'}`}>
-                {crewMustered ? '4/4 IN SHELTER' : 'DISPERSED (EXPOSED)'}
+              <span
+                className={`font-bold ${crewMustered ? "text-emerald-400" : "text-rose-400"}`}
+              >
+                {crewMustered ? "4/4 IN SHELTER" : "DISPERSED (EXPOSED)"}
               </span>
             </div>
           </div>
@@ -422,10 +468,15 @@ export const RadiationEvent3D: React.FC = () => {
                 </h4>
               </div>
             </div>
-            <p className="text-xs text-slate-300 leading-relaxed">{selectedHotspot.description}</p>
+            <p className="text-xs text-slate-300 leading-relaxed">
+              {selectedHotspot.description}
+            </p>
             <div className="mt-2.5 pt-2 border-t border-slate-800/80 grid grid-cols-1 gap-1">
               {Object.entries(selectedHotspot.specs).map(([key, val]) => (
-                <div key={key} className="flex justify-between text-[11px] font-mono">
+                <div
+                  key={key}
+                  className="flex justify-between text-[11px] font-mono"
+                >
                   <span className="text-slate-400">{key}:</span>
                   <span className="text-cyan-300 font-semibold">{val}</span>
                 </div>
