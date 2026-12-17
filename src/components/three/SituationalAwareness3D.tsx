@@ -1,7 +1,7 @@
-import React, { useRef, useState, Suspense } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, Text } from '@react-three/drei';
-import * as THREE from 'three';
+import React, { useRef, useState, Suspense } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
+import { OrbitControls, Text } from "@react-three/drei";
+import * as THREE from "three";
 import {
   Radar,
   Eye,
@@ -10,7 +10,7 @@ import {
   Layers,
   Sparkles,
   Info,
-} from 'lucide-react';
+} from "lucide-react";
 
 function SituationalSphereScene({
   awarenessLevel,
@@ -51,33 +51,58 @@ function SituationalSphereScene({
         {/* Main Service Module Cylinder */}
         <mesh position={[0, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
           <cylinderGeometry args={[0.35, 0.35, 1.2, 16]} />
-          <meshStandardMaterial color="#cbd5e1" metalness={0.8} roughness={0.2} />
+          <meshStandardMaterial
+            color="#cbd5e1"
+            metalness={0.8}
+            roughness={0.2}
+          />
         </mesh>
 
         {/* Command Module Conical Nose */}
         <mesh position={[0.8, 0, 0]} rotation={[0, 0, -Math.PI / 2]}>
           <coneGeometry args={[0.38, 0.6, 16]} />
-          <meshStandardMaterial color="#0284c7" metalness={0.6} roughness={0.3} />
+          <meshStandardMaterial
+            color="#0284c7"
+            metalness={0.6}
+            roughness={0.3}
+          />
         </mesh>
 
         {/* Engine Bell */}
         <mesh position={[-0.8, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
           <coneGeometry args={[0.28, 0.4, 16]} />
-          <meshStandardMaterial color="#1e293b" metalness={0.9} roughness={0.1} />
+          <meshStandardMaterial
+            color="#1e293b"
+            metalness={0.9}
+            roughness={0.1}
+          />
         </mesh>
 
         {/* Solar Array Wings */}
         <mesh position={[0, 0.9, 0]}>
           <boxGeometry args={[0.4, 0.9, 0.04]} />
-          <meshStandardMaterial color="#0369a1" emissive="#0284c7" emissiveIntensity={0.3} />
+          <meshStandardMaterial
+            color="#0369a1"
+            emissive="#0284c7"
+            emissiveIntensity={0.3}
+          />
         </mesh>
         <mesh position={[0, -0.9, 0]}>
           <boxGeometry args={[0.4, 0.9, 0.04]} />
-          <meshStandardMaterial color="#0369a1" emissive="#0284c7" emissiveIntensity={0.3} />
+          <meshStandardMaterial
+            color="#0369a1"
+            emissive="#0284c7"
+            emissiveIntensity={0.3}
+          />
         </mesh>
 
         {/* Label on spacecraft */}
-        <Text position={[0, 1.5, 0]} fontSize={0.14} color="#38bdf8" anchorX="center">
+        <Text
+          position={[0, 1.5, 0]}
+          fontSize={0.14}
+          color="#38bdf8"
+          anchorX="center"
+        >
           ORBITAL SPACECRAFT
         </Text>
       </group>
@@ -89,7 +114,7 @@ function SituationalSphereScene({
         <mesh>
           <torusGeometry args={[1.5, 0.012, 16, 64]} />
           <meshBasicMaterial
-            color={tunnelVisionActive ? '#ef4444' : '#38bdf8'}
+            color={tunnelVisionActive ? "#ef4444" : "#38bdf8"}
             transparent
             opacity={0.8}
           />
@@ -97,14 +122,27 @@ function SituationalSphereScene({
         {/* Subsystem Health Node 1: ECLSS */}
         <mesh position={[1.5, 0, 0]}>
           <sphereGeometry args={[0.07, 16, 16]} />
-          <meshStandardMaterial color="#10b981" emissive="#10b981" emissiveIntensity={0.6} />
+          <meshStandardMaterial
+            color="#10b981"
+            emissive="#10b981"
+            emissiveIntensity={0.6}
+          />
         </mesh>
         {/* Subsystem Health Node 2: Avionics */}
         <mesh position={[-1.5, 0, 0]}>
           <sphereGeometry args={[0.07, 16, 16]} />
-          <meshStandardMaterial color="#38bdf8" emissive="#38bdf8" emissiveIntensity={0.6} />
+          <meshStandardMaterial
+            color="#38bdf8"
+            emissive="#38bdf8"
+            emissiveIntensity={0.6}
+          />
         </mesh>
-        <Text position={[1.7, 0, 0]} fontSize={0.09} color="#10b981" anchorX="left">
+        <Text
+          position={[1.7, 0, 0]}
+          fontSize={0.09}
+          color="#10b981"
+          anchorX="left"
+        >
           ECLSS: 101.3 kPa
         </Text>
       </group>
@@ -117,7 +155,7 @@ function SituationalSphereScene({
           <mesh>
             <torusGeometry args={[2.3, 0.012, 16, 64]} />
             <meshBasicMaterial
-              color={tunnelVisionActive ? '#475569' : '#a855f7'}
+              color={tunnelVisionActive ? "#475569" : "#a855f7"}
               transparent
               opacity={tunnelVisionActive ? 0.2 : 0.7}
             />
@@ -125,9 +163,18 @@ function SituationalSphereScene({
           {/* Orbital Obstacle / Rendezvous Beacon */}
           <mesh position={[0, 2.3, 0]}>
             <octahedronGeometry args={[0.12]} />
-            <meshStandardMaterial color="#f59e0b" emissive="#f59e0b" emissiveIntensity={0.8} />
+            <meshStandardMaterial
+              color="#f59e0b"
+              emissive="#f59e0b"
+              emissiveIntensity={0.8}
+            />
           </mesh>
-          <Text position={[0, 2.5, 0]} fontSize={0.09} color="#f59e0b" anchorX="center">
+          <Text
+            position={[0, 2.5, 0]}
+            fontSize={0.09}
+            color="#f59e0b"
+            anchorX="center"
+          >
             TARGET VEHICLE: 240m (CLOSING 0.4 m/s)
           </Text>
         </group>
@@ -141,7 +188,7 @@ function SituationalSphereScene({
           <mesh>
             <torusGeometry args={[3.2, 0.015, 16, 64]} />
             <meshBasicMaterial
-              color={tunnelVisionActive ? '#334155' : '#06b6d4'}
+              color={tunnelVisionActive ? "#334155" : "#06b6d4"}
               transparent
               opacity={tunnelVisionActive ? 0.15 : 0.85}
             />
@@ -149,9 +196,18 @@ function SituationalSphereScene({
           {/* Future Trajectory Prediction Node */}
           <mesh position={[0, 0, 3.2]}>
             <coneGeometry args={[0.12, 0.25, 16]} />
-            <meshStandardMaterial color="#06b6d4" emissive="#06b6d4" emissiveIntensity={1.0} />
+            <meshStandardMaterial
+              color="#06b6d4"
+              emissive="#06b6d4"
+              emissiveIntensity={1.0}
+            />
           </mesh>
-          <Text position={[0, 0.3, 3.2]} fontSize={0.10} color="#06b6d4" anchorX="center">
+          <Text
+            position={[0, 0.3, 3.2]}
+            fontSize={0.1}
+            color="#06b6d4"
+            anchorX="center"
+          >
             PERIAPSIS PASS (+28 MIN)
           </Text>
         </group>
@@ -198,24 +254,30 @@ export const SituationalAwareness3D: React.FC = () => {
     switch (awarenessLevel) {
       case 1:
         return {
-          title: 'Level 1: Perception',
-          desc: 'Direct observation of raw flight telemetry, warnings, panel status, and auditory cues.',
-          focus: 'Are the oxygen valves open? What is the main engine chamber pressure?',
-          danger: 'Risk: Information overload or missing subtle baseline sensor drift.',
+          title: "Level 1: Perception",
+          desc: "Direct observation of raw flight telemetry, warnings, panel status, and auditory cues.",
+          focus:
+            "Are the oxygen valves open? What is the main engine chamber pressure?",
+          danger:
+            "Risk: Information overload or missing subtle baseline sensor drift.",
         };
       case 2:
         return {
-          title: 'Level 2: Comprehension',
-          desc: 'Synthesizing disjoint data into an integrated understanding of operational meaning.',
-          focus: 'Oxygen pressure drop combined with current draw indicates a line heater failure.',
-          danger: 'Risk: Cognitive confirmation bias and misinterpreting system interdependencies.',
+          title: "Level 2: Comprehension",
+          desc: "Synthesizing disjoint data into an integrated understanding of operational meaning.",
+          focus:
+            "Oxygen pressure drop combined with current draw indicates a line heater failure.",
+          danger:
+            "Risk: Cognitive confirmation bias and misinterpreting system interdependencies.",
         };
       case 3:
         return {
-          title: 'Level 3: Projection',
-          desc: 'Anticipating future states, trajectory changes, fuel depletion, and margin trends.',
-          focus: 'At current consumption rate, reserve ECLSS margin breaches limit before lunar orbit entry.',
-          danger: 'Risk: Unprepared for compounded secondary failures without proactive mitigation.',
+          title: "Level 3: Projection",
+          desc: "Anticipating future states, trajectory changes, fuel depletion, and margin trends.",
+          focus:
+            "At current consumption rate, reserve ECLSS margin breaches limit before lunar orbit entry.",
+          danger:
+            "Risk: Unprepared for compounded secondary failures without proactive mitigation.",
         };
     }
   };
@@ -253,8 +315,8 @@ export const SituationalAwareness3D: React.FC = () => {
               onClick={() => setAwarenessLevel(lvl as 1 | 2 | 3)}
               className={`px-3 py-1 rounded text-xs font-mono font-bold transition-all ${
                 awarenessLevel === lvl
-                  ? 'bg-cyan-600 text-white shadow-md shadow-cyan-900/50'
-                  : 'bg-[#0f1d33] text-slate-400 hover:text-white'
+                  ? "bg-cyan-600 text-white shadow-md shadow-cyan-900/50"
+                  : "bg-[#0f1d33] text-slate-400 hover:text-white"
               }`}
             >
               SA Level {lvl}
@@ -268,7 +330,7 @@ export const SituationalAwareness3D: React.FC = () => {
         <Canvas
           camera={{ position: [0, 2.8, 5.0], fov: 48 }}
           gl={{ antialias: true }}
-          style={{ width: '100%', height: '100%' }}
+          style={{ width: "100%", height: "100%" }}
         >
           <ambientLight intensity={0.7} />
           <pointLight position={[3, 4, 3]} intensity={1.5} color="#38bdf8" />
@@ -291,16 +353,22 @@ export const SituationalAwareness3D: React.FC = () => {
         {/* Left Side: Endsley SA Level Card */}
         <div className="absolute top-20 left-4 z-10 w-80 bg-[#081220]/90 backdrop-blur-md border border-slate-800 rounded-xl p-3.5 shadow-xl space-y-2">
           <div className="flex items-center justify-between pb-1.5 border-b border-slate-800">
-            <span className="text-xs font-mono font-bold text-cyan-400">{levelInfo.title}</span>
+            <span className="text-xs font-mono font-bold text-cyan-400">
+              {levelInfo.title}
+            </span>
             <Layers className="w-4 h-4 text-slate-400" />
           </div>
-          <p className="text-xs text-slate-200 leading-relaxed">{levelInfo.desc}</p>
+          <p className="text-xs text-slate-200 leading-relaxed">
+            {levelInfo.desc}
+          </p>
           <div className="text-[11px] bg-[#0c182a] p-2 rounded border border-cyan-900/50 text-cyan-200 font-mono">
             <strong>Operational Question:</strong>
             <br />
             {levelInfo.focus}
           </div>
-          <div className="text-[10px] text-amber-400 font-mono">{levelInfo.danger}</div>
+          <div className="text-[10px] text-amber-400 font-mono">
+            {levelInfo.danger}
+          </div>
         </div>
 
         {/* Right Side: Human Factors Error Trap Simulator */}
@@ -314,16 +382,19 @@ export const SituationalAwareness3D: React.FC = () => {
             onClick={() => setTunnelVisionActive(!tunnelVisionActive)}
             className={`w-full p-2.5 rounded text-xs font-mono text-left transition-all ${
               tunnelVisionActive
-                ? 'bg-red-600/30 border border-red-500 text-red-200 animate-pulse'
-                : 'bg-[#0f1d33] border border-slate-700 text-slate-300 hover:bg-[#162a4a]'
+                ? "bg-red-600/30 border border-red-500 text-red-200 animate-pulse"
+                : "bg-[#0f1d33] border border-slate-700 text-slate-300 hover:bg-[#162a4a]"
             }`}
           >
             <div className="font-bold flex items-center justify-between">
               <span>Tunnel Vision / Fixation</span>
-              <span className="text-[10px]">{tunnelVisionActive ? 'ACTIVE' : 'OFF'}</span>
+              <span className="text-[10px]">
+                {tunnelVisionActive ? "ACTIVE" : "OFF"}
+              </span>
             </div>
             <div className="text-[10px] text-slate-400 mt-1">
-              Astronaut locks attention onto one flashing caution gauge, losing outer horizon & trajectory awareness.
+              Astronaut locks attention onto one flashing caution gauge, losing
+              outer horizon & trajectory awareness.
             </div>
           </button>
 
@@ -331,16 +402,19 @@ export const SituationalAwareness3D: React.FC = () => {
             onClick={() => setScanPatternActive(!scanPatternActive)}
             className={`w-full p-2.5 rounded text-xs font-mono text-left transition-all ${
               scanPatternActive && !tunnelVisionActive
-                ? 'bg-cyan-600/30 border border-cyan-500 text-cyan-200'
-                : 'bg-[#0f1d33] border border-slate-700 text-slate-300'
+                ? "bg-cyan-600/30 border border-cyan-500 text-cyan-200"
+                : "bg-[#0f1d33] border border-slate-700 text-slate-300"
             }`}
           >
             <div className="font-bold flex items-center justify-between">
               <span>Cross-Cockpit Scan Pattern</span>
-              <span className="text-[10px]">{scanPatternActive ? 'ACTIVE' : 'OFF'}</span>
+              <span className="text-[10px]">
+                {scanPatternActive ? "ACTIVE" : "OFF"}
+              </span>
             </div>
             <div className="text-[10px] text-slate-400 mt-1">
-              Rhythmic scanning (T-pattern) across flight instruments prevents attentional blindness.
+              Rhythmic scanning (T-pattern) across flight instruments prevents
+              attentional blindness.
             </div>
           </button>
         </div>
@@ -351,7 +425,11 @@ export const SituationalAwareness3D: React.FC = () => {
         <div className="flex items-center gap-3 text-xs font-mono">
           <span className="text-slate-400">Active Layer:</span>
           <span className="text-cyan-400 font-bold">
-            {awarenessLevel === 1 ? '1: Perception (Raw Data)' : awarenessLevel === 2 ? '2: Comprehension (Meaning)' : '3: Projection (Future State)'}
+            {awarenessLevel === 1
+              ? "1: Perception (Raw Data)"
+              : awarenessLevel === 2
+                ? "2: Comprehension (Meaning)"
+                : "3: Projection (Future State)"}
           </span>
           {tunnelVisionActive && (
             <span className="text-red-400 font-bold bg-red-950 px-2 py-0.5 rounded border border-red-700 animate-pulse">
@@ -362,7 +440,9 @@ export const SituationalAwareness3D: React.FC = () => {
 
         <div className="text-xs text-slate-400 font-mono flex items-center gap-2">
           <Info className="w-3.5 h-3.5 text-cyan-400" />
-          <span>Mica Endsley SA Model: Perception → Comprehension → Projection</span>
+          <span>
+            Mica Endsley SA Model: Perception → Comprehension → Projection
+          </span>
         </div>
       </div>
     </div>
