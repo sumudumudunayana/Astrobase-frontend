@@ -1,13 +1,8 @@
-import React, { useRef, useState, Suspense } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, Html } from '@react-three/drei';
-import * as THREE from 'three';
-import {
-  Sun,
-  Layers,
-  Leaf,
-  Activity,
-} from 'lucide-react';
+import React, { useRef, useState, Suspense } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
+import { OrbitControls, Html } from "@react-three/drei";
+import * as THREE from "three";
+import { Sun, Layers, Leaf, Activity } from "lucide-react";
 
 function PlantHabitatScene({
   isMicrogravity,
@@ -61,20 +56,30 @@ function PlantHabitatScene({
           {/* Agar Nutrient Substrate Layer */}
           <mesh position={[0, -0.6, -0.05]}>
             <boxGeometry args={[3.0, 2.0, 0.25]} />
-            <meshStandardMaterial color="#064e3b" transparent opacity={0.6} roughness={0.6} />
+            <meshStandardMaterial
+              color="#064e3b"
+              transparent
+              opacity={0.6}
+              roughness={0.6}
+            />
           </mesh>
 
           {/* Overhead LED Growth Lighting Array */}
           <mesh position={[0, 1.5, 0]}>
             <boxGeometry args={[3.0, 0.1, 0.5]} />
             <meshStandardMaterial
-              color={isLedLightOn ? '#f43f5e' : '#334155'}
-              emissive={isLedLightOn ? '#f43f5e' : '#000000'}
+              color={isLedLightOn ? "#f43f5e" : "#334155"}
+              emissive={isLedLightOn ? "#f43f5e" : "#000000"}
               emissiveIntensity={isLedLightOn ? 1.0 : 0}
             />
           </mesh>
           {isLedLightOn && (
-            <pointLight position={[0, 1.4, 0.3]} intensity={2.5} distance={3.5} color="#fb7185" />
+            <pointLight
+              position={[0, 1.4, 0.3]}
+              intensity={2.5}
+              distance={3.5}
+              color="#fb7185"
+            />
           )}
 
           {/* Arabidopsis Seedling Central Hub */}
@@ -123,7 +128,11 @@ function PlantHabitatScene({
                     <cylinderGeometry args={[0.018, 0.025, 0.5, 8]} />
                     <meshStandardMaterial color="#fef08a" />
                   </mesh>
-                  <Html center position={[0.65, -1.1, 0]} className="pointer-events-none select-none whitespace-nowrap">
+                  <Html
+                    center
+                    position={[0.65, -1.1, 0]}
+                    className="pointer-events-none select-none whitespace-nowrap"
+                  >
                     <div className="px-2 py-0.5 rounded bg-amber-950/80 border border-amber-800 text-[10px] font-mono font-bold text-amber-300">
                       Circumnutational Skewing (46°)
                     </div>
@@ -144,7 +153,11 @@ function PlantHabitatScene({
                     <cylinderGeometry args={[0.02, 0.028, 0.5, 8]} />
                     <meshStandardMaterial color="#fef08a" />
                   </mesh>
-                  <Html center position={[0.65, -1.35, 0]} className="pointer-events-none select-none whitespace-nowrap">
+                  <Html
+                    center
+                    position={[0.65, -1.35, 0]}
+                    className="pointer-events-none select-none whitespace-nowrap"
+                  >
                     <div className="px-2 py-0.5 rounded bg-emerald-950/80 border border-emerald-800 text-[10px] font-mono font-bold text-emerald-300">
                       Positive Gravitropism (+89.8°)
                     </div>
@@ -162,7 +175,12 @@ function PlantHabitatScene({
           {/* Cell Membrane & Cell Wall */}
           <mesh>
             <boxGeometry args={[2.4, 1.8, 1.2]} />
-            <meshStandardMaterial color="#0f766e" transparent opacity={0.35} wireframe={false} />
+            <meshStandardMaterial
+              color="#0f766e"
+              transparent
+              opacity={0.35}
+              wireframe={false}
+            />
           </mesh>
           <mesh>
             <boxGeometry args={[2.42, 1.82, 1.22]} />
@@ -174,7 +192,11 @@ function PlantHabitatScene({
             <sphereGeometry args={[0.35, 24, 24]} />
             <meshStandardMaterial color="#6366f1" transparent opacity={0.8} />
           </mesh>
-          <Html center position={[0, 0.75, 0]} className="pointer-events-none select-none whitespace-nowrap">
+          <Html
+            center
+            position={[0, 0.75, 0]}
+            className="pointer-events-none select-none whitespace-nowrap"
+          >
             <div className="text-[10px] font-mono text-indigo-300 font-bold bg-indigo-950/80 px-2 py-0.5 rounded border border-indigo-800">
               Cell Nucleus
             </div>
@@ -191,15 +213,21 @@ function PlantHabitatScene({
           </group>
 
           {/* Statolith State Text */}
-          <Html center position={[0, -1.15, 0]} className="pointer-events-none select-none whitespace-nowrap">
-            <div className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded border ${
-              isMicrogravity
-                ? 'bg-amber-950/80 border-amber-800 text-amber-300'
-                : 'bg-emerald-950/80 border-emerald-800 text-emerald-300'
-            }`}>
+          <Html
+            center
+            position={[0, -1.15, 0]}
+            className="pointer-events-none select-none whitespace-nowrap"
+          >
+            <div
+              className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded border ${
+                isMicrogravity
+                  ? "bg-amber-950/80 border-amber-800 text-amber-300"
+                  : "bg-emerald-950/80 border-emerald-800 text-emerald-300"
+              }`}
+            >
               {isMicrogravity
-                ? 'STATOLITHS FLOATING // ZERO SEDIMENTATION PRESSURE'
-                : 'STATOLITHS SEDIMENTED ON BASAL MEMBRANE // AUXIN EFFLUX ACTIVE'}
+                ? "STATOLITHS FLOATING // ZERO SEDIMENTATION PRESSURE"
+                : "STATOLITHS SEDIMENTED ON BASAL MEMBRANE // AUXIN EFFLUX ACTIVE"}
             </div>
           </Html>
         </group>
@@ -245,7 +273,11 @@ export const SpaceBiology3D: React.FC = () => {
       <div className="relative w-full h-[400px] md:h-[480px] rounded-xl bg-gradient-to-b from-[#020610] to-[#07111f] border border-slate-800 overflow-hidden">
         <Canvas camera={{ position: [0, 0, 4.4], fov: 48 }}>
           <ambientLight intensity={0.7} />
-          <directionalLight position={[4, 6, 4]} intensity={1.5} color="#bae6fd" />
+          <directionalLight
+            position={[4, 6, 4]}
+            intensity={1.5}
+            color="#bae6fd"
+          />
           <Suspense fallback={null}>
             <PlantHabitatScene
               isMicrogravity={isMicrogravity}
@@ -253,7 +285,12 @@ export const SpaceBiology3D: React.FC = () => {
               zoomCellView={zoomCellView}
             />
           </Suspense>
-          <OrbitControls enablePan={true} enableZoom={true} minDistance={2.0} maxDistance={7.0} />
+          <OrbitControls
+            enablePan={true}
+            enableZoom={true}
+            minDistance={2.0}
+            maxDistance={7.0}
+          />
         </Canvas>
 
         {/* Live Botanical Status Overlay */}
@@ -261,9 +298,36 @@ export const SpaceBiology3D: React.FC = () => {
           <div className="text-[10px] text-cyan-400 font-bold uppercase tracking-wider">
             PHYSIOLOGICAL TELEMETRY
           </div>
-          <div>Gravity Regime: <span className="text-white font-bold">{isMicrogravity ? 'Microgravity (10^-4 g)' : 'Terrestrial (1.0 g)'}</span></div>
-          <div>Root Orientation: <span className={isMicrogravity ? 'text-amber-400 font-bold' : 'text-emerald-400 font-bold'}>{isMicrogravity ? 'Circumnutational Waving (46° skew)' : 'Strict Orthogonal (+89.8°)'}</span></div>
-          <div>Amyloplast Status: <span className="text-cyan-300 font-bold">{isMicrogravity ? 'Suspended in Cytosol' : 'Sedimented Basally (Auxin Flow Active)'}</span></div>
+          <div>
+            Gravity Regime:{" "}
+            <span className="text-white font-bold">
+              {isMicrogravity
+                ? "Microgravity (10^-4 g)"
+                : "Terrestrial (1.0 g)"}
+            </span>
+          </div>
+          <div>
+            Root Orientation:{" "}
+            <span
+              className={
+                isMicrogravity
+                  ? "text-amber-400 font-bold"
+                  : "text-emerald-400 font-bold"
+              }
+            >
+              {isMicrogravity
+                ? "Circumnutational Waving (46° skew)"
+                : "Strict Orthogonal (+89.8°)"}
+            </span>
+          </div>
+          <div>
+            Amyloplast Status:{" "}
+            <span className="text-cyan-300 font-bold">
+              {isMicrogravity
+                ? "Suspended in Cytosol"
+                : "Sedimented Basally (Auxin Flow Active)"}
+            </span>
+          </div>
         </div>
 
         <div className="absolute bottom-3 right-3 text-[10px] font-mono text-slate-400 bg-black/60 px-2.5 py-1 rounded border border-slate-800">
@@ -281,7 +345,9 @@ export const SpaceBiology3D: React.FC = () => {
             <button
               onClick={() => setIsMicrogravity(true)}
               className={`py-2 px-2 rounded text-xs font-mono font-semibold transition-all ${
-                isMicrogravity ? 'bg-cyan-600 text-white shadow-md shadow-cyan-900/40' : 'bg-[#0f1b2d] text-slate-300'
+                isMicrogravity
+                  ? "bg-cyan-600 text-white shadow-md shadow-cyan-900/40"
+                  : "bg-[#0f1b2d] text-slate-300"
               }`}
             >
               Microgravity (ISS)
@@ -289,7 +355,9 @@ export const SpaceBiology3D: React.FC = () => {
             <button
               onClick={() => setIsMicrogravity(false)}
               className={`py-2 px-2 rounded text-xs font-mono font-semibold transition-all ${
-                !isMicrogravity ? 'bg-amber-600 text-white shadow-md shadow-amber-900/40' : 'bg-[#0f1b2d] text-slate-300'
+                !isMicrogravity
+                  ? "bg-amber-600 text-white shadow-md shadow-amber-900/40"
+                  : "bg-[#0f1b2d] text-slate-300"
               }`}
             >
               Ground (1.0g)
@@ -304,11 +372,17 @@ export const SpaceBiology3D: React.FC = () => {
           <button
             onClick={() => setIsLedLightOn(!isLedLightOn)}
             className={`w-full py-2 px-3 rounded text-xs font-mono font-semibold transition-all flex items-center justify-center gap-1.5 ${
-              isLedLightOn ? 'bg-rose-700 text-white' : 'bg-[#0f1b2d] text-slate-400'
+              isLedLightOn
+                ? "bg-rose-700 text-white"
+                : "bg-[#0f1b2d] text-slate-400"
             }`}
           >
             <Sun className="w-3.5 h-3.5" />
-            <span>{isLedLightOn ? 'Photoperiod LEDs: ACTIVE' : 'Photoperiod LEDs: DARK'}</span>
+            <span>
+              {isLedLightOn
+                ? "Photoperiod LEDs: ACTIVE"
+                : "Photoperiod LEDs: DARK"}
+            </span>
           </button>
         </div>
 
@@ -319,11 +393,17 @@ export const SpaceBiology3D: React.FC = () => {
           <button
             onClick={() => setZoomCellView(!zoomCellView)}
             className={`w-full py-2 px-3 rounded text-xs font-mono font-semibold transition-all flex items-center justify-center gap-1.5 ${
-              zoomCellView ? 'bg-purple-600 text-white shadow-md shadow-purple-900/40' : 'bg-[#0f1b2d] text-slate-300'
+              zoomCellView
+                ? "bg-purple-600 text-white shadow-md shadow-purple-900/40"
+                : "bg-[#0f1b2d] text-slate-300"
             }`}
           >
             <Layers className="w-3.5 h-3.5" />
-            <span>{zoomCellView ? 'View: Columella Cell (Zoomed)' : 'View: Macro Seedling Cassette'}</span>
+            <span>
+              {zoomCellView
+                ? "View: Columella Cell (Zoomed)"
+                : "View: Macro Seedling Cassette"}
+            </span>
           </button>
         </div>
       </div>
