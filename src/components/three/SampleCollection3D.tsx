@@ -1,7 +1,7 @@
-import React, { useState, useRef, Suspense } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, Stars, Text } from '@react-three/drei';
-import * as THREE from 'three';
+import React, { useState, useRef, Suspense } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
+import { OrbitControls, Stars, Text } from "@react-three/drei";
+import * as THREE from "three";
 import {
   RotateCcw,
   Activity,
@@ -15,7 +15,7 @@ import {
   FileCheck,
   Disc,
   Crosshair,
-} from 'lucide-react';
+} from "lucide-react";
 
 interface SampleTarget {
   id: string;
@@ -28,34 +28,37 @@ interface SampleTarget {
 
 const SAMPLE_TARGETS: SampleTarget[] = [
   {
-    id: 'target1',
-    name: 'Skinner Ridge Mudstone',
-    rockType: 'Fine-Grained Lacustrine Mudstone',
+    id: "target1",
+    name: "Skinner Ridge Mudstone",
+    rockType: "Fine-Grained Lacustrine Mudstone",
     depthCm: 6.8,
-    expectedMinerals: ['Smectite Clays', 'Aqueous Carbonates', 'Silica'],
-    astrobiologyInterest: 'High biosignature preservation potential from ancient delta lake bed.',
+    expectedMinerals: ["Smectite Clays", "Aqueous Carbonates", "Silica"],
+    astrobiologyInterest:
+      "High biosignature preservation potential from ancient delta lake bed.",
   },
   {
-    id: 'target2',
-    name: 'Wildcat Ridge Sandstone',
-    rockType: 'Sulfate-Cemented Delta Sandstone',
+    id: "target2",
+    name: "Wildcat Ridge Sandstone",
+    rockType: "Sulfate-Cemented Delta Sandstone",
     depthCm: 5.4,
-    expectedMinerals: ['Sulfates', 'Hematite', 'Aromatics'],
-    astrobiologyInterest: 'Rich in organic molecules and saline evaporite crystals.',
+    expectedMinerals: ["Sulfates", "Hematite", "Aromatics"],
+    astrobiologyInterest:
+      "Rich in organic molecules and saline evaporite crystals.",
   },
   {
-    id: 'target3',
-    name: 'Apollo 17 Station 6 Boulder',
-    rockType: 'Impact Melt Breccia',
+    id: "target3",
+    name: "Apollo 17 Station 6 Boulder",
+    rockType: "Impact Melt Breccia",
     depthCm: 7.2,
-    expectedMinerals: ['Plagioclase Feldspar', 'Pyroxene', 'Ilmenite'],
-    astrobiologyInterest: 'Chronology marker for South Pole-Aitken basin impact cataclysm.',
+    expectedMinerals: ["Plagioclase Feldspar", "Pyroxene", "Ilmenite"],
+    astrobiologyInterest:
+      "Chronology marker for South Pole-Aitken basin impact cataclysm.",
   },
 ];
 
 // 3D Sampling Target Rock & Core Drill Station
 const RockOutcropAndDrill: React.FC<{
-  stage: 'inspect' | 'abrade' | 'drill' | 'seal';
+  stage: "inspect" | "abrade" | "drill" | "seal";
   drillProgress: number;
 }> = ({ stage, drillProgress }) => {
   const drillBitRef = useRef<THREE.Group>(null);
@@ -63,7 +66,7 @@ const RockOutcropAndDrill: React.FC<{
 
   useFrame((state, delta) => {
     // Spin drill bit during drilling or abrading
-    if (drillBitRef.current && (stage === 'drill' || stage === 'abrade')) {
+    if (drillBitRef.current && (stage === "drill" || stage === "abrade")) {
       drillBitRef.current.rotation.y += delta * 18;
     }
   });
@@ -83,7 +86,7 @@ const RockOutcropAndDrill: React.FC<{
       </mesh>
 
       {/* Abraded patch (visible after inspect stage) */}
-      {(stage === 'abrade' || stage === 'drill' || stage === 'seal') && (
+      {(stage === "abrade" || stage === "drill" || stage === "seal") && (
         <mesh position={[0, 1.25, 0]} rotation={[-Math.PI / 2, 0, 0]}>
           <circleGeometry args={[0.35, 32]} />
           <meshStandardMaterial color="#fdba74" roughness={0.4} />
@@ -91,7 +94,7 @@ const RockOutcropAndDrill: React.FC<{
       )}
 
       {/* Drilled Borehole (visible when drilling or sealed) */}
-      {(stage === 'drill' || stage === 'seal') && (
+      {(stage === "drill" || stage === "seal") && (
         <mesh position={[0, 1.26, 0]} rotation={[-Math.PI / 2, 0, 0]}>
           <circleGeometry args={[0.12, 24]} />
           <meshBasicMaterial color="#0f172a" />
@@ -106,13 +109,21 @@ const RockOutcropAndDrill: React.FC<{
         {/* Upper drill housing */}
         <mesh position={[0, 0.8, 0]}>
           <cylinderGeometry args={[0.3, 0.35, 0.9, 16]} />
-          <meshStandardMaterial color="#475569" metalness={0.8} roughness={0.2} />
+          <meshStandardMaterial
+            color="#475569"
+            metalness={0.8}
+            roughness={0.2}
+          />
         </mesh>
 
         {/* Titanium Core Drill Bit with diamond-impregnated cutting teeth */}
         <mesh position={[0, 0.1, 0]}>
           <cylinderGeometry args={[0.12, 0.14, 0.7, 16]} />
-          <meshStandardMaterial color="#cbd5e1" metalness={0.9} roughness={0.1} />
+          <meshStandardMaterial
+            color="#cbd5e1"
+            metalness={0.9}
+            roughness={0.1}
+          />
         </mesh>
 
         {/* Drill Tip */}
@@ -123,19 +134,28 @@ const RockOutcropAndDrill: React.FC<{
       </group>
 
       {/* Extracted Core Sample Tube (Shown in 'seal' stage) */}
-      {stage === 'seal' && (
+      {stage === "seal" && (
         <group position={[1.4, 0.7, 0.6]} rotation={[0.2, 0.3, 0]}>
           {/* Gold-coated titanium sample tube */}
           <mesh>
             <cylinderGeometry args={[0.1, 0.1, 0.9, 16]} />
-            <meshStandardMaterial color="#f59e0b" metalness={0.9} roughness={0.2} />
+            <meshStandardMaterial
+              color="#f59e0b"
+              metalness={0.9}
+              roughness={0.2}
+            />
           </mesh>
           {/* Sealed Hermetic Endcap */}
           <mesh position={[0, 0.48, 0]}>
             <cylinderGeometry args={[0.12, 0.12, 0.08, 16]} />
             <meshStandardMaterial color="#38bdf8" metalness={0.8} />
           </mesh>
-          <Text position={[0, 0, 0.13]} fontSize={0.08} color="#ffffff" anchorX="center">
+          <Text
+            position={[0, 0, 0.13]}
+            fontSize={0.08}
+            color="#ffffff"
+            anchorX="center"
+          >
             CORE-05-A
           </Text>
         </group>
@@ -145,19 +165,23 @@ const RockOutcropAndDrill: React.FC<{
 };
 
 export const SampleCollection3D: React.FC = () => {
-  const [selectedTarget, setSelectedTarget] = useState<SampleTarget>(SAMPLE_TARGETS[0]);
-  const [stage, setStage] = useState<'inspect' | 'abrade' | 'drill' | 'seal'>('inspect');
+  const [selectedTarget, setSelectedTarget] = useState<SampleTarget>(
+    SAMPLE_TARGETS[0],
+  );
+  const [stage, setStage] = useState<"inspect" | "abrade" | "drill" | "seal">(
+    "inspect",
+  );
   const [drillProgress, setDrillProgress] = useState<number>(0);
   const [isDrilling, setIsDrilling] = useState(false);
   const [sampleTubeCount, setSampleTubeCount] = useState<number>(14); // 43 tubes total on Perseverance
 
   const handleStartAbrasion = () => {
-    setStage('abrade');
+    setStage("abrade");
     setDrillProgress(30);
   };
 
   const handleStartDrilling = () => {
-    setStage('drill');
+    setStage("drill");
     setIsDrilling(true);
     let p = 30;
     const interval = setInterval(() => {
@@ -166,19 +190,19 @@ export const SampleCollection3D: React.FC = () => {
         p = 100;
         clearInterval(interval);
         setIsDrilling(false);
-        setStage('seal');
+        setStage("seal");
       }
       setDrillProgress(p);
     }, 400);
   };
 
   const handleHermeticSeal = () => {
-    setStage('seal');
+    setStage("seal");
     setSampleTubeCount((prev) => Math.max(0, prev - 1));
   };
 
   const handleReset = () => {
-    setStage('inspect');
+    setStage("inspect");
     setDrillProgress(0);
     setIsDrilling(false);
   };
@@ -199,7 +223,8 @@ export const SampleCollection3D: React.FC = () => {
               </span>
             </h2>
             <p className="text-xs text-[#94a3b8] font-mono">
-              Rotary Percussive Bit // Ultra-Clean Nitrogen Hermetic Weld // Category V Planetary Protection
+              Rotary Percussive Bit // Ultra-Clean Nitrogen Hermetic Weld //
+              Category V Planetary Protection
             </p>
           </div>
         </div>
@@ -208,7 +233,9 @@ export const SampleCollection3D: React.FC = () => {
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-2 bg-[#050914] px-3 py-1.5 rounded-xl border border-[#1e293b] text-xs font-mono">
             <span className="text-[#64748b]">EMPTY TUBES REMAINING:</span>
-            <span className="text-amber-400 font-bold">{sampleTubeCount} / 43</span>
+            <span className="text-amber-400 font-bold">
+              {sampleTubeCount} / 43
+            </span>
           </div>
           <button
             onClick={handleReset}
@@ -223,11 +250,22 @@ export const SampleCollection3D: React.FC = () => {
       {/* 3D Simulation Canvas */}
       <div className="relative w-full h-[480px] bg-[#030712] cursor-grab active:cursor-grabbing">
         <Canvas camera={{ position: [0, 2.5, 4.5], fov: 45 }}>
-          <color attach="background" args={['#030712']} />
+          <color attach="background" args={["#030712"]} />
           <ambientLight intensity={0.4} />
           <directionalLight position={[6, 10, 6]} intensity={1.7} castShadow />
-          <directionalLight position={[-6, 4, -4]} intensity={0.3} color="#38bdf8" />
-          <Stars radius={100} depth={50} count={2000} factor={4} saturation={0} fade />
+          <directionalLight
+            position={[-6, 4, -4]}
+            intensity={0.3}
+            color="#38bdf8"
+          />
+          <Stars
+            radius={100}
+            depth={50}
+            count={2000}
+            factor={4}
+            saturation={0}
+            fade
+          />
 
           <Suspense fallback={null}>
             <RockOutcropAndDrill stage={stage} drillProgress={drillProgress} />
@@ -244,24 +282,28 @@ export const SampleCollection3D: React.FC = () => {
 
         {/* Sampling Pipeline Step HUD */}
         <div className="absolute top-4 left-4 p-3 rounded-xl bg-[#090d1a]/85 backdrop-blur-md border border-[#1e293b] text-xs font-mono space-y-2 min-w-[260px]">
-          <span className="text-[#64748b] font-bold">SAMPLING PIPELINE STAGES:</span>
+          <span className="text-[#64748b] font-bold">
+            SAMPLING PIPELINE STAGES:
+          </span>
           <div className="space-y-1.5">
             {[
-              { key: 'inspect', label: '1. Target Outcrop Survey' },
-              { key: 'abrade', label: '2. Diamond Abrasion Bit' },
-              { key: 'drill', label: '3. Percussive Coring (6cm)' },
-              { key: 'seal', label: '4. Hermetic Seal & Catalog' },
+              { key: "inspect", label: "1. Target Outcrop Survey" },
+              { key: "abrade", label: "2. Diamond Abrasion Bit" },
+              { key: "drill", label: "3. Percussive Coring (6cm)" },
+              { key: "seal", label: "4. Hermetic Seal & Catalog" },
             ].map((st) => (
               <div
                 key={st.key}
                 className={`p-1.5 rounded-lg flex items-center justify-between ${
                   stage === st.key
-                    ? 'bg-cyan-950/80 border border-cyan-500 text-white font-bold'
-                    : 'text-[#64748b] bg-[#050914]'
+                    ? "bg-cyan-950/80 border border-cyan-500 text-white font-bold"
+                    : "text-[#64748b] bg-[#050914]"
                 }`}
               >
                 <span>{st.label}</span>
-                {stage === st.key && <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400" />}
+                {stage === st.key && (
+                  <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400" />
+                )}
               </div>
             ))}
           </div>
@@ -271,7 +313,9 @@ export const SampleCollection3D: React.FC = () => {
         {isDrilling && (
           <div className="absolute top-4 right-4 p-3 rounded-xl bg-cyan-950/90 backdrop-blur-md border border-cyan-500 text-white text-xs font-mono min-w-[220px] space-y-1">
             <div className="flex justify-between">
-              <span className="text-cyan-300 font-bold">PENETRATING MATRIX...</span>
+              <span className="text-cyan-300 font-bold">
+                PENETRATING MATRIX...
+              </span>
               <span>{drillProgress}%</span>
             </div>
             <div className="w-full bg-[#1e293b] h-2 rounded-full overflow-hidden">
@@ -280,19 +324,24 @@ export const SampleCollection3D: React.FC = () => {
                 style={{ width: `${drillProgress}%` }}
               />
             </div>
-            <p className="text-[10px] text-cyan-200/80">3,000 impacts/min percussive hammer rate</p>
+            <p className="text-[10px] text-cyan-200/80">
+              3,000 impacts/min percussive hammer rate
+            </p>
           </div>
         )}
 
         {/* Completed Core Specimen Banner */}
-        {stage === 'seal' && (
+        {stage === "seal" && (
           <div className="absolute bottom-4 left-4 right-4 p-3 rounded-xl bg-emerald-950/90 backdrop-blur-md border border-emerald-500 text-emerald-200 text-xs font-mono flex items-center justify-between">
             <div className="flex items-center gap-2">
               <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
               <div>
-                <span className="font-bold text-white">HERMETIC SEAL CONFIRMED (TUBE ID: CORE-05-A)</span>
+                <span className="font-bold text-white">
+                  HERMETIC SEAL CONFIRMED (TUBE ID: CORE-05-A)
+                </span>
                 <p className="text-[11px] text-emerald-300/80">
-                  Zero Earth biological contamination verified. Stored in internal belly carousel for Mars Sample Return.
+                  Zero Earth biological contamination verified. Stored in
+                  internal belly carousel for Mars Sample Return.
                 </p>
               </div>
             </div>
@@ -321,12 +370,16 @@ export const SampleCollection3D: React.FC = () => {
                 }}
                 className={`w-full text-left p-2.5 rounded-xl text-xs font-mono transition-all border ${
                   selectedTarget.id === target.id
-                    ? 'bg-cyan-950/70 border-cyan-500 text-white'
-                    : 'bg-[#0f172a]/60 border-[#1e293b] text-[#94a3b8] hover:border-slate-600 hover:text-white'
+                    ? "bg-cyan-950/70 border-cyan-500 text-white"
+                    : "bg-[#0f172a]/60 border-[#1e293b] text-[#94a3b8] hover:border-slate-600 hover:text-white"
                 }`}
               >
-                <div className="font-semibold text-slate-200 truncate">{target.name}</div>
-                <div className="text-[10px] text-[#64748b]">{target.rockType}</div>
+                <div className="font-semibold text-slate-200 truncate">
+                  {target.name}
+                </div>
+                <div className="text-[10px] text-[#64748b]">
+                  {target.rockType}
+                </div>
               </button>
             ))}
           </div>
@@ -342,29 +395,35 @@ export const SampleCollection3D: React.FC = () => {
             <div className="space-y-2">
               <button
                 onClick={handleStartAbrasion}
-                disabled={stage !== 'inspect'}
+                disabled={stage !== "inspect"}
                 className="w-full py-2 px-3 rounded-xl bg-[#0f172a] border border-[#1e293b] enabled:hover:border-amber-500 enabled:hover:text-amber-300 text-slate-300 font-mono text-xs flex items-center justify-between disabled:opacity-40 transition-colors"
               >
                 <span>1. Deploy Abrasion Bit (50mm patch)</span>
-                {stage !== 'inspect' && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />}
+                {stage !== "inspect" && (
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                )}
               </button>
 
               <button
                 onClick={handleStartDrilling}
-                disabled={stage !== 'abrade' || isDrilling}
+                disabled={stage !== "abrade" || isDrilling}
                 className="w-full py-2 px-3 rounded-xl bg-cyan-950 border border-cyan-600 enabled:hover:bg-cyan-900 text-white font-mono text-xs flex items-center justify-between disabled:opacity-40 transition-colors"
               >
                 <span>2. Extract Core Sample (Rotary Percussive)</span>
-                {drillProgress === 100 && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />}
+                {drillProgress === 100 && (
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                )}
               </button>
 
               <button
                 onClick={handleHermeticSeal}
-                disabled={stage !== 'seal'}
+                disabled={stage !== "seal"}
                 className="w-full py-2 px-3 rounded-xl bg-emerald-950 border border-emerald-600 enabled:hover:bg-emerald-900 text-white font-mono text-xs flex items-center justify-between disabled:opacity-40 transition-colors"
               >
                 <span>3. Hermetic Laser Seal & Archive</span>
-                {stage === 'seal' && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />}
+                {stage === "seal" && (
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                )}
               </button>
             </div>
           </div>
@@ -392,11 +451,15 @@ export const SampleCollection3D: React.FC = () => {
             </div>
             <div>
               <span className="text-[#64748b]">ASTROBIOLOGY RELEVANCE:</span>
-              <p className="text-slate-200 mt-0.5">{selectedTarget.astrobiologyInterest}</p>
+              <p className="text-slate-200 mt-0.5">
+                {selectedTarget.astrobiologyInterest}
+              </p>
             </div>
             <div className="pt-1 border-t border-[#1e293b] flex justify-between text-[11px]">
               <span className="text-[#64748b]">Planetary Protection:</span>
-              <span className="text-emerald-400 font-bold">Category V Restricted</span>
+              <span className="text-emerald-400 font-bold">
+                Category V Restricted
+              </span>
             </div>
           </div>
         </div>
