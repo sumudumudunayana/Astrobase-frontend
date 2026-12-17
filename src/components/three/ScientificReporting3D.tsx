@@ -1,19 +1,10 @@
-import React, { useRef, useState, Suspense } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, Html } from '@react-three/drei';
-import * as THREE from 'three';
-import {
-  FileText,
-  BarChart3,
-  Award,
-  Sparkles,
-} from 'lucide-react';
+import React, { useRef, useState, Suspense } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
+import { OrbitControls, Html } from "@react-three/drei";
+import * as THREE from "three";
+import { FileText, BarChart3, Award, Sparkles } from "lucide-react";
 
-function HolographicDeskScene({
-  activeSection,
-}: {
-  activeSection: string;
-}) {
+function HolographicDeskScene({ activeSection }: { activeSection: string }) {
   const holoChartRef = useRef<THREE.Group>(null);
   const ringRef = useRef<THREE.Mesh>(null);
 
@@ -35,7 +26,11 @@ function HolographicDeskScene({
       </mesh>
 
       {/* Hologram Projector Emitter Ring */}
-      <mesh ref={ringRef} position={[0, -1.05, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+      <mesh
+        ref={ringRef}
+        position={[0, -1.05, 0]}
+        rotation={[-Math.PI / 2, 0, 0]}
+      >
         <ringGeometry args={[0.9, 1.1, 32]} />
         <meshBasicMaterial color="#38bdf8" />
       </mesh>
@@ -46,7 +41,7 @@ function HolographicDeskScene({
         {[-0.6, -0.2, 0.2, 0.6].map((x, i) => {
           const height = 0.4 + i * 0.35;
           return (
-            <mesh key={i} position={[x, (height / 2) - 0.4, 0]}>
+            <mesh key={i} position={[x, height / 2 - 0.4, 0]}>
               <boxGeometry args={[0.22, height, 0.22]} />
               <meshStandardMaterial
                 color="#38bdf8"
@@ -80,7 +75,11 @@ function HolographicDeskScene({
             emissiveIntensity={0.2}
           />
         </mesh>
-        <Html center position={[0, 0.4, 0.05]} className="pointer-events-none select-none text-center">
+        <Html
+          center
+          position={[0, 0.4, 0.05]}
+          className="pointer-events-none select-none text-center"
+        >
           <div className="p-2 w-32 space-y-1">
             <div className="px-1.5 py-0.5 rounded bg-cyan-950/80 border border-cyan-700 text-[10px] font-mono font-bold text-cyan-300 truncate">
               {activeSection}
@@ -104,7 +103,11 @@ function HolographicDeskScene({
             emissiveIntensity={0.2}
           />
         </mesh>
-        <Html center position={[0, 0.4, 0.05]} className="pointer-events-none select-none text-center">
+        <Html
+          center
+          position={[0, 0.4, 0.05]}
+          className="pointer-events-none select-none text-center"
+        >
           <div className="p-2 w-32 space-y-1">
             <div className="px-1.5 py-0.5 rounded bg-emerald-950/80 border border-emerald-700 text-[10px] font-mono font-bold text-emerald-300">
               PEER REVIEW
@@ -120,13 +123,15 @@ function HolographicDeskScene({
 }
 
 export const ScientificReporting3D: React.FC = () => {
-  const [activeSection, setActiveSection] = useState<string>('HYPOTHESIS & RESULTS');
+  const [activeSection, setActiveSection] = useState<string>(
+    "HYPOTHESIS & RESULTS",
+  );
 
   const sections = [
-    'HYPOTHESIS & RESULTS',
-    'EXPERIMENTAL METHOD',
-    'DISCUSSION & LIMITS',
-    'CITATIONS & REFS',
+    "HYPOTHESIS & RESULTS",
+    "EXPERIMENTAL METHOD",
+    "DISCUSSION & LIMITS",
+    "CITATIONS & REFS",
   ];
 
   return (
@@ -161,11 +166,20 @@ export const ScientificReporting3D: React.FC = () => {
       <div className="relative w-full h-[400px] md:h-[480px] rounded-xl bg-gradient-to-b from-[#020610] to-[#07111f] border border-slate-800 overflow-hidden">
         <Canvas camera={{ position: [0, 0.4, 4.4], fov: 46 }}>
           <ambientLight intensity={0.7} />
-          <directionalLight position={[4, 6, 4]} intensity={1.5} color="#bae6fd" />
+          <directionalLight
+            position={[4, 6, 4]}
+            intensity={1.5}
+            color="#bae6fd"
+          />
           <Suspense fallback={null}>
             <HolographicDeskScene activeSection={activeSection} />
           </Suspense>
-          <OrbitControls enablePan={true} enableZoom={true} minDistance={2.5} maxDistance={7.0} />
+          <OrbitControls
+            enablePan={true}
+            enableZoom={true}
+            minDistance={2.5}
+            maxDistance={7.0}
+          />
         </Canvas>
 
         {/* Live Manuscript HUD */}
@@ -173,9 +187,22 @@ export const ScientificReporting3D: React.FC = () => {
           <div className="text-[10px] text-cyan-400 font-bold uppercase tracking-wider">
             MANUSCRIPT PIPELINE
           </div>
-          <div>Active Chapter: <span className="text-white font-bold">{activeSection}</span></div>
-          <div>Data Figures: <span className="text-cyan-300 font-bold">3D Interactive Vector Chart</span></div>
-          <div>Peer Status: <span className="text-emerald-400 font-bold">Passed Initial Screening</span></div>
+          <div>
+            Active Chapter:{" "}
+            <span className="text-white font-bold">{activeSection}</span>
+          </div>
+          <div>
+            Data Figures:{" "}
+            <span className="text-cyan-300 font-bold">
+              3D Interactive Vector Chart
+            </span>
+          </div>
+          <div>
+            Peer Status:{" "}
+            <span className="text-emerald-400 font-bold">
+              Passed Initial Screening
+            </span>
+          </div>
         </div>
 
         <div className="absolute bottom-3 right-3 text-[10px] font-mono text-slate-400 bg-black/60 px-2.5 py-1 rounded border border-slate-800">
@@ -195,8 +222,8 @@ export const ScientificReporting3D: React.FC = () => {
               onClick={() => setActiveSection(sec)}
               className={`py-2 px-3 rounded text-xs font-mono font-semibold transition-all ${
                 activeSection === sec
-                  ? 'bg-cyan-600 text-white shadow-md shadow-cyan-900/40'
-                  : 'bg-[#0f1b2d] text-slate-300 hover:bg-[#16253c]'
+                  ? "bg-cyan-600 text-white shadow-md shadow-cyan-900/40"
+                  : "bg-[#0f1b2d] text-slate-300 hover:bg-[#16253c]"
               }`}
             >
               {sec}
