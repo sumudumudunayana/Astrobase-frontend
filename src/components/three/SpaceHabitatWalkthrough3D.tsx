@@ -1,7 +1,7 @@
-import React, { useState, useRef, Suspense } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, Stars, Html } from '@react-three/drei';
-import * as THREE from 'three';
+import React, { useState, useRef, Suspense } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
+import { OrbitControls, Stars, Html } from "@react-three/drei";
+import * as THREE from "three";
 import {
   Home,
   Shield,
@@ -13,7 +13,7 @@ import {
   Layers,
   Sparkles,
   AlertCircle,
-} from 'lucide-react';
+} from "lucide-react";
 
 interface ZoneDef {
   id: string;
@@ -28,54 +28,65 @@ interface ZoneDef {
 
 const HABITAT_ZONES: ZoneDef[] = [
   {
-    id: 'ECLSS_RACK',
-    name: 'ECLSS Utility Rack Core',
-    category: 'LIFE SUPPORT',
+    id: "ECLSS_RACK",
+    name: "ECLSS Utility Rack Core",
+    category: "LIFE SUPPORT",
     position: [-1.8, 0, 0],
     size: [1.2, 1.6, 1.2],
-    color: '#42D9F5',
-    description: 'Houses the OGA electrolyzer, CDRA molecular sieve, and water recycling distillation racks. High acoustic dampening applied.',
-    maintenanceItem: 'HEPA air filter replacement & vacuum pump desiccant inspection.',
+    color: "#42D9F5",
+    description:
+      "Houses the OGA electrolyzer, CDRA molecular sieve, and water recycling distillation racks. High acoustic dampening applied.",
+    maintenanceItem:
+      "HEPA air filter replacement & vacuum pump desiccant inspection.",
   },
   {
-    id: 'CREW_QUARTERS',
-    name: 'Crew Quarters & Storm Shelter',
-    category: 'HABITATION & SLEEP',
+    id: "CREW_QUARTERS",
+    name: "Crew Quarters & Storm Shelter",
+    category: "HABITATION & SLEEP",
     position: [0, 0.4, -1.2],
     size: [1.3, 1.3, 1.0],
-    color: '#628CFF',
-    description: 'Private soundproof sleeping berths surrounded by polyethylene water bladders acting as a Solar Particle Event (SPE) radiation shelter.',
-    maintenanceItem: 'Personal ventilation fan duct check & acoustic liner fastener audit.',
+    color: "#628CFF",
+    description:
+      "Private soundproof sleeping berths surrounded by polyethylene water bladders acting as a Solar Particle Event (SPE) radiation shelter.",
+    maintenanceItem:
+      "Personal ventilation fan duct check & acoustic liner fastener audit.",
   },
   {
-    id: 'SCIENCE_LAB',
-    name: 'Science & Bio-Rack Laboratory',
-    category: 'EXPERIMENTATION',
+    id: "SCIENCE_LAB",
+    name: "Science & Bio-Rack Laboratory",
+    category: "EXPERIMENTATION",
     position: [1.8, 0, 0],
     size: [1.2, 1.6, 1.2],
-    color: '#10B981',
-    description: 'Microgravity gloveboxes, Advanced Plant Habitat trays, and centrifuge for biotechnology and materials crystallization experiments.',
-    maintenanceItem: 'Glovebox vacuum seal test & microbial surface swab culturing.',
+    color: "#10B981",
+    description:
+      "Microgravity gloveboxes, Advanced Plant Habitat trays, and centrifuge for biotechnology and materials crystallization experiments.",
+    maintenanceItem:
+      "Glovebox vacuum seal test & microbial surface swab culturing.",
   },
   {
-    id: 'AIRLOCK',
-    name: 'Joint EVA Equipment Airlock',
-    category: 'EVA & EGRESS',
+    id: "AIRLOCK",
+    name: "Joint EVA Equipment Airlock",
+    category: "EVA & EGRESS",
     position: [0, -0.4, 1.4],
     size: [1.4, 1.2, 1.2],
-    color: '#F5B942',
-    description: 'Two-stage airlock (Equipment Lock and Crew Lock) with gas recovery pumps that reclaim 90% of cabin air before spacewalk depressurization.',
-    maintenanceItem: 'Silicone hatch O-ring visual inspection & vacuum equalizing valve test.',
+    color: "#F5B942",
+    description:
+      "Two-stage airlock (Equipment Lock and Crew Lock) with gas recovery pumps that reclaim 90% of cabin air before spacewalk depressurization.",
+    maintenanceItem:
+      "Silicone hatch O-ring visual inspection & vacuum equalizing valve test.",
   },
 ];
 
 export const SpaceHabitatWalkthrough3D: React.FC = () => {
-  const [activeZoneId, setActiveZoneId] = useState<string>('ECLSS_RACK');
-  const [completedInspections, setCompletedInspections] = useState<string[]>([]);
+  const [activeZoneId, setActiveZoneId] = useState<string>("ECLSS_RACK");
+  const [completedInspections, setCompletedInspections] = useState<string[]>(
+    [],
+  );
   const [autoRotate, setAutoRotate] = useState<boolean>(false);
   const controlsRef = useRef<any>(null);
 
-  const activeZone = HABITAT_ZONES.find((z) => z.id === activeZoneId) || HABITAT_ZONES[0];
+  const activeZone =
+    HABITAT_ZONES.find((z) => z.id === activeZoneId) || HABITAT_ZONES[0];
 
   const handlePerformInspection = (zoneId: string) => {
     if (!completedInspections.includes(zoneId)) {
@@ -99,9 +110,10 @@ export const SpaceHabitatWalkthrough3D: React.FC = () => {
         </div>
         <div className="flex items-center gap-3 text-xs font-mono">
           <span className="text-[#94A3B8]">
-            AUDIT PROGRESS:{' '}
+            AUDIT PROGRESS:{" "}
             <strong className="text-[#10B981]">
-              {completedInspections.length} / {HABITAT_ZONES.length} MODULES INSPECTED
+              {completedInspections.length} / {HABITAT_ZONES.length} MODULES
+              INSPECTED
             </strong>
           </span>
         </div>
@@ -118,11 +130,22 @@ export const SpaceHabitatWalkthrough3D: React.FC = () => {
             }
           >
             <Canvas camera={{ position: [0, 4.0, 5.0], fov: 45 }}>
-              <color attach="background" args={['#050914']} />
+              <color attach="background" args={["#050914"]} />
               <ambientLight intensity={0.4} />
               <directionalLight position={[4, 7, 5]} intensity={1.2} />
-              <pointLight position={[0, 1, 0]} intensity={1.0} color="#42D9F5" />
-              <Stars radius={40} depth={20} count={1000} factor={3} fade speed={0.4} />
+              <pointLight
+                position={[0, 1, 0]}
+                intensity={1.0}
+                color="#42D9F5"
+              />
+              <Stars
+                radius={40}
+                depth={20}
+                count={1000}
+                factor={3}
+                fade
+                speed={0.4}
+              />
 
               <group position={[0, 0, 0]}>
                 {/* Central Node Connecting Tunnel */}
@@ -150,10 +173,10 @@ export const SpaceHabitatWalkthrough3D: React.FC = () => {
                       <mesh castShadow receiveShadow>
                         <boxGeometry args={zone.size} />
                         <meshStandardMaterial
-                          color={isSelected ? '#1E3A5F' : '#0B1424'}
+                          color={isSelected ? "#1E3A5F" : "#0B1424"}
                           metalness={0.7}
                           roughness={0.3}
-                          emissive={isSelected ? zone.color : '#000000'}
+                          emissive={isSelected ? zone.color : "#000000"}
                           emissiveIntensity={isSelected ? 0.35 : 0}
                         />
                       </mesh>
@@ -176,17 +199,21 @@ export const SpaceHabitatWalkthrough3D: React.FC = () => {
                       </mesh>
 
                       {/* Hotspot 3D Marker Pill */}
-                      <Html position={[0, zone.size[1] / 2 + 0.35, 0]} center distanceFactor={7}>
+                      <Html
+                        position={[0, zone.size[1] / 2 + 0.35, 0]}
+                        center
+                        distanceFactor={7}
+                      >
                         <div
                           className={`px-2 py-0.5 rounded text-[10px] font-mono cursor-pointer transition-all border whitespace-nowrap ${
                             isSelected
-                              ? 'bg-[#42D9F5] text-[#050914] font-bold shadow-[0_0_12px_rgba(66,217,245,0.6)]'
+                              ? "bg-[#42D9F5] text-[#050914] font-bold shadow-[0_0_12px_rgba(66,217,245,0.6)]"
                               : isInspected
-                              ? 'bg-[#10B981]/20 border-[#10B981] text-[#10B981]'
-                              : 'bg-[#0B1424]/90 border-[#1E2E4A] text-[#94A3B8]'
+                                ? "bg-[#10B981]/20 border-[#10B981] text-[#10B981]"
+                                : "bg-[#0B1424]/90 border-[#1E2E4A] text-[#94A3B8]"
                           }`}
                         >
-                          {zone.name.split(' ')[0]} {isInspected ? '✓' : ''}
+                          {zone.name.split(" ")[0]} {isInspected ? "✓" : ""}
                         </div>
                       </Html>
                     </group>
@@ -211,8 +238,14 @@ export const SpaceHabitatWalkthrough3D: React.FC = () => {
               onClick={() => setAutoRotate(!autoRotate)}
               className="flex items-center gap-1.5 text-xs text-[#94A3B8] hover:text-[#42D9F5] transition-colors"
             >
-              {autoRotate ? <Pause className="w-3.5 h-3.5 text-[#F5B942]" /> : <Play className="w-3.5 h-3.5" />}
-              <span className="font-mono text-[11px]">{autoRotate ? 'TURNING' : 'ROTATE'}</span>
+              {autoRotate ? (
+                <Pause className="w-3.5 h-3.5 text-[#F5B942]" />
+              ) : (
+                <Play className="w-3.5 h-3.5" />
+              )}
+              <span className="font-mono text-[11px]">
+                {autoRotate ? "TURNING" : "ROTATE"}
+              </span>
             </button>
             <span className="w-px h-3 bg-[#1E2E4A]" />
             <button
@@ -237,12 +270,16 @@ export const SpaceHabitatWalkthrough3D: React.FC = () => {
                 <Shield className="w-3.5 h-3.5" />
                 HABITAT INSPECTION SUITE
               </span>
-              <span className="text-[10px] font-mono text-[#94A3B8]">MAINTENANCE</span>
+              <span className="text-[10px] font-mono text-[#94A3B8]">
+                MAINTENANCE
+              </span>
             </div>
 
             {/* Compartment Quick Selector */}
             <div className="space-y-1.5">
-              <span className="text-xs text-[#94A3B8] block">Select Habitat Compartment:</span>
+              <span className="text-xs text-[#94A3B8] block">
+                Select Habitat Compartment:
+              </span>
               <div className="grid grid-cols-2 gap-2">
                 {HABITAT_ZONES.map((zone) => {
                   const isInspected = completedInspections.includes(zone.id);
@@ -254,13 +291,17 @@ export const SpaceHabitatWalkthrough3D: React.FC = () => {
                       onClick={() => setActiveZoneId(zone.id)}
                       className={`p-2 rounded text-left text-xs font-mono transition-all border ${
                         isSelected
-                          ? 'bg-[#1E3A5F] border-[#42D9F5] text-white font-bold'
-                          : 'bg-[#111E32] border-[#1E2E4A] text-[#94A3B8] hover:text-white'
+                          ? "bg-[#1E3A5F] border-[#42D9F5] text-white font-bold"
+                          : "bg-[#111E32] border-[#1E2E4A] text-[#94A3B8] hover:text-white"
                       }`}
                     >
                       <div className="flex items-center justify-between">
-                        <span className="truncate">{zone.name.split(' ')[0]}</span>
-                        {isInspected && <CheckCircle className="w-3.5 h-3.5 text-[#10B981] shrink-0" />}
+                        <span className="truncate">
+                          {zone.name.split(" ")[0]}
+                        </span>
+                        {isInspected && (
+                          <CheckCircle className="w-3.5 h-3.5 text-[#10B981] shrink-0" />
+                        )}
                       </div>
                     </button>
                   );
@@ -271,17 +312,23 @@ export const SpaceHabitatWalkthrough3D: React.FC = () => {
             {/* Active Compartment Detail */}
             <div className="p-3 rounded-lg bg-[#0B1424] border border-[#1E2E4A] space-y-2 text-xs">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-[#42D9F5] font-bold">{activeZone.name}</span>
+                <span className="font-mono text-[#42D9F5] font-bold">
+                  {activeZone.name}
+                </span>
                 <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-[#111E32] text-[#94A3B8] border border-[#1E2E4A]">
                   {activeZone.category}
                 </span>
               </div>
-              <p className="text-[#94A3B8] leading-relaxed">{activeZone.description}</p>
+              <p className="text-[#94A3B8] leading-relaxed">
+                {activeZone.description}
+              </p>
               <div className="border-t border-[#1E2E4A] pt-2">
                 <span className="text-[10px] font-mono text-[#F5B942] block">
                   SCHEDULED MAINTENANCE PROTOCOL:
                 </span>
-                <p className="text-white font-medium mt-0.5">{activeZone.maintenanceItem}</p>
+                <p className="text-white font-medium mt-0.5">
+                  {activeZone.maintenanceItem}
+                </p>
               </div>
             </div>
 
@@ -292,15 +339,15 @@ export const SpaceHabitatWalkthrough3D: React.FC = () => {
                 disabled={completedInspections.includes(activeZoneId)}
                 className={`w-full py-2 px-3 rounded-lg text-xs font-mono font-bold flex items-center justify-center gap-2 border transition-all ${
                   completedInspections.includes(activeZoneId)
-                    ? 'bg-[#10B981]/20 border-[#10B981] text-[#10B981] cursor-default'
-                    : 'bg-[#42D9F5] text-[#050914] border-[#42D9F5] hover:bg-[#42D9F5]/90'
+                    ? "bg-[#10B981]/20 border-[#10B981] text-[#10B981] cursor-default"
+                    : "bg-[#42D9F5] text-[#050914] border-[#42D9F5] hover:bg-[#42D9F5]/90"
                 }`}
               >
                 <Wrench className="w-3.5 h-3.5" />
                 <span>
                   {completedInspections.includes(activeZoneId)
-                    ? 'MAINTENANCE CHECK PASSED ✓'
-                    : 'LOG & EXECUTE COMPONENT AUDIT'}
+                    ? "MAINTENANCE CHECK PASSED ✓"
+                    : "LOG & EXECUTE COMPONENT AUDIT"}
                 </span>
               </button>
             </div>
@@ -312,7 +359,12 @@ export const SpaceHabitatWalkthrough3D: React.FC = () => {
               MICROBIAL & DUST MANAGEMENT:
             </span>
             <p className="text-[#94A3B8] leading-relaxed">
-              Without gravity to settle dust particles and skin flakes onto the floor, floating particulates circulate continuously into air grilles. Biofilms can also propagate rapidly inside humid condensing heat exchangers. Strict weekly antibacterial wipedowns and particulate filter swaps are vital to prevent astronaut respiratory distress.
+              Without gravity to settle dust particles and skin flakes onto the
+              floor, floating particulates circulate continuously into air
+              grilles. Biofilms can also propagate rapidly inside humid
+              condensing heat exchangers. Strict weekly antibacterial wipedowns
+              and particulate filter swaps are vital to prevent astronaut
+              respiratory distress.
             </p>
           </div>
         </div>
@@ -320,4 +372,3 @@ export const SpaceHabitatWalkthrough3D: React.FC = () => {
     </div>
   );
 };
-
