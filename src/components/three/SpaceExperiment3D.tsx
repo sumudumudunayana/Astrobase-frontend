@@ -1,7 +1,7 @@
-import React, { useRef, useState, useEffect, Suspense } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls } from '@react-three/drei';
-import * as THREE from 'three';
+import React, { useRef, useState, useEffect, Suspense } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
+import { OrbitControls } from "@react-three/drei";
+import * as THREE from "three";
 import {
   Shield,
   Activity,
@@ -10,13 +10,13 @@ import {
   Dna,
   Sparkles,
   Globe2,
-} from 'lucide-react';
+} from "lucide-react";
 
 interface SpaceExperiment3DProps {
   selectedExperimentType?: string;
 }
 
-type SpecimenMode = 'CRYSTAL' | 'FLUID' | 'CELLS' | 'BIOFILM' | 'REGOLITH';
+type SpecimenMode = "CRYSTAL" | "FLUID" | "CELLS" | "BIOFILM" | "REGOLITH";
 
 function GloveboxWorkstation({
   mode,
@@ -33,13 +33,16 @@ function GloveboxWorkstation({
     // Gentle levitation and multi-axis rotation of specimen
     if (sampleRef.current) {
       sampleRef.current.rotation.y += delta * 0.45;
-      sampleRef.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.8) * 0.15;
-      sampleRef.current.position.y = -0.05 + Math.sin(state.clock.elapsedTime * 1.4) * 0.05;
+      sampleRef.current.rotation.x =
+        Math.sin(state.clock.elapsedTime * 0.8) * 0.15;
+      sampleRef.current.position.y =
+        -0.05 + Math.sin(state.clock.elapsedTime * 1.4) * 0.05;
     }
 
     // Laser scanner head sweeping back and forth
     if (scannerRef.current) {
-      scannerRef.current.position.x = Math.sin(state.clock.elapsedTime * 1.5) * 0.9;
+      scannerRef.current.position.x =
+        Math.sin(state.clock.elapsedTime * 1.5) * 0.9;
     }
 
     // Negative pressure laminar airflow stream toward exhaust
@@ -63,7 +66,11 @@ function GloveboxWorkstation({
       {/* 1. Floor Inspection Bed */}
       <mesh position={[0, -1.25, 0]}>
         <boxGeometry args={[4.2, 0.15, 2.4]} />
-        <meshStandardMaterial color="#0f172a" metalness={0.8} roughness={0.25} />
+        <meshStandardMaterial
+          color="#0f172a"
+          metalness={0.8}
+          roughness={0.25}
+        />
       </mesh>
 
       {/* 2. Rear Back Wall with HEPA Intake Grille */}
@@ -74,20 +81,38 @@ function GloveboxWorkstation({
       {/* HEPA Exhaust Filter Grille */}
       <mesh position={[0, -0.4, -1.09]}>
         <planeGeometry args={[1.6, 0.7]} />
-        <meshStandardMaterial color="#0284c7" emissive="#0369a1" emissiveIntensity={0.3} wireframe />
+        <meshStandardMaterial
+          color="#0284c7"
+          emissive="#0369a1"
+          emissiveIntensity={0.3}
+          wireframe
+        />
       </mesh>
 
       {/* 3. Roof Panel with Recessed Lighting Bank */}
       <mesh position={[0, 1.25, 0]}>
         <boxGeometry args={[4.2, 0.15, 2.4]} />
-        <meshStandardMaterial color="#0f172a" metalness={0.8} roughness={0.25} />
+        <meshStandardMaterial
+          color="#0f172a"
+          metalness={0.8}
+          roughness={0.25}
+        />
       </mesh>
       {/* Overhead LED Illuminator Strip */}
       <mesh position={[0, 1.16, 0]}>
         <boxGeometry args={[3.2, 0.05, 1.2]} />
-        <meshStandardMaterial color="#e0f2fe" emissive="#38bdf8" emissiveIntensity={0.9} />
+        <meshStandardMaterial
+          color="#e0f2fe"
+          emissive="#38bdf8"
+          emissiveIntensity={0.9}
+        />
       </mesh>
-      <pointLight position={[0, 1.0, 0.2]} intensity={2.8} distance={4.5} color="#bae6fd" />
+      <pointLight
+        position={[0, 1.0, 0.2]}
+        intensity={2.8}
+        distance={4.5}
+        color="#bae6fd"
+      />
 
       {/* 4. Left Solid Wall with Utility Ports */}
       <mesh position={[-2.05, 0, 0]}>
@@ -106,9 +131,13 @@ function GloveboxWorkstation({
         [-1.05, 1.05].map((z) => (
           <mesh key={`${x}-${z}`} position={[x, 0, z]}>
             <cylinderGeometry args={[0.04, 0.04, 2.4, 16]} />
-            <meshStandardMaterial color="#334155" metalness={0.9} roughness={0.2} />
+            <meshStandardMaterial
+              color="#334155"
+              metalness={0.9}
+              roughness={0.2}
+            />
           </mesh>
-        ))
+        )),
       )}
 
       {/* 7. Front Viewing Bezel Frame */}
@@ -150,7 +179,11 @@ function GloveboxWorkstation({
       <group position={[-0.8, -0.45, 1.18]}>
         <mesh rotation={[Math.PI / 2, 0, 0]}>
           <cylinderGeometry args={[0.3, 0.3, 0.08, 32]} />
-          <meshStandardMaterial color="#1e293b" metalness={0.9} roughness={0.2} />
+          <meshStandardMaterial
+            color="#1e293b"
+            metalness={0.9}
+            roughness={0.2}
+          />
         </mesh>
         <mesh position={[0, 0, 0.02]} rotation={[Math.PI / 2, 0, 0]}>
           <cylinderGeometry args={[0.24, 0.24, 0.04, 32]} />
@@ -161,7 +194,11 @@ function GloveboxWorkstation({
       <group position={[0.8, -0.45, 1.18]}>
         <mesh rotation={[Math.PI / 2, 0, 0]}>
           <cylinderGeometry args={[0.3, 0.3, 0.08, 32]} />
-          <meshStandardMaterial color="#1e293b" metalness={0.9} roughness={0.2} />
+          <meshStandardMaterial
+            color="#1e293b"
+            metalness={0.9}
+            roughness={0.2}
+          />
         </mesh>
         <mesh position={[0, 0, 0.02]} rotation={[Math.PI / 2, 0, 0]}>
           <cylinderGeometry args={[0.24, 0.24, 0.04, 32]} />
@@ -185,7 +222,7 @@ function GloveboxWorkstation({
 
       {/* Active Floating Specimen Group */}
       <group ref={sampleRef} position={[0, -0.05, 0]}>
-        {mode === 'CRYSTAL' && (
+        {mode === "CRYSTAL" && (
           <group>
             {/* Macromolecular Protein Crystal */}
             <mesh>
@@ -208,7 +245,7 @@ function GloveboxWorkstation({
           </group>
         )}
 
-        {mode === 'FLUID' && (
+        {mode === "FLUID" && (
           <group>
             {/* Perfectly spherical fluid droplet suspended in microgravity */}
             <mesh>
@@ -231,7 +268,7 @@ function GloveboxWorkstation({
           </group>
         )}
 
-        {mode === 'CELLS' && (
+        {mode === "CELLS" && (
           <group>
             {/* Advanced Plant Habitat (APH) Seedling & Roots */}
             <mesh position={[0, 0.1, 0]}>
@@ -241,25 +278,41 @@ function GloveboxWorkstation({
             {/* Green Cotyledon leaves */}
             <mesh position={[-0.2, 0.25, 0]} rotation={[0, 0, -0.4]}>
               <sphereGeometry args={[0.15, 16, 16]} scale={[1.4, 0.4, 0.8]} />
-              <meshStandardMaterial color="#22c55e" emissive="#15803d" emissiveIntensity={0.3} />
+              <meshStandardMaterial
+                color="#22c55e"
+                emissive="#15803d"
+                emissiveIntensity={0.3}
+              />
             </mesh>
             <mesh position={[0.2, 0.25, 0]} rotation={[0, 0, 0.4]}>
               <sphereGeometry args={[0.15, 16, 16]} scale={[1.4, 0.4, 0.8]} />
-              <meshStandardMaterial color="#22c55e" emissive="#15803d" emissiveIntensity={0.3} />
+              <meshStandardMaterial
+                color="#22c55e"
+                emissive="#15803d"
+                emissiveIntensity={0.3}
+              />
             </mesh>
             {/* Skewed root trajectory */}
             <mesh position={[0.1, -0.22, 0]} rotation={[0, 0, -0.4]}>
               <cylinderGeometry args={[0.035, 0.045, 0.5, 12]} />
-              <meshStandardMaterial color="#fef08a" emissive="#ca8a04" emissiveIntensity={0.2} />
+              <meshStandardMaterial
+                color="#fef08a"
+                emissive="#ca8a04"
+                emissiveIntensity={0.2}
+              />
             </mesh>
             <mesh position={[0.25, -0.55, 0]} rotation={[0, 0, 0.3]}>
               <cylinderGeometry args={[0.025, 0.035, 0.45, 12]} />
-              <meshStandardMaterial color="#fef08a" emissive="#ca8a04" emissiveIntensity={0.2} />
+              <meshStandardMaterial
+                color="#fef08a"
+                emissive="#ca8a04"
+                emissiveIntensity={0.2}
+              />
             </mesh>
           </group>
         )}
 
-        {mode === 'BIOFILM' && (
+        {mode === "BIOFILM" && (
           <group>
             {/* Bacterial Biofilm Culture Plate */}
             <mesh position={[0, -0.15, 0]}>
@@ -268,26 +321,39 @@ function GloveboxWorkstation({
             </mesh>
             <mesh position={[0, -0.11, 0]}>
               <cylinderGeometry args={[0.46, 0.46, 0.02, 32]} />
-              <meshStandardMaterial color="#a855f7" emissive="#7e22ce" emissiveIntensity={0.7} />
+              <meshStandardMaterial
+                color="#a855f7"
+                emissive="#7e22ce"
+                emissiveIntensity={0.7}
+              />
             </mesh>
             {/* Biofilm colony nodules */}
             {[-0.2, 0, 0.18].map((x, i) =>
               [-0.15, 0.12].map((z, j) => (
                 <mesh key={`${i}-${j}`} position={[x, -0.08, z]}>
                   <sphereGeometry args={[0.06, 12, 12]} />
-                  <meshStandardMaterial color="#d8b4fe" emissive="#9333ea" emissiveIntensity={0.8} />
+                  <meshStandardMaterial
+                    color="#d8b4fe"
+                    emissive="#9333ea"
+                    emissiveIntensity={0.8}
+                  />
                 </mesh>
-              ))
+              )),
             )}
           </group>
         )}
 
-        {mode === 'REGOLITH' && (
+        {mode === "REGOLITH" && (
           <group>
             {/* Stratified Core Sample Segment */}
             <mesh position={[0, 0, 0]}>
               <cylinderGeometry args={[0.28, 0.28, 0.9, 32]} />
-              <meshStandardMaterial color="#d97706" emissive="#92400e" emissiveIntensity={0.4} roughness={0.8} />
+              <meshStandardMaterial
+                color="#d97706"
+                emissive="#92400e"
+                emissiveIntensity={0.4}
+                roughness={0.8}
+              />
             </mesh>
             <mesh position={[0, 0.28, 0]}>
               <cylinderGeometry args={[0.282, 0.282, 0.3, 32]} />
@@ -295,7 +361,12 @@ function GloveboxWorkstation({
             </mesh>
             <mesh position={[0, -0.28, 0]}>
               <cylinderGeometry args={[0.282, 0.282, 0.3, 32]} />
-              <meshStandardMaterial color="#0d9488" emissive="#0f766e" emissiveIntensity={0.3} roughness={0.7} />
+              <meshStandardMaterial
+                color="#0d9488"
+                emissive="#0f766e"
+                emissiveIntensity={0.3}
+                roughness={0.7}
+              />
             </mesh>
           </group>
         )}
@@ -307,7 +378,11 @@ function GloveboxWorkstation({
       <group ref={scannerRef} position={[0, 0.85, 0]}>
         <mesh>
           <boxGeometry args={[0.5, 0.2, 0.35]} />
-          <meshStandardMaterial color="#334155" metalness={0.9} roughness={0.2} />
+          <meshStandardMaterial
+            color="#334155"
+            metalness={0.9}
+            roughness={0.2}
+          />
         </mesh>
         {/* Laser Emitter Aperture */}
         <mesh position={[0, -0.11, 0]}>
@@ -348,18 +423,22 @@ function GloveboxWorkstation({
 export const SpaceExperiment3D: React.FC<SpaceExperiment3DProps> = ({
   selectedExperimentType,
 }) => {
-  const [mode, setMode] = useState<SpecimenMode>('CRYSTAL');
+  const [mode, setMode] = useState<SpecimenMode>("CRYSTAL");
   const [isNegativePressure, setIsNegativePressure] = useState(true);
-  const [indepVar, setIndepVar] = useState<'GRAVITY' | 'TEMPERATURE' | 'CONCENTRATION'>('GRAVITY');
+  const [indepVar, setIndepVar] = useState<
+    "GRAVITY" | "TEMPERATURE" | "CONCENTRATION"
+  >("GRAVITY");
 
   // Synchronize when parent passes selected experiment
   useEffect(() => {
     if (selectedExperimentType) {
-      if (selectedExperimentType === 'CRYSTAL_GROWTH') setMode('CRYSTAL');
-      else if (selectedExperimentType === 'FLUID_PHYSICS') setMode('FLUID');
-      else if (selectedExperimentType === 'PLANT_BIOLOGY') setMode('CELLS');
-      else if (selectedExperimentType === 'MICROBIAL_BEHAVIOR') setMode('BIOFILM');
-      else if (selectedExperimentType === 'PLANETARY_SAMPLE') setMode('REGOLITH');
+      if (selectedExperimentType === "CRYSTAL_GROWTH") setMode("CRYSTAL");
+      else if (selectedExperimentType === "FLUID_PHYSICS") setMode("FLUID");
+      else if (selectedExperimentType === "PLANT_BIOLOGY") setMode("CELLS");
+      else if (selectedExperimentType === "MICROBIAL_BEHAVIOR")
+        setMode("BIOFILM");
+      else if (selectedExperimentType === "PLANETARY_SAMPLE")
+        setMode("REGOLITH");
     }
   }, [selectedExperimentType]);
 
@@ -397,10 +476,21 @@ export const SpaceExperiment3D: React.FC<SpaceExperiment3DProps> = ({
       <div className="relative w-full h-[400px] md:h-[480px] rounded-xl bg-gradient-to-b from-[#020610] to-[#07111f] border border-slate-800 overflow-hidden">
         <Canvas camera={{ position: [0, 0.2, 4.4], fov: 46 }}>
           <ambientLight intensity={0.8} />
-          <directionalLight position={[4, 7, 5]} intensity={1.8} color="#e0f2fe" />
-          <directionalLight position={[-4, -2, -2]} intensity={0.5} color="#0284c7" />
+          <directionalLight
+            position={[4, 7, 5]}
+            intensity={1.8}
+            color="#e0f2fe"
+          />
+          <directionalLight
+            position={[-4, -2, -2]}
+            intensity={0.5}
+            color="#0284c7"
+          />
           <Suspense fallback={null}>
-            <GloveboxWorkstation mode={mode} isNegativePressure={isNegativePressure} />
+            <GloveboxWorkstation
+              mode={mode}
+              isNegativePressure={isNegativePressure}
+            />
           </Suspense>
           <OrbitControls
             enablePan={true}
@@ -420,13 +510,26 @@ export const SpaceExperiment3D: React.FC<SpaceExperiment3DProps> = ({
             Specimen Type: <span className="text-white font-bold">{mode}</span>
           </div>
           <div>
-            Chamber Containment: <span className="text-emerald-400 font-bold">Hermetically Sealed</span>
+            Chamber Containment:{" "}
+            <span className="text-emerald-400 font-bold">
+              Hermetically Sealed
+            </span>
           </div>
           <div>
-            Diffraction Sensor: <span className="text-cyan-300 font-bold">Active (450nm Monochromator)</span>
+            Diffraction Sensor:{" "}
+            <span className="text-cyan-300 font-bold">
+              Active (450nm Monochromator)
+            </span>
           </div>
           <div>
-            Negative P: <span className={isNegativePressure ? 'text-emerald-400' : 'text-rose-400'}>{isNegativePressure ? 'ACTIVE (-45 Pa)' : 'OFFLINE'}</span>
+            Negative P:{" "}
+            <span
+              className={
+                isNegativePressure ? "text-emerald-400" : "text-rose-400"
+              }
+            >
+              {isNegativePressure ? "ACTIVE (-45 Pa)" : "OFFLINE"}
+            </span>
           </div>
         </div>
 
@@ -445,55 +548,55 @@ export const SpaceExperiment3D: React.FC<SpaceExperiment3DProps> = ({
           </span>
           <div className="grid grid-cols-3 gap-1.5">
             <button
-              onClick={() => setMode('CRYSTAL')}
+              onClick={() => setMode("CRYSTAL")}
               className={`py-2 px-1 rounded text-xs font-mono font-semibold transition-all flex items-center justify-center gap-1 ${
-                mode === 'CRYSTAL'
-                  ? 'bg-cyan-600 text-white shadow-md shadow-cyan-900/40'
-                  : 'bg-[#0f1b2d] text-slate-300 hover:bg-[#16253c]'
+                mode === "CRYSTAL"
+                  ? "bg-cyan-600 text-white shadow-md shadow-cyan-900/40"
+                  : "bg-[#0f1b2d] text-slate-300 hover:bg-[#16253c]"
               }`}
             >
               <Atom className="w-3 h-3 text-cyan-300" />
               <span>Crystal</span>
             </button>
             <button
-              onClick={() => setMode('FLUID')}
+              onClick={() => setMode("FLUID")}
               className={`py-2 px-1 rounded text-xs font-mono font-semibold transition-all flex items-center justify-center gap-1 ${
-                mode === 'FLUID'
-                  ? 'bg-cyan-600 text-white shadow-md shadow-cyan-900/40'
-                  : 'bg-[#0f1b2d] text-slate-300 hover:bg-[#16253c]'
+                mode === "FLUID"
+                  ? "bg-cyan-600 text-white shadow-md shadow-cyan-900/40"
+                  : "bg-[#0f1b2d] text-slate-300 hover:bg-[#16253c]"
               }`}
             >
               <FlaskConical className="w-3 h-3 text-cyan-300" />
               <span>Fluid</span>
             </button>
             <button
-              onClick={() => setMode('CELLS')}
+              onClick={() => setMode("CELLS")}
               className={`py-2 px-1 rounded text-xs font-mono font-semibold transition-all flex items-center justify-center gap-1 ${
-                mode === 'CELLS'
-                  ? 'bg-cyan-600 text-white shadow-md shadow-cyan-900/40'
-                  : 'bg-[#0f1b2d] text-slate-300 hover:bg-[#16253c]'
+                mode === "CELLS"
+                  ? "bg-cyan-600 text-white shadow-md shadow-cyan-900/40"
+                  : "bg-[#0f1b2d] text-slate-300 hover:bg-[#16253c]"
               }`}
             >
               <Dna className="w-3 h-3 text-cyan-300" />
               <span>Plant</span>
             </button>
             <button
-              onClick={() => setMode('BIOFILM')}
+              onClick={() => setMode("BIOFILM")}
               className={`py-2 px-1 rounded text-xs font-mono font-semibold transition-all flex items-center justify-center gap-1 ${
-                mode === 'BIOFILM'
-                  ? 'bg-cyan-600 text-white shadow-md shadow-cyan-900/40'
-                  : 'bg-[#0f1b2d] text-slate-300 hover:bg-[#16253c]'
+                mode === "BIOFILM"
+                  ? "bg-cyan-600 text-white shadow-md shadow-cyan-900/40"
+                  : "bg-[#0f1b2d] text-slate-300 hover:bg-[#16253c]"
               }`}
             >
               <Sparkles className="w-3 h-3 text-purple-300" />
               <span>Biofilm</span>
             </button>
             <button
-              onClick={() => setMode('REGOLITH')}
+              onClick={() => setMode("REGOLITH")}
               className={`col-span-2 py-2 px-1 rounded text-xs font-mono font-semibold transition-all flex items-center justify-center gap-1 ${
-                mode === 'REGOLITH'
-                  ? 'bg-cyan-600 text-white shadow-md shadow-cyan-900/40'
-                  : 'bg-[#0f1b2d] text-slate-300 hover:bg-[#16253c]'
+                mode === "REGOLITH"
+                  ? "bg-cyan-600 text-white shadow-md shadow-cyan-900/40"
+                  : "bg-[#0f1b2d] text-slate-300 hover:bg-[#16253c]"
               }`}
             >
               <Globe2 className="w-3 h-3 text-amber-300" />
@@ -509,31 +612,31 @@ export const SpaceExperiment3D: React.FC<SpaceExperiment3DProps> = ({
           </span>
           <div className="grid grid-cols-3 gap-1.5">
             <button
-              onClick={() => setIndepVar('GRAVITY')}
+              onClick={() => setIndepVar("GRAVITY")}
               className={`py-2 px-2 rounded text-xs font-mono font-semibold transition-all ${
-                indepVar === 'GRAVITY'
-                  ? 'bg-amber-600 text-white'
-                  : 'bg-[#0f1b2d] text-slate-300 hover:bg-[#16253c]'
+                indepVar === "GRAVITY"
+                  ? "bg-amber-600 text-white"
+                  : "bg-[#0f1b2d] text-slate-300 hover:bg-[#16253c]"
               }`}
             >
               Gravity (g)
             </button>
             <button
-              onClick={() => setIndepVar('TEMPERATURE')}
+              onClick={() => setIndepVar("TEMPERATURE")}
               className={`py-2 px-2 rounded text-xs font-mono font-semibold transition-all ${
-                indepVar === 'TEMPERATURE'
-                  ? 'bg-amber-600 text-white'
-                  : 'bg-[#0f1b2d] text-slate-300 hover:bg-[#16253c]'
+                indepVar === "TEMPERATURE"
+                  ? "bg-amber-600 text-white"
+                  : "bg-[#0f1b2d] text-slate-300 hover:bg-[#16253c]"
               }`}
             >
               Temp (°C)
             </button>
             <button
-              onClick={() => setIndepVar('CONCENTRATION')}
+              onClick={() => setIndepVar("CONCENTRATION")}
               className={`py-2 px-2 rounded text-xs font-mono font-semibold transition-all ${
-                indepVar === 'CONCENTRATION'
-                  ? 'bg-amber-600 text-white'
-                  : 'bg-[#0f1b2d] text-slate-300 hover:bg-[#16253c]'
+                indepVar === "CONCENTRATION"
+                  ? "bg-amber-600 text-white"
+                  : "bg-[#0f1b2d] text-slate-300 hover:bg-[#16253c]"
               }`}
             >
               Precipitant
@@ -551,12 +654,16 @@ export const SpaceExperiment3D: React.FC<SpaceExperiment3DProps> = ({
               onClick={() => setIsNegativePressure(!isNegativePressure)}
               className={`w-full py-2.5 px-3 rounded text-xs font-mono font-semibold transition-all flex items-center justify-center gap-1.5 ${
                 isNegativePressure
-                  ? 'bg-emerald-700/80 text-emerald-100 border border-emerald-500 shadow-md shadow-emerald-950/40'
-                  : 'bg-rose-900/60 text-rose-200 border border-rose-700'
+                  ? "bg-emerald-700/80 text-emerald-100 border border-emerald-500 shadow-md shadow-emerald-950/40"
+                  : "bg-rose-900/60 text-rose-200 border border-rose-700"
               }`}
             >
               <Shield className="w-3.5 h-3.5" />
-              <span>{isNegativePressure ? 'NEGATIVE PRESSURE: ENGAGED (-45 Pa)' : 'NEGATIVE PRESSURE: OFF'}</span>
+              <span>
+                {isNegativePressure
+                  ? "NEGATIVE PRESSURE: ENGAGED (-45 Pa)"
+                  : "NEGATIVE PRESSURE: OFF"}
+              </span>
             </button>
           </div>
         </div>
