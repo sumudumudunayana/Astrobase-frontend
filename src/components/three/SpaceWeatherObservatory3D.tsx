@@ -1,7 +1,7 @@
-import React, { useRef, useState, Suspense } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, Stars, Text, Float } from '@react-three/drei';
-import * as THREE from 'three';
+import React, { useRef, useState, Suspense } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
+import { OrbitControls, Stars, Text, Float } from "@react-three/drei";
+import * as THREE from "three";
 import {
   Sun,
   Shield,
@@ -11,10 +11,14 @@ import {
   Maximize2,
   Sliders,
   Globe2,
-} from 'lucide-react';
+} from "lucide-react";
 
 interface SpaceWeatherObservatory3DProps {
-  activeView?: 'HELIOSPHERE' | 'SOLAR_FLARE' | 'MAGNETOSPHERE' | 'RADIATION_BELTS';
+  activeView?:
+    | "HELIOSPHERE"
+    | "SOLAR_FLARE"
+    | "MAGNETOSPHERE"
+    | "RADIATION_BELTS";
   flareActive?: boolean;
 }
 
@@ -22,7 +26,11 @@ function HeliosphereScene({
   activeView,
   flareActive,
 }: {
-  activeView: 'HELIOSPHERE' | 'SOLAR_FLARE' | 'MAGNETOSPHERE' | 'RADIATION_BELTS';
+  activeView:
+    | "HELIOSPHERE"
+    | "SOLAR_FLARE"
+    | "MAGNETOSPHERE"
+    | "RADIATION_BELTS";
   flareActive: boolean;
 }) {
   const sunRef = useRef<THREE.Mesh>(null);
@@ -72,7 +80,8 @@ function HeliosphereScene({
 
     // Stream solar wind particles toward Earth (from left to right)
     if (windParticlesRef.current) {
-      const arr = windParticlesRef.current.geometry.attributes.position.array as Float32Array;
+      const arr = windParticlesRef.current.geometry.attributes.position
+        .array as Float32Array;
       const speed = flareActive ? 7.5 : 3.8;
       for (let i = 0; i < particleCount; i++) {
         arr[i * 3] += speed * delta;
@@ -87,7 +96,8 @@ function HeliosphereScene({
 
     // L1 Satellite hover
     if (l1SatelliteRef.current) {
-      l1SatelliteRef.current.position.y = Math.sin(state.clock.elapsedTime * 1.5) * 0.05;
+      l1SatelliteRef.current.position.y =
+        Math.sin(state.clock.elapsedTime * 1.5) * 0.05;
     }
   });
 
@@ -131,11 +141,23 @@ function HeliosphereScene({
           </mesh>
         </group>
 
-        <Text position={[0, 2.2, 0]} fontSize={0.18} color="#facc15" anchorX="center">
+        <Text
+          position={[0, 2.2, 0]}
+          fontSize={0.18}
+          color="#facc15"
+          anchorX="center"
+        >
           SOLAR ACTIVE REGION 3664
         </Text>
-        <Text position={[0, 1.9, 0]} fontSize={0.11} color="#f97316" anchorX="center">
-          {flareActive ? 'CME / X-CLASS SOLAR FLARE ONSET' : 'QUIET SOLAR HELIOSPHERE'}
+        <Text
+          position={[0, 1.9, 0]}
+          fontSize={0.11}
+          color="#f97316"
+          anchorX="center"
+        >
+          {flareActive
+            ? "CME / X-CLASS SOLAR FLARE ONSET"
+            : "QUIET SOLAR HELIOSPHERE"}
         </Text>
       </group>
 
@@ -144,11 +166,14 @@ function HeliosphereScene({
          ======================================================== */}
       <points ref={windParticlesRef}>
         <bufferGeometry>
-          <bufferAttribute attach="attributes-position" args={[particlePositions, 3]} />
+          <bufferAttribute
+            attach="attributes-position"
+            args={[particlePositions, 3]}
+          />
         </bufferGeometry>
         <pointsMaterial
           size={0.06}
-          color={flareActive ? '#f97316' : '#38bdf8'}
+          color={flareActive ? "#f97316" : "#38bdf8"}
           transparent
           opacity={0.75}
           blending={THREE.AdditiveBlending}
@@ -167,13 +192,26 @@ function HeliosphereScene({
         {/* Solar Panels */}
         <mesh position={[0, 0.22, 0]}>
           <boxGeometry args={[0.12, 0.28, 0.02]} />
-          <meshStandardMaterial color="#0284c7" emissive="#0284c7" emissiveIntensity={0.5} />
+          <meshStandardMaterial
+            color="#0284c7"
+            emissive="#0284c7"
+            emissiveIntensity={0.5}
+          />
         </mesh>
         <mesh position={[0, -0.22, 0]}>
           <boxGeometry args={[0.12, 0.28, 0.02]} />
-          <meshStandardMaterial color="#0284c7" emissive="#0284c7" emissiveIntensity={0.5} />
+          <meshStandardMaterial
+            color="#0284c7"
+            emissive="#0284c7"
+            emissiveIntensity={0.5}
+          />
         </mesh>
-        <Text position={[0, 0.5, 0]} fontSize={0.09} color="#38bdf8" anchorX="center">
+        <Text
+          position={[0, 0.5, 0]}
+          fontSize={0.09}
+          color="#38bdf8"
+          anchorX="center"
+        >
           DSCOVR (L1 MONITOR)
         </Text>
       </group>
@@ -188,9 +226,11 @@ function HeliosphereScene({
           position={[-1.2, 0, 0]}
           rotation={[0, -Math.PI / 2, 0]}
         >
-          <cylinderGeometry args={[1.6, 2.4, 0.6, 24, 1, true, -Math.PI / 2, Math.PI]} />
+          <cylinderGeometry
+            args={[1.6, 2.4, 0.6, 24, 1, true, -Math.PI / 2, Math.PI]}
+          />
           <meshBasicMaterial
-            color={flareActive ? '#ef4444' : '#06b6d4'}
+            color={flareActive ? "#ef4444" : "#06b6d4"}
             transparent
             opacity={0.4}
             side={THREE.DoubleSide}
@@ -199,7 +239,8 @@ function HeliosphereScene({
         </mesh>
 
         {/* Van Allen Radiation Belts */}
-        {(activeView === 'RADIATION_BELTS' || activeView === 'MAGNETOSPHERE') && (
+        {(activeView === "RADIATION_BELTS" ||
+          activeView === "MAGNETOSPHERE") && (
           <group>
             {/* Inner Belt (Proton-rich) */}
             <mesh rotation={[Math.PI / 6, 0, 0]}>
@@ -230,7 +271,12 @@ function HeliosphereScene({
                 emissiveIntensity={1.2}
               />
             </mesh>
-            <Text position={[-0.45, -0.45, 0.55]} fontSize={0.08} color="#ef4444" anchorX="center">
+            <Text
+              position={[-0.45, -0.45, 0.55]}
+              fontSize={0.08}
+              color="#ef4444"
+              anchorX="center"
+            >
               SAA HOTSPOT
             </Text>
           </group>
@@ -240,12 +286,21 @@ function HeliosphereScene({
         <group ref={earthGroupRef}>
           <mesh>
             <sphereGeometry args={[0.65, 32, 32]} />
-            <meshStandardMaterial color="#0284c7" roughness={0.5} metalness={0.2} />
+            <meshStandardMaterial
+              color="#0284c7"
+              roughness={0.5}
+              metalness={0.2}
+            />
           </mesh>
           {/* Atmosphere Halos */}
           <mesh scale={[1.06, 1.06, 1.06]}>
             <sphereGeometry args={[0.65, 24, 24]} />
-            <meshBasicMaterial color="#38bdf8" transparent opacity={0.25} side={THREE.BackSide} />
+            <meshBasicMaterial
+              color="#38bdf8"
+              transparent
+              opacity={0.25}
+              side={THREE.BackSide}
+            />
           </mesh>
         </group>
 
@@ -254,10 +309,20 @@ function HeliosphereScene({
           <ringGeometry args={[0.82, 0.84, 48]} />
           <meshBasicMaterial color="#10b981" side={THREE.DoubleSide} />
         </mesh>
-        <Text position={[0, 1.4, 0]} fontSize={0.14} color="#f8fafc" anchorX="center">
+        <Text
+          position={[0, 1.4, 0]}
+          fontSize={0.14}
+          color="#f8fafc"
+          anchorX="center"
+        >
           EARTH // ISS ORBIT
         </Text>
-        <Text position={[0, -1.4, 0]} fontSize={0.10} color="#06b6d4" anchorX="center">
+        <Text
+          position={[0, -1.4, 0]}
+          fontSize={0.1}
+          color="#06b6d4"
+          anchorX="center"
+        >
           MAGNETOPAUSE DEFLECTION
         </Text>
       </group>
@@ -265,20 +330,22 @@ function HeliosphereScene({
   );
 }
 
-export const SpaceWeatherObservatory3D: React.FC<SpaceWeatherObservatory3DProps> = ({
-  activeView = 'HELIOSPHERE',
-  flareActive = true,
-}) => {
-  const [viewMode, setViewMode] = useState<'HELIOSPHERE' | 'SOLAR_FLARE' | 'MAGNETOSPHERE' | 'RADIATION_BELTS'>(activeView);
-  const [isFlareSimulated, setIsFlareSimulated] = useState<boolean>(flareActive);
+export const SpaceWeatherObservatory3D: React.FC<
+  SpaceWeatherObservatory3DProps
+> = ({ activeView = "HELIOSPHERE", flareActive = true }) => {
+  const [viewMode, setViewMode] = useState<
+    "HELIOSPHERE" | "SOLAR_FLARE" | "MAGNETOSPHERE" | "RADIATION_BELTS"
+  >(activeView);
+  const [isFlareSimulated, setIsFlareSimulated] =
+    useState<boolean>(flareActive);
 
   // Camera positions based on view mode
   const getCameraPosition = (): [number, number, number] => {
     switch (viewMode) {
-      case 'SOLAR_FLARE':
+      case "SOLAR_FLARE":
         return [-3.5, 1.2, 4.0];
-      case 'MAGNETOSPHERE':
-      case 'RADIATION_BELTS':
+      case "MAGNETOSPHERE":
+      case "RADIATION_BELTS":
         return [3.0, 1.5, 4.2];
       default:
         return [0, 2.5, 8.5];
@@ -310,17 +377,24 @@ export const SpaceWeatherObservatory3D: React.FC<SpaceWeatherObservatory3DProps>
 
         {/* View Mode Pills */}
         <div className="hidden md:flex items-center gap-1.5">
-          {(['HELIOSPHERE', 'SOLAR_FLARE', 'MAGNETOSPHERE', 'RADIATION_BELTS'] as const).map((mode) => (
+          {(
+            [
+              "HELIOSPHERE",
+              "SOLAR_FLARE",
+              "MAGNETOSPHERE",
+              "RADIATION_BELTS",
+            ] as const
+          ).map((mode) => (
             <button
               key={mode}
               onClick={() => setViewMode(mode)}
               className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all ${
                 viewMode === mode
-                  ? 'bg-cyan-600 text-white shadow-md shadow-cyan-900/40'
-                  : 'bg-[#0f1d33] text-slate-400 hover:text-white'
+                  ? "bg-cyan-600 text-white shadow-md shadow-cyan-900/40"
+                  : "bg-[#0f1d33] text-slate-400 hover:text-white"
               }`}
             >
-              {mode.replace('_', ' ')}
+              {mode.replace("_", " ")}
             </button>
           ))}
         </div>
@@ -331,15 +405,30 @@ export const SpaceWeatherObservatory3D: React.FC<SpaceWeatherObservatory3DProps>
         <Canvas
           camera={{ position: getCameraPosition(), fov: 46 }}
           gl={{ antialias: true }}
-          style={{ width: '100%', height: '100%' }}
+          style={{ width: "100%", height: "100%" }}
         >
-          <color attach="background" args={['#030712']} />
+          <color attach="background" args={["#030712"]} />
           <ambientLight intensity={0.5} />
-          <pointLight position={[-4.8, 0, 0]} intensity={3.0} color="#f59e0b" distance={16} />
+          <pointLight
+            position={[-4.8, 0, 0]}
+            intensity={3.0}
+            color="#f59e0b"
+            distance={16}
+          />
           <directionalLight position={[0, 6, 4]} intensity={0.8} />
-          <Stars radius={120} depth={60} count={3000} factor={4} saturation={0} fade />
+          <Stars
+            radius={120}
+            depth={60}
+            count={3000}
+            factor={4}
+            saturation={0}
+            fade
+          />
           <Suspense fallback={null}>
-            <HeliosphereScene activeView={viewMode} flareActive={isFlareSimulated} />
+            <HeliosphereScene
+              activeView={viewMode}
+              flareActive={isFlareSimulated}
+            />
           </Suspense>
           <OrbitControls
             enablePan={false}
@@ -353,25 +442,25 @@ export const SpaceWeatherObservatory3D: React.FC<SpaceWeatherObservatory3DProps>
         <div className="absolute bottom-4 left-4 z-10 w-80 bg-[#081220]/95 backdrop-blur-md border border-slate-800 rounded-xl p-3.5 shadow-xl space-y-2">
           <div className="flex items-center justify-between pb-1.5 border-b border-slate-800">
             <span className="text-xs font-mono font-bold text-amber-400 uppercase">
-              {viewMode === 'SOLAR_FLARE'
-                ? 'Solar Flare Plasma Ejection'
-                : viewMode === 'RADIATION_BELTS'
-                ? 'Van Allen Trapped Dosimetry'
-                : viewMode === 'MAGNETOSPHERE'
-                ? 'Earth Magnetic Bow Shock'
-                : 'Heliospheric Interplanetary Vector'}
+              {viewMode === "SOLAR_FLARE"
+                ? "Solar Flare Plasma Ejection"
+                : viewMode === "RADIATION_BELTS"
+                  ? "Van Allen Trapped Dosimetry"
+                  : viewMode === "MAGNETOSPHERE"
+                    ? "Earth Magnetic Bow Shock"
+                    : "Heliospheric Interplanetary Vector"}
             </span>
             <Activity className="w-3.5 h-3.5 text-cyan-400" />
           </div>
 
           <p className="text-xs text-slate-300 leading-relaxed">
-            {viewMode === 'SOLAR_FLARE'
-              ? 'Active Region 3664 has ejected a coronal mass ejection plasma cloud at 1,420 km/s. WSA-Enlil models estimate Earth impact within 28.5 hours.'
-              : viewMode === 'RADIATION_BELTS'
-              ? 'ISS passes through the South Atlantic Anomaly (SAA) 4 times per day, where inner Van Allen proton belts dip to 200 km, spiking detector dose rates to 1,120 μGy/day.'
-              : viewMode === 'MAGNETOSPHERE'
-              ? 'Earth magnetic dipole forms a bow shock at 10-12 Earth radii, deflecting 99% of charged solar wind particles into the geomagnetic tail.'
-              : 'Continuous solar wind streams past DSCOVR satellite at Lagrange Point L1, providing 45-60 minute advance warning of impending geomagnetic storms.'}
+            {viewMode === "SOLAR_FLARE"
+              ? "Active Region 3664 has ejected a coronal mass ejection plasma cloud at 1,420 km/s. WSA-Enlil models estimate Earth impact within 28.5 hours."
+              : viewMode === "RADIATION_BELTS"
+                ? "ISS passes through the South Atlantic Anomaly (SAA) 4 times per day, where inner Van Allen proton belts dip to 200 km, spiking detector dose rates to 1,120 μGy/day."
+                : viewMode === "MAGNETOSPHERE"
+                  ? "Earth magnetic dipole forms a bow shock at 10-12 Earth radii, deflecting 99% of charged solar wind particles into the geomagnetic tail."
+                  : "Continuous solar wind streams past DSCOVR satellite at Lagrange Point L1, providing 45-60 minute advance warning of impending geomagnetic storms."}
           </p>
         </div>
       </div>
@@ -383,18 +472,23 @@ export const SpaceWeatherObservatory3D: React.FC<SpaceWeatherObservatory3DProps>
             onClick={() => setIsFlareSimulated(!isFlareSimulated)}
             className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold flex items-center gap-2 transition-all ${
               isFlareSimulated
-                ? 'bg-rose-600/30 border border-rose-500 text-rose-300 animate-pulse'
-                : 'bg-slate-800 border border-slate-700 text-slate-400'
+                ? "bg-rose-600/30 border border-rose-500 text-rose-300 animate-pulse"
+                : "bg-slate-800 border border-slate-700 text-slate-400"
             }`}
           >
             <Zap className="w-3.5 h-3.5" />
-            <span>Simulate X-Class Solar Flare: {isFlareSimulated ? 'ACTIVE' : 'OFF'}</span>
+            <span>
+              Simulate X-Class Solar Flare:{" "}
+              {isFlareSimulated ? "ACTIVE" : "OFF"}
+            </span>
           </button>
         </div>
 
         <div className="text-xs text-slate-400 font-mono flex items-center gap-2">
           <span>NASA CCMC Space Weather Standard: </span>
-          <span className="text-cyan-300 font-bold">L1 early warning provides 45 min mission response</span>
+          <span className="text-cyan-300 font-bold">
+            L1 early warning provides 45 min mission response
+          </span>
         </div>
       </div>
     </div>
