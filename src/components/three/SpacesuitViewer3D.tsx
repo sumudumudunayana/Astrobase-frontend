@@ -1,8 +1,18 @@
-import React, { useState, useRef, Suspense } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, Html, Stars } from '@react-three/drei';
-import * as THREE from 'three';
-import { Shield, Radio, Wind, Sparkles, Footprints, Layers, RotateCcw, Play, Pause } from 'lucide-react';
+import React, { useState, useRef, Suspense } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
+import { OrbitControls, Html, Stars } from "@react-three/drei";
+import * as THREE from "three";
+import {
+  Shield,
+  Radio,
+  Wind,
+  Sparkles,
+  Footprints,
+  Layers,
+  RotateCcw,
+  Play,
+  Pause,
+} from "lucide-react";
 
 export interface SpacesuitHotspot {
   id: string;
@@ -22,85 +32,102 @@ export interface SpacesuitHotspot {
 
 export const SPACESUIT_HOTSPOTS: SpacesuitHotspot[] = [
   {
-    id: 'helmet',
-    title: 'Extravehicular Visor & Helmet Assembly (EVVA)',
-    subtitle: 'Optical & Radiation Protection System',
-    category: 'HEAD & SENSORY',
+    id: "helmet",
+    title: "Extravehicular Visor & Helmet Assembly (EVVA)",
+    subtitle: "Optical & Radiation Protection System",
+    category: "HEAD & SENSORY",
     position: [0, 1.45, 0.28],
     specs: {
-      temperatureRange: '-156°C to +121°C',
-      primaryMaterial: 'High-impact Polycarbonate with vapor-deposited gold (24k)',
-      pressure: '29.6 kPa (4.3 psi internal)',
+      temperatureRange: "-156°C to +121°C",
+      primaryMaterial:
+        "High-impact Polycarbonate with vapor-deposited gold (24k)",
+      pressure: "29.6 kPa (4.3 psi internal)",
     },
-    functionDescription: 'Provides structural pressure sealing, impact shielding from micrometeoroids, and optical filtering. The gold coating reflects up to 90% of hazardous solar infrared and ultraviolet rays.',
-    educationalNotes: 'Features an internal purge valve for emergency oxygen replenishment and a Valsalva device allowing astronauts to clear inner ear pressure during airlock cycles.',
+    functionDescription:
+      "Provides structural pressure sealing, impact shielding from micrometeoroids, and optical filtering. The gold coating reflects up to 90% of hazardous solar infrared and ultraviolet rays.",
+    educationalNotes:
+      "Features an internal purge valve for emergency oxygen replenishment and a Valsalva device allowing astronauts to clear inner ear pressure during airlock cycles.",
   },
   {
-    id: 'plss',
-    title: 'Primary Life Support System (PLSS)',
-    subtitle: 'Autonomous Atmospheric & Thermal Backpack',
-    category: 'LIFE SUPPORT',
+    id: "plss",
+    title: "Primary Life Support System (PLSS)",
+    subtitle: "Autonomous Atmospheric & Thermal Backpack",
+    category: "LIFE SUPPORT",
     position: [0, 0.95, -0.45],
     specs: {
-      operatingDuration: '7.0 to 8.5 hours autonomous EVA',
-      primaryMaterial: 'Aluminum honeycomb & titanium pressure tanks',
-      pressure: '29.6 kPa (4.3 psi pure O2)',
+      operatingDuration: "7.0 to 8.5 hours autonomous EVA",
+      primaryMaterial: "Aluminum honeycomb & titanium pressure tanks",
+      pressure: "29.6 kPa (4.3 psi pure O2)",
     },
-    functionDescription: 'Regulates 100% pure oxygen atmosphere, scrubs carbon dioxide via regenerable metal oxide or Lithium Hydroxide (LiOH) canisters, and sublimates water into space vacuum to dissipate metabolic heat.',
-    educationalNotes: 'Includes a secondary emergency oxygen pack (SOP) that automatically supplies 30 minutes of emergency reserve gas if catastrophic suit puncture occurs.',
+    functionDescription:
+      "Regulates 100% pure oxygen atmosphere, scrubs carbon dioxide via regenerable metal oxide or Lithium Hydroxide (LiOH) canisters, and sublimates water into space vacuum to dissipate metabolic heat.",
+    educationalNotes:
+      "Includes a secondary emergency oxygen pack (SOP) that automatically supplies 30 minutes of emergency reserve gas if catastrophic suit puncture occurs.",
   },
   {
-    id: 'comms',
-    title: 'Communications Carrier Assembly (CCA)',
-    subtitle: 'Audio Telemetry & Biometrics',
-    category: 'AVIONICS',
+    id: "comms",
+    title: "Communications Carrier Assembly (CCA)",
+    subtitle: "Audio Telemetry & Biometrics",
+    category: "AVIONICS",
     position: [0.32, 1.35, 0.05],
     specs: {
-      operatingDuration: 'Dual-redundant UHF/VHF transceivers',
-      primaryMaterial: 'Elastic fabric ("Snoopy Cap") with dual noise-cancelling mics',
+      operatingDuration: "Dual-redundant UHF/VHF transceivers",
+      primaryMaterial:
+        'Elastic fabric ("Snoopy Cap") with dual noise-cancelling mics',
     },
-    functionDescription: 'Transmits voice communications directly to MCC and fellow spacewalkers over space-to-ground audio loops, alongside electrocardiogram (ECG) heart telemetry and suit pressure status.',
-    educationalNotes: 'Nicknamed the "Snoopy Cap" due to its distinctive black-and-white color scheme reminiscent of the comic strip beagle, who serves as NASA\'s official safety mascot.',
+    functionDescription:
+      "Transmits voice communications directly to MCC and fellow spacewalkers over space-to-ground audio loops, alongside electrocardiogram (ECG) heart telemetry and suit pressure status.",
+    educationalNotes:
+      'Nicknamed the "Snoopy Cap" due to its distinctive black-and-white color scheme reminiscent of the comic strip beagle, who serves as NASA\'s official safety mascot.',
   },
   {
-    id: 'tmg',
-    title: 'Thermal Micrometeoroid Garment (TMG)',
-    subtitle: 'Multi-Layer Environmental Barrier',
-    category: 'PRESSURE & THERMAL',
+    id: "tmg",
+    title: "Thermal Micrometeoroid Garment (TMG)",
+    subtitle: "Multi-Layer Environmental Barrier",
+    category: "PRESSURE & THERMAL",
     position: [0, 0.72, 0.28],
     specs: {
-      temperatureRange: '-150°C to +120°C',
-      primaryMaterial: '14 layers: Ortho-Fabric (Gore-Tex, Kevlar, Nomex) + Aluminized Mylar',
-      pressure: '29.6 kPa operating differential',
+      temperatureRange: "-150°C to +120°C",
+      primaryMaterial:
+        "14 layers: Ortho-Fabric (Gore-Tex, Kevlar, Nomex) + Aluminized Mylar",
+      pressure: "29.6 kPa operating differential",
     },
-    functionDescription: 'Insulates against the extreme temperature swings between orbital sunlight and orbital shadow, while stopping hypervelocity micrometeoroids traveling at up to 10 km/s.',
-    educationalNotes: 'Worn directly over the Liquid Cooling and Ventilation Garment (LCVG), which circulates chilled water through 90 meters of fine tubing adjacent to the skin to prevent heat stroke.',
+    functionDescription:
+      "Insulates against the extreme temperature swings between orbital sunlight and orbital shadow, while stopping hypervelocity micrometeoroids traveling at up to 10 km/s.",
+    educationalNotes:
+      "Worn directly over the Liquid Cooling and Ventilation Garment (LCVG), which circulates chilled water through 90 meters of fine tubing adjacent to the skin to prevent heat stroke.",
   },
   {
-    id: 'gloves',
-    title: 'Phase VI EVA Tactical Gloves',
-    subtitle: 'Articulated Pressurized Hand Enclosure',
-    category: 'MOBILITY',
+    id: "gloves",
+    title: "Phase VI EVA Tactical Gloves",
+    subtitle: "Articulated Pressurized Hand Enclosure",
+    category: "MOBILITY",
     position: [0.88, 0.52, 0.12],
     specs: {
-      temperatureRange: 'Integrated fingertip resistance heaters',
-      primaryMaterial: 'RTV silicone palms, Kevlar outer shell, rotary wrist bearing',
+      temperatureRange: "Integrated fingertip resistance heaters",
+      primaryMaterial:
+        "RTV silicone palms, Kevlar outer shell, rotary wrist bearing",
     },
-    functionDescription: 'Allows tactile manipulation of tools, tether hooks, and ISS handrails while pressurized. Rotary wrist bearings allow 360-degree pronation/supination without balloon resistance.',
-    educationalNotes: 'Because gloves are under high pressure, prolonged work causes intense hand fatigue. Fingertip resistance heaters counteract conductive cold when gripping frigid metal structures in space.',
+    functionDescription:
+      "Allows tactile manipulation of tools, tether hooks, and ISS handrails while pressurized. Rotary wrist bearings allow 360-degree pronation/supination without balloon resistance.",
+    educationalNotes:
+      "Because gloves are under high pressure, prolonged work causes intense hand fatigue. Fingertip resistance heaters counteract conductive cold when gripping frigid metal structures in space.",
   },
   {
-    id: 'boots',
-    title: 'Thermal EVA Lunar/Orbital Boots',
-    subtitle: 'Anchorage & Surface Protection',
-    category: 'MOBILITY & FOOTING',
+    id: "boots",
+    title: "Thermal EVA Lunar/Orbital Boots",
+    subtitle: "Anchorage & Surface Protection",
+    category: "MOBILITY & FOOTING",
     position: [0.32, -1.35, 0.1],
     specs: {
-      primaryMaterial: 'Multi-layer insulation with siliconized tread & heel restraint lugs',
-      temperatureRange: '-150°C to +120°C',
+      primaryMaterial:
+        "Multi-layer insulation with siliconized tread & heel restraint lugs",
+      temperatureRange: "-150°C to +120°C",
     },
-    functionDescription: 'Provides extreme thermal insulation against frozen or sunbaked surfaces, incorporating heel lugs designed to lock into the Canadarm2 Portable Foot Restraint (PFR).',
-    educationalNotes: 'Unlike Apollo lunar overshoes designed for sharp abrasive regolith dust, modern orbital EMU boots focus on thermal isolation and locking securely into robotic arm work platforms.',
+    functionDescription:
+      "Provides extreme thermal insulation against frozen or sunbaked surfaces, incorporating heel lugs designed to lock into the Canadarm2 Portable Foot Restraint (PFR).",
+    educationalNotes:
+      "Unlike Apollo lunar overshoes designed for sharp abrasive regolith dust, modern orbital EMU boots focus on thermal isolation and locking securely into robotic arm work platforms.",
   },
 ];
 
@@ -121,11 +148,17 @@ function SpacesuitModel({
         {/* White outer shell */}
         <mesh castShadow>
           <sphereGeometry args={[0.34, 32, 32]} />
-          <meshStandardMaterial color="#F8FAFC" roughness={0.3} metalness={0.2} />
+          <meshStandardMaterial
+            color="#F8FAFC"
+            roughness={0.3}
+            metalness={0.2}
+          />
         </mesh>
         {/* Gold Reflective Visor */}
         <mesh position={[0, 0.02, 0.18]} rotation={[0.1, 0, 0]}>
-          <sphereGeometry args={[0.26, 24, 24, 0, Math.PI, 0, Math.PI * 0.65]} />
+          <sphereGeometry
+            args={[0.26, 24, 24, 0, Math.PI, 0, Math.PI * 0.65]}
+          />
           <meshStandardMaterial
             color="#FFD700"
             metalness={0.95}
@@ -137,7 +170,11 @@ function SpacesuitModel({
         {/* Helmet base collar ring */}
         <mesh position={[0, -0.32, 0]}>
           <cylinderGeometry args={[0.36, 0.36, 0.08, 32]} />
-          <meshStandardMaterial color="#94A3B8" metalness={0.8} roughness={0.2} />
+          <meshStandardMaterial
+            color="#94A3B8"
+            metalness={0.8}
+            roughness={0.2}
+          />
         </mesh>
       </group>
 
@@ -145,13 +182,21 @@ function SpacesuitModel({
       <group position={[0, 0.85, 0]}>
         <mesh castShadow>
           <cylinderGeometry args={[0.42, 0.38, 0.85, 24]} />
-          <meshStandardMaterial color="#F1F5F9" roughness={0.4} metalness={0.1} />
+          <meshStandardMaterial
+            color="#F1F5F9"
+            roughness={0.4}
+            metalness={0.1}
+          />
         </mesh>
 
         {/* Chest Display and Control Module (DCM) */}
         <mesh position={[0, 0.1, 0.38]}>
           <boxGeometry args={[0.34, 0.38, 0.14]} />
-          <meshStandardMaterial color="#334155" metalness={0.6} roughness={0.4} />
+          <meshStandardMaterial
+            color="#334155"
+            metalness={0.6}
+            roughness={0.4}
+          />
         </mesh>
 
         {/* Red & Blue Umbilical Connectors */}
@@ -169,12 +214,20 @@ function SpacesuitModel({
       <group position={[0, 0.95, -0.42]}>
         <mesh castShadow>
           <boxGeometry args={[0.62, 0.96, 0.34]} />
-          <meshStandardMaterial color="#E2E8F0" roughness={0.3} metalness={0.4} />
+          <meshStandardMaterial
+            color="#E2E8F0"
+            roughness={0.3}
+            metalness={0.4}
+          />
         </mesh>
         {/* Antenna Mast */}
         <mesh position={[0.22, 0.6, 0]}>
           <cylinderGeometry args={[0.015, 0.015, 0.45, 12]} />
-          <meshStandardMaterial color="#42D9F5" metalness={0.9} roughness={0.2} />
+          <meshStandardMaterial
+            color="#42D9F5"
+            metalness={0.9}
+            roughness={0.2}
+          />
         </mesh>
       </group>
 
@@ -220,7 +273,11 @@ function SpacesuitModel({
         {/* Waist Bearing */}
         <mesh position={[0, 0.12, 0]}>
           <cylinderGeometry args={[0.34, 0.34, 0.12, 24]} />
-          <meshStandardMaterial color="#94A3B8" metalness={0.7} roughness={0.3} />
+          <meshStandardMaterial
+            color="#94A3B8"
+            metalness={0.7}
+            roughness={0.3}
+          />
         </mesh>
 
         {/* Left Leg */}
@@ -273,13 +330,16 @@ function SpacesuitModel({
             {/* Pulsing Core */}
             <mesh>
               <sphereGeometry args={[isSelected ? 0.07 : 0.045, 16, 16]} />
-              <meshBasicMaterial color={isSelected ? '#F5B942' : '#42D9F5'} toneMapped={false} />
+              <meshBasicMaterial
+                color={isSelected ? "#F5B942" : "#42D9F5"}
+                toneMapped={false}
+              />
             </mesh>
             {/* Outer Ring */}
             <mesh>
               <sphereGeometry args={[isSelected ? 0.14 : 0.09, 16, 16]} />
               <meshBasicMaterial
-                color={isSelected ? '#F5B942' : '#42D9F5'}
+                color={isSelected ? "#F5B942" : "#42D9F5"}
                 transparent
                 opacity={0.35}
                 wireframe
@@ -293,12 +353,13 @@ function SpacesuitModel({
 }
 
 export const SpacesuitViewer3D: React.FC = () => {
-  const [selectedHotspotId, setSelectedHotspotId] = useState<string>('helmet');
+  const [selectedHotspotId, setSelectedHotspotId] = useState<string>("helmet");
   const [autoRotate, setAutoRotate] = useState(false);
   const controlsRef = useRef<any>(null);
 
   const activeHotspot =
-    SPACESUIT_HOTSPOTS.find((h) => h.id === selectedHotspotId) || SPACESUIT_HOTSPOTS[0];
+    SPACESUIT_HOTSPOTS.find((h) => h.id === selectedHotspotId) ||
+    SPACESUIT_HOTSPOTS[0];
 
   const handleResetCamera = () => {
     if (controlsRef.current) {
@@ -321,12 +382,14 @@ export const SpacesuitViewer3D: React.FC = () => {
               onClick={() => setSelectedHotspotId(h.id)}
               className={`px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all duration-200 flex items-center gap-1.5 ${
                 isSelected
-                  ? 'bg-[#42D9F5]/20 text-[#42D9F5] border border-[#42D9F5] shadow-[0_0_12px_rgba(66,217,245,0.25)]'
-                  : 'bg-[#111E32]/60 text-[#94A3B8] border border-[#1E2E4A] hover:bg-[#111E32] hover:text-white'
+                  ? "bg-[#42D9F5]/20 text-[#42D9F5] border border-[#42D9F5] shadow-[0_0_12px_rgba(66,217,245,0.25)]"
+                  : "bg-[#111E32]/60 text-[#94A3B8] border border-[#1E2E4A] hover:bg-[#111E32] hover:text-white"
               }`}
             >
-              <span className={`w-2 h-2 rounded-full ${isSelected ? 'bg-[#F5B942]' : 'bg-[#42D9F5]'}`} />
-              <span>{h.title.split(' ')[0]}</span>
+              <span
+                className={`w-2 h-2 rounded-full ${isSelected ? "bg-[#F5B942]" : "bg-[#42D9F5]"}`}
+              />
+              <span>{h.title.split(" ")[0]}</span>
             </button>
           );
         })}
@@ -336,13 +399,39 @@ export const SpacesuitViewer3D: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* 3D Canvas Box (7 cols) */}
         <div className="lg:col-span-7 h-[540px] lg:h-[580px] rounded-xl relative border border-[#1E2E4A] bg-[#070D1A] overflow-hidden shadow-2xl">
-          <Suspense fallback={<div className="w-full h-full flex items-center justify-center text-[#42D9F5] font-mono text-xs">INITIALIZING SPACESUIT TELEMETRY...</div>}>
+          <Suspense
+            fallback={
+              <div className="w-full h-full flex items-center justify-center text-[#42D9F5] font-mono text-xs">
+                INITIALIZING SPACESUIT TELEMETRY...
+              </div>
+            }
+          >
             <Canvas camera={{ position: [0, 0.4, 3.8], fov: 42 }}>
               <ambientLight intensity={0.5} />
-              <directionalLight position={[4, 5, 4]} intensity={1.5} color="#FFFFFF" castShadow />
-              <directionalLight position={[-4, 2, -3]} intensity={0.6} color="#42D9F5" />
-              <pointLight position={[0, -2, 2]} intensity={0.4} color="#628CFF" />
-              <Stars radius={30} depth={15} count={1200} factor={2} saturation={0.5} fade />
+              <directionalLight
+                position={[4, 5, 4]}
+                intensity={1.5}
+                color="#FFFFFF"
+                castShadow
+              />
+              <directionalLight
+                position={[-4, 2, -3]}
+                intensity={0.6}
+                color="#42D9F5"
+              />
+              <pointLight
+                position={[0, -2, 2]}
+                intensity={0.4}
+                color="#628CFF"
+              />
+              <Stars
+                radius={30}
+                depth={15}
+                count={1200}
+                factor={2}
+                saturation={0.5}
+                fade
+              />
 
               <SpacesuitModel
                 selectedHotspotId={selectedHotspotId}
@@ -367,10 +456,16 @@ export const SpacesuitViewer3D: React.FC = () => {
             <button
               onClick={() => setAutoRotate(!autoRotate)}
               className="flex items-center gap-1.5 text-xs text-[#94A3B8] hover:text-[#42D9F5] transition-colors"
-              title={autoRotate ? 'Stop Rotation' : 'Auto Rotate'}
+              title={autoRotate ? "Stop Rotation" : "Auto Rotate"}
             >
-              {autoRotate ? <Pause className="w-3.5 h-3.5 text-[#F5B942]" /> : <Play className="w-3.5 h-3.5" />}
-              <span className="font-mono text-[11px]">{autoRotate ? 'TURNING' : 'ROTATE'}</span>
+              {autoRotate ? (
+                <Pause className="w-3.5 h-3.5 text-[#F5B942]" />
+              ) : (
+                <Play className="w-3.5 h-3.5" />
+              )}
+              <span className="font-mono text-[11px]">
+                {autoRotate ? "TURNING" : "ROTATE"}
+              </span>
             </button>
             <span className="w-px h-3 bg-[#1E2E4A]" />
             <button
@@ -400,8 +495,12 @@ export const SpacesuitViewer3D: React.FC = () => {
               </span>
             </div>
 
-            <h3 className="text-xl font-bold text-white mb-1">{activeHotspot.title}</h3>
-            <p className="text-xs font-mono text-[#94A3B8] mb-4">{activeHotspot.subtitle}</p>
+            <h3 className="text-xl font-bold text-white mb-1">
+              {activeHotspot.title}
+            </h3>
+            <p className="text-xs font-mono text-[#94A3B8] mb-4">
+              {activeHotspot.subtitle}
+            </p>
 
             <div className="p-3.5 rounded-lg bg-[#0B1424] border border-[#1E2E4A] mb-4">
               <h4 className="text-xs font-mono text-[#42D9F5] uppercase tracking-wider mb-1.5">
@@ -416,34 +515,54 @@ export const SpacesuitViewer3D: React.FC = () => {
             <div className="grid grid-cols-2 gap-2 text-xs font-mono mb-4">
               {activeHotspot.specs.pressure && (
                 <div className="p-2.5 rounded bg-[#111E32] border border-[#1E2E4A]">
-                  <span className="text-[10px] text-[#94A3B8] block">INTERNAL PRESSURE</span>
-                  <span className="text-white font-semibold">{activeHotspot.specs.pressure}</span>
+                  <span className="text-[10px] text-[#94A3B8] block">
+                    INTERNAL PRESSURE
+                  </span>
+                  <span className="text-white font-semibold">
+                    {activeHotspot.specs.pressure}
+                  </span>
                 </div>
               )}
               {activeHotspot.specs.temperatureRange && (
                 <div className="p-2.5 rounded bg-[#111E32] border border-[#1E2E4A]">
-                  <span className="text-[10px] text-[#94A3B8] block">THERMAL ENVELOPE</span>
-                  <span className="text-white font-semibold">{activeHotspot.specs.temperatureRange}</span>
+                  <span className="text-[10px] text-[#94A3B8] block">
+                    THERMAL ENVELOPE
+                  </span>
+                  <span className="text-white font-semibold">
+                    {activeHotspot.specs.temperatureRange}
+                  </span>
                 </div>
               )}
               {activeHotspot.specs.operatingDuration && (
                 <div className="p-2.5 rounded bg-[#111E32] border border-[#1E2E4A] col-span-2">
-                  <span className="text-[10px] text-[#94A3B8] block">AUTONOMOUS DURATION</span>
-                  <span className="text-[#42D9F5] font-semibold">{activeHotspot.specs.operatingDuration}</span>
+                  <span className="text-[10px] text-[#94A3B8] block">
+                    AUTONOMOUS DURATION
+                  </span>
+                  <span className="text-[#42D9F5] font-semibold">
+                    {activeHotspot.specs.operatingDuration}
+                  </span>
                 </div>
               )}
               {activeHotspot.specs.primaryMaterial && (
                 <div className="p-2.5 rounded bg-[#111E32] border border-[#1E2E4A] col-span-2">
-                  <span className="text-[10px] text-[#94A3B8] block">MATERIALS & CONSTRUCTION</span>
-                  <span className="text-[#F8FAFC] font-semibold">{activeHotspot.specs.primaryMaterial}</span>
+                  <span className="text-[10px] text-[#94A3B8] block">
+                    MATERIALS & CONSTRUCTION
+                  </span>
+                  <span className="text-[#F8FAFC] font-semibold">
+                    {activeHotspot.specs.primaryMaterial}
+                  </span>
                 </div>
               )}
             </div>
 
             {/* University Educational Notes */}
             <div className="border-t border-[#1E2E4A] pt-3 text-xs text-[#94A3B8]">
-              <span className="font-mono text-[#F5B942] block mb-1">ASTRONAUT OPERATIONAL INSIGHT:</span>
-              <p className="italic leading-relaxed">{activeHotspot.educationalNotes}</p>
+              <span className="font-mono text-[#F5B942] block mb-1">
+                ASTRONAUT OPERATIONAL INSIGHT:
+              </span>
+              <p className="italic leading-relaxed">
+                {activeHotspot.educationalNotes}
+              </p>
             </div>
           </div>
         </div>
