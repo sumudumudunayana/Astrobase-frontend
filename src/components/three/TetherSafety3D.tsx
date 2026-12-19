@@ -1,7 +1,7 @@
-import React, { useState, useRef } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, Html, Stars } from '@react-three/drei';
-import * as THREE from 'three';
+import React, { useState, useRef } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
+import { OrbitControls, Html, Stars } from "@react-three/drei";
+import * as THREE from "three";
 import {
   ShieldAlert,
   Link2,
@@ -11,7 +11,7 @@ import {
   Sliders,
   CheckCircle2,
   Activity,
-} from 'lucide-react';
+} from "lucide-react";
 
 function DynamicTetherLine({
   startPos,
@@ -44,7 +44,8 @@ function DynamicTetherLine({
   for (let i = 0; i <= segments; i++) {
     const t = i / segments;
     const x = startPos[0] + (endPos[0] - startPos[0]) * t;
-    const y = startPos[1] + (endPos[1] - startPos[1]) * t - Math.sin(t * Math.PI) * sag;
+    const y =
+      startPos[1] + (endPos[1] - startPos[1]) * t - Math.sin(t * Math.PI) * sag;
     const z = startPos[2] + (endPos[2] - startPos[2]) * t;
     points.push(new THREE.Vector3(x, y, z));
   }
@@ -52,7 +53,8 @@ function DynamicTetherLine({
   const curve = new THREE.CatmullRomCurve3(points);
   const tubeGeometry = new THREE.TubeGeometry(curve, 20, 0.012, 8, false);
 
-  const tetherColor = tension > 25 ? '#EF4444' : tension > 15 ? '#F59E0B' : '#FACC15';
+  const tetherColor =
+    tension > 25 ? "#EF4444" : tension > 15 ? "#F59E0B" : "#FACC15";
 
   return (
     <mesh geometry={tubeGeometry}>
@@ -104,7 +106,11 @@ function SpacewalkerWithSafer({
       </mesh>
       <mesh position={[0, 1.15, 0.1]} rotation={[0.1, 0, 0]}>
         <sphereGeometry args={[0.21, 20, 20, 0, Math.PI]} />
-        <meshStandardMaterial color="#F59E0B" metalness={0.95} roughness={0.1} />
+        <meshStandardMaterial
+          color="#F59E0B"
+          metalness={0.95}
+          roughness={0.1}
+        />
       </mesh>
       {/* Lower Torso & Legs */}
       <mesh position={[0, 0.2, 0]}>
@@ -130,7 +136,7 @@ function SpacewalkerWithSafer({
       <mesh position={[0, 0.3, -0.36]}>
         <boxGeometry args={[0.52, 0.2, 0.24]} />
         <meshStandardMaterial
-          color={saferActive ? '#0284C7' : '#334155'}
+          color={saferActive ? "#0284C7" : "#334155"}
           metalness={0.6}
         />
       </mesh>
@@ -138,8 +144,18 @@ function SpacewalkerWithSafer({
       {/* SAFER Nitrogen Cold-Gas Thruster Plumes */}
       {saferActive && (
         <>
-          <pointLight position={[-0.28, 0.3, -0.36]} color="#38BDF8" intensity={2} distance={2} />
-          <pointLight position={[0.28, 0.3, -0.36]} color="#38BDF8" intensity={2} distance={2} />
+          <pointLight
+            position={[-0.28, 0.3, -0.36]}
+            color="#38BDF8"
+            intensity={2}
+            distance={2}
+          />
+          <pointLight
+            position={[0.28, 0.3, -0.36]}
+            color="#38BDF8"
+            intensity={2}
+            distance={2}
+          />
         </>
       )}
 
@@ -189,8 +205,8 @@ export const TetherSafety3D: React.FC = () => {
             <div
               className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-colors ${
                 isCritical
-                  ? 'bg-red-500/10 border-red-500/30 text-red-400'
-                  : 'bg-amber-500/10 border-amber-500/30 text-amber-400'
+                  ? "bg-red-500/10 border-red-500/30 text-red-400"
+                  : "bg-amber-500/10 border-amber-500/30 text-amber-400"
               }`}
             >
               <Link2 className="w-5 h-5" />
@@ -205,7 +221,8 @@ export const TetherSafety3D: React.FC = () => {
                 </span>
               </div>
               <p className="text-xs text-space-400 mt-0.5">
-                55-ft Retractable Steel Line • Dual Carabiners • SAFER Jetpack Flyback
+                55-ft Retractable Steel Line • Dual Carabiners • SAFER Jetpack
+                Flyback
               </p>
             </div>
           </div>
@@ -216,11 +233,13 @@ export const TetherSafety3D: React.FC = () => {
               onClick={() => setIsBroken(!isBroken)}
               className={`px-3 py-1.5 text-xs font-mono font-medium rounded-lg border transition-all cursor-pointer ${
                 isBroken
-                  ? 'bg-red-950/80 text-red-300 border-red-700 animate-pulse'
-                  : 'bg-space-900 text-space-300 border-space-700 hover:text-white'
+                  ? "bg-red-950/80 text-red-300 border-red-700 animate-pulse"
+                  : "bg-space-900 text-space-300 border-space-700 hover:text-white"
               }`}
             >
-              {isBroken ? 'TETHER SEVERED (EMERGENCY)' : 'SIMULATE TETHER BREAK'}
+              {isBroken
+                ? "TETHER SEVERED (EMERGENCY)"
+                : "SIMULATE TETHER BREAK"}
             </button>
 
             {(isCritical || isBroken) && (
@@ -230,7 +249,9 @@ export const TetherSafety3D: React.FC = () => {
                 className="px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold bg-cyan-500 hover:bg-cyan-400 text-black flex items-center gap-1.5 shadow-lg shadow-cyan-500/30 transition-all cursor-pointer animate-bounce"
               >
                 <Zap className="w-3.5 h-3.5 fill-black" />
-                <span>{saferActive ? 'AAH THRUSTING...' : 'FIRE SAFER JETPACK'}</span>
+                <span>
+                  {saferActive ? "AAH THRUSTING..." : "FIRE SAFER JETPACK"}
+                </span>
               </button>
             )}
           </div>
@@ -244,7 +265,11 @@ export const TetherSafety3D: React.FC = () => {
             </span>
             <span
               className={`font-mono font-bold text-xs ${
-                isCritical ? 'text-red-400' : isCaution ? 'text-amber-400' : 'text-emerald-400'
+                isCritical
+                  ? "text-red-400"
+                  : isCaution
+                    ? "text-amber-400"
+                    : "text-emerald-400"
               }`}
             >
               {distanceMeters.toFixed(1)} m / 16.7 m max
@@ -273,10 +298,21 @@ export const TetherSafety3D: React.FC = () => {
 
       {/* 3D Canvas */}
       <div className="relative w-full h-[520px] lg:h-[620px] bg-space-950">
-        <Canvas camera={{ position: [0, 2.0, 5.0], fov: 45 }} className="w-full h-full bg-space-950">
+        <Canvas
+          camera={{ position: [0, 2.0, 5.0], fov: 45 }}
+          className="w-full h-full bg-space-950"
+        >
           <ambientLight intensity={0.6} />
-          <directionalLight position={[5, 6, 4]} intensity={1.5} color="#FFFFFF" />
-          <directionalLight position={[-4, 2, -4]} intensity={0.6} color="#38BDF8" />
+          <directionalLight
+            position={[5, 6, 4]}
+            intensity={1.5}
+            color="#FFFFFF"
+          />
+          <directionalLight
+            position={[-4, 2, -4]}
+            intensity={0.6}
+            color="#38BDF8"
+          />
           <Stars radius={60} depth={30} count={2000} factor={3} />
 
           <SpaceStationTrussAnchor />
@@ -311,19 +347,19 @@ export const TetherSafety3D: React.FC = () => {
               <span
                 className={`text-[10px] font-mono px-2 py-0.5 rounded font-bold uppercase ${
                   isCritical
-                    ? 'bg-red-950 text-red-300 border border-red-800'
+                    ? "bg-red-950 text-red-300 border border-red-800"
                     : isCaution
-                    ? 'bg-amber-950 text-amber-300 border border-amber-800'
-                    : 'bg-emerald-950 text-emerald-300 border border-emerald-800'
+                      ? "bg-amber-950 text-amber-300 border border-amber-800"
+                      : "bg-emerald-950 text-emerald-300 border border-emerald-800"
                 }`}
               >
                 {isBroken
-                  ? 'CRITICAL: TETHER SEVERED'
+                  ? "CRITICAL: TETHER SEVERED"
                   : isCritical
-                  ? 'CRITICAL: EXTENSION LIMIT EXCEEDED'
-                  : isCaution
-                  ? 'CAUTION: APPROACHING REEL END'
-                  : 'NOMINAL SAFETY ZONE'}
+                    ? "CRITICAL: EXTENSION LIMIT EXCEEDED"
+                    : isCaution
+                      ? "CAUTION: APPROACHING REEL END"
+                      : "NOMINAL SAFETY ZONE"}
               </span>
               <h4 className="text-sm font-bold text-white tracking-wide">
                 Tether Anchor & SAFER Nitrogen Budget
@@ -331,37 +367,45 @@ export const TetherSafety3D: React.FC = () => {
             </div>
             <p className="text-xs text-space-300 leading-relaxed line-clamp-2">
               {isBroken
-                ? 'Astronaut is untethered and will drift away into orbital space at delta-V. Immediate activation of SAFER Automatic Attitude Hold (AAH) is mandated to arrest rotational tumble and thrust back to the truss structure.'
-                : 'NASA rules require two independent tether connections whenever stationary, or continuous slide-wire engagement while in motion. Never allow tether tension to exceed 45 Newtons.'}
+                ? "Astronaut is untethered and will drift away into orbital space at delta-V. Immediate activation of SAFER Automatic Attitude Hold (AAH) is mandated to arrest rotational tumble and thrust back to the truss structure."
+                : "NASA rules require two independent tether connections whenever stationary, or continuous slide-wire engagement while in motion. Never allow tether tension to exceed 45 Newtons."}
             </p>
           </div>
 
           {/* Readout Badges */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 border-t lg:border-t-0 lg:border-l border-space-800 pt-2 lg:pt-0 lg:pl-4 text-left">
             <div className="bg-space-950/80 px-2.5 py-1.5 rounded border border-space-800">
-              <span className="block text-[9px] font-mono text-space-400 uppercase">Tether Length</span>
+              <span className="block text-[9px] font-mono text-space-400 uppercase">
+                Tether Length
+              </span>
               <span className="text-[11px] font-mono font-semibold text-cyan-300">
                 {distanceMeters.toFixed(1)} m
               </span>
             </div>
             <div className="bg-space-950/80 px-2.5 py-1.5 rounded border border-space-800">
-              <span className="block text-[9px] font-mono text-space-400 uppercase">Line Tension</span>
+              <span className="block text-[9px] font-mono text-space-400 uppercase">
+                Line Tension
+              </span>
               <span
                 className={`text-[11px] font-mono font-semibold ${
-                  tetherTension > 25 ? 'text-red-400' : 'text-amber-300'
+                  tetherTension > 25 ? "text-red-400" : "text-amber-300"
                 }`}
               >
-                {isBroken ? '0.0 N' : `${tetherTension} N`}
+                {isBroken ? "0.0 N" : `${tetherTension} N`}
               </span>
             </div>
             <div className="bg-space-950/80 px-2.5 py-1.5 rounded border border-space-800">
-              <span className="block text-[9px] font-mono text-space-400 uppercase">SAFER Nitrogen</span>
+              <span className="block text-[9px] font-mono text-space-400 uppercase">
+                SAFER Nitrogen
+              </span>
               <span className="text-[11px] font-mono font-semibold text-emerald-300">
-                {saferActive ? '84% (Thrusting)' : '100% (3.05 m/s ΔV)'}
+                {saferActive ? "84% (Thrusting)" : "100% (3.05 m/s ΔV)"}
               </span>
             </div>
             <div className="bg-space-950/80 px-2.5 py-1.5 rounded border border-space-800">
-              <span className="block text-[9px] font-mono text-space-400 uppercase">Redundant Hook</span>
+              <span className="block text-[9px] font-mono text-space-400 uppercase">
+                Redundant Hook
+              </span>
               <span className="text-[11px] font-mono font-semibold text-cyan-300">
                 Dual-Locking Safe
               </span>
@@ -372,4 +416,3 @@ export const TetherSafety3D: React.FC = () => {
     </div>
   );
 };
-
