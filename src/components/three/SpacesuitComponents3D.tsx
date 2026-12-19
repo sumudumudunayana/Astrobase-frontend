@@ -1,7 +1,7 @@
-import React, { useState, useRef } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, Html, Stars } from '@react-three/drei';
-import * as THREE from 'three';
+import React, { useState, useRef } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
+import { OrbitControls, Html, Stars } from "@react-three/drei";
+import * as THREE from "three";
 import {
   Layers,
   Shield,
@@ -13,9 +13,9 @@ import {
   Minimize2,
   Sliders,
   CheckCircle2,
-} from 'lucide-react';
+} from "lucide-react";
 
-type SuitSubsystem = 'plss' | 'hut' | 'helmet' | 'lcvg' | 'gloves' | 'sop';
+type SuitSubsystem = "plss" | "hut" | "helmet" | "lcvg" | "gloves" | "sop";
 
 interface SubsystemData {
   id: SuitSubsystem;
@@ -31,70 +31,86 @@ interface SubsystemData {
 
 const SUBSYSTEMS: Record<SuitSubsystem, SubsystemData> = {
   helmet: {
-    id: 'helmet',
-    name: 'Extravehicular Visor Assembly (EVVA)',
-    category: 'OPTICAL & PRESSURE',
+    id: "helmet",
+    name: "Extravehicular Visor Assembly (EVVA)",
+    category: "OPTICAL & PRESSURE",
     position: [0, 1.35, 0.25],
-    materials: 'Polycarbonate shell + vapor-deposited 24-karat gold coating',
-    pressure: '29.6 kPa (4.3 psi) structural pressure containment',
-    flowRate: '100% O2 flow over visor to prevent fogging (0.17 kg/hr)',
-    functionDesc: 'Gold coating attenuates 90% of solar thermal infrared radiation and prevents retinal sunburn in unfiltered orbital sunlight. Features movable side sun visors and an internal purge valve for emergency depressurization clearing.',
-    failureMitigation: 'Dual mechanical latches with visual indicators prevent accidental unlocking in vacuum.',
+    materials: "Polycarbonate shell + vapor-deposited 24-karat gold coating",
+    pressure: "29.6 kPa (4.3 psi) structural pressure containment",
+    flowRate: "100% O2 flow over visor to prevent fogging (0.17 kg/hr)",
+    functionDesc:
+      "Gold coating attenuates 90% of solar thermal infrared radiation and prevents retinal sunburn in unfiltered orbital sunlight. Features movable side sun visors and an internal purge valve for emergency depressurization clearing.",
+    failureMitigation:
+      "Dual mechanical latches with visual indicators prevent accidental unlocking in vacuum.",
   },
   hut: {
-    id: 'hut',
-    name: 'Hard Upper Torso (HUT) & DCM',
-    category: 'STRUCTURAL CORE',
+    id: "hut",
+    name: "Hard Upper Torso (HUT) & DCM",
+    category: "STRUCTURAL CORE",
     position: [0, 0.7, 0.28],
-    materials: 'Fiberglass / epoxy composite shell with aluminum hardware',
-    pressure: '29.6 kPa nominal differential pressure',
-    flowRate: 'Primary umbilical hub for water, oxygen, and biometric telemetry',
-    functionDesc: 'The structural core of the EMU. The chest-mounted Display and Control Module (DCM) houses suit pressure switches, sublimator mode switches, communications selectors, and a mirror-readable analog pressure gauge.',
-    failureMitigation: 'Mechanical valves override digital computer controls for emergency suit venting or pure O2 surge.',
+    materials: "Fiberglass / epoxy composite shell with aluminum hardware",
+    pressure: "29.6 kPa nominal differential pressure",
+    flowRate:
+      "Primary umbilical hub for water, oxygen, and biometric telemetry",
+    functionDesc:
+      "The structural core of the EMU. The chest-mounted Display and Control Module (DCM) houses suit pressure switches, sublimator mode switches, communications selectors, and a mirror-readable analog pressure gauge.",
+    failureMitigation:
+      "Mechanical valves override digital computer controls for emergency suit venting or pure O2 surge.",
   },
   plss: {
-    id: 'plss',
-    name: 'Primary Life Support Subsystem (PLSS)',
-    category: 'LIFE SUPPORT SYSTEM',
+    id: "plss",
+    name: "Primary Life Support Subsystem (PLSS)",
+    category: "LIFE SUPPORT SYSTEM",
     position: [0, 0.75, -0.45],
-    materials: 'Titanium O2 pressure vessels (60 MPa / 8,800 psi storage)',
-    pressure: '29.6 kPa pure oxygen loop regulated by dual redundant sensors',
-    flowRate: '0.17 kg/hr O2 delivery with 1.8 kg/hr closed-loop recirc fan',
-    functionDesc: 'Backpack unit providing 7 to 8.5 hours of complete life support. Houses high-pressure O2 bottles, regenerable metal oxide (MetOx) CO2 absorption canisters, silver-zinc battery, and a porous plate water sublimator for metabolic cooling.',
-    failureMitigation: 'Automatic acoustic alarm and DCM warning tone if CO2 partial pressure exceeds 2.0 mmHg or O2 loop drops.',
+    materials: "Titanium O2 pressure vessels (60 MPa / 8,800 psi storage)",
+    pressure: "29.6 kPa pure oxygen loop regulated by dual redundant sensors",
+    flowRate: "0.17 kg/hr O2 delivery with 1.8 kg/hr closed-loop recirc fan",
+    functionDesc:
+      "Backpack unit providing 7 to 8.5 hours of complete life support. Houses high-pressure O2 bottles, regenerable metal oxide (MetOx) CO2 absorption canisters, silver-zinc battery, and a porous plate water sublimator for metabolic cooling.",
+    failureMitigation:
+      "Automatic acoustic alarm and DCM warning tone if CO2 partial pressure exceeds 2.0 mmHg or O2 loop drops.",
   },
   sop: {
-    id: 'sop',
-    name: 'Secondary Oxygen Pack (SOP)',
-    category: 'EMERGENCY REDUNDANCY',
+    id: "sop",
+    name: "Secondary Oxygen Pack (SOP)",
+    category: "EMERGENCY REDUNDANCY",
     position: [0, 0.2, -0.42],
-    materials: 'Dual cross-linked cryogenic-rated steel pressure bottles',
-    pressure: '41.3 MPa (6,000 psi) stored nitrogen/oxygen reserve',
-    flowRate: '30 minutes sustained emergency 29.6 kPa purge flow',
-    functionDesc: 'Mounted beneath the PLSS, the SOP automatically activates if primary suit pressure drops below 23.4 kPa (3.4 psi). It delivers a constant high-flow stream of pure oxygen to sustain astronaut respiration and buy time to reach the airlock.',
-    failureMitigation: 'Autonomous pressure-activated regulator: no manual intervention required during suit breach.',
+    materials: "Dual cross-linked cryogenic-rated steel pressure bottles",
+    pressure: "41.3 MPa (6,000 psi) stored nitrogen/oxygen reserve",
+    flowRate: "30 minutes sustained emergency 29.6 kPa purge flow",
+    functionDesc:
+      "Mounted beneath the PLSS, the SOP automatically activates if primary suit pressure drops below 23.4 kPa (3.4 psi). It delivers a constant high-flow stream of pure oxygen to sustain astronaut respiration and buy time to reach the airlock.",
+    failureMitigation:
+      "Autonomous pressure-activated regulator: no manual intervention required during suit breach.",
   },
   lcvg: {
-    id: 'lcvg',
-    name: 'Liquid Cooling & Ventilation Garment',
-    category: 'THERMAL REGULATION',
+    id: "lcvg",
+    name: "Liquid Cooling & Ventilation Garment",
+    category: "THERMAL REGULATION",
     position: [0, 0.05, 0],
-    materials: 'Spandex body mesh with 91.5 meters (300 ft) of woven ethyl vinyl tubing',
-    pressure: 'Closed hydronic loop (100–120 kPa water pressure)',
-    flowRate: '1.8 kg/min chilled water (4.5°C to 21°C adjustable by crew)',
-    functionDesc: 'Worn directly against astronaut skin. Because vacuum has no convection, astronauts would quickly overheat in a sealed spacesuit. Chilled water absorbs metabolic heat through conductive body contact and transfers it to the sublimator.',
-    failureMitigation: 'Crew can switch thermal comfort valve between Min, Med, and Max cooling to avoid hypothermia or overheating.',
+    materials:
+      "Spandex body mesh with 91.5 meters (300 ft) of woven ethyl vinyl tubing",
+    pressure: "Closed hydronic loop (100–120 kPa water pressure)",
+    flowRate: "1.8 kg/min chilled water (4.5°C to 21°C adjustable by crew)",
+    functionDesc:
+      "Worn directly against astronaut skin. Because vacuum has no convection, astronauts would quickly overheat in a sealed spacesuit. Chilled water absorbs metabolic heat through conductive body contact and transfers it to the sublimator.",
+    failureMitigation:
+      "Crew can switch thermal comfort valve between Min, Med, and Max cooling to avoid hypothermia or overheating.",
   },
   gloves: {
-    id: 'gloves',
-    name: 'Phase VI EVA Work Gloves',
-    category: 'TACTILE WORK INTERFACE',
+    id: "gloves",
+    name: "Phase VI EVA Work Gloves",
+    category: "TACTILE WORK INTERFACE",
     position: [0.55, 0.35, 0.2],
-    materials: 'Laser-scanned silicone palm dips, Nomex weave, internal resistive heaters',
-    pressure: 'Pressurized rotary wrist bearings with RTV silicone bladder seals',
-    flowRate: 'Active 12V DC heating elements embedded in fingertips',
-    functionDesc: 'Custom-tailored to each astronaut hands. Astronaut hands suffer immense fatigue fighting against 29.6 kPa internal balloon pressure. Phase VI gloves incorporate rotary bearings for wrist articulation and micro-heaters to prevent frostbite during orbital shadow.',
-    failureMitigation: 'Dual wrist tether rings rated for 450 N load prevent tool drop and carabiner snag.',
+    materials:
+      "Laser-scanned silicone palm dips, Nomex weave, internal resistive heaters",
+    pressure:
+      "Pressurized rotary wrist bearings with RTV silicone bladder seals",
+    flowRate: "Active 12V DC heating elements embedded in fingertips",
+    functionDesc:
+      "Custom-tailored to each astronaut hands. Astronaut hands suffer immense fatigue fighting against 29.6 kPa internal balloon pressure. Phase VI gloves incorporate rotary bearings for wrist articulation and micro-heaters to prevent frostbite during orbital shadow.",
+    failureMitigation:
+      "Dual wrist tether rings rated for 450 N load prevent tool drop and carabiner snag.",
   },
 };
 
@@ -119,7 +135,7 @@ function ExplodedSpacesuitScene({
         <mesh>
           <sphereGeometry args={[0.26, 24, 24]} />
           <meshStandardMaterial
-            color={activeSubsystem === 'helmet' ? '#42D9F5' : '#DCE5EE'}
+            color={activeSubsystem === "helmet" ? "#42D9F5" : "#DCE5EE"}
             roughness={0.2}
             transparent
             opacity={lcvgVisible ? 0.4 : 0.95}
@@ -144,7 +160,7 @@ function ExplodedSpacesuitScene({
         <mesh>
           <boxGeometry args={[0.72, 0.65, 0.48]} />
           <meshStandardMaterial
-            color={activeSubsystem === 'hut' ? '#42D9F5' : '#CCD8E6'}
+            color={activeSubsystem === "hut" ? "#42D9F5" : "#CCD8E6"}
             roughness={0.3}
             transparent
             opacity={lcvgVisible ? 0.3 : 1}
@@ -154,7 +170,11 @@ function ExplodedSpacesuitScene({
         {/* Display and Control Module (DCM) on Chest */}
         <mesh position={[0, 0.05, 0.26]}>
           <boxGeometry args={[0.34, 0.26, 0.08]} />
-          <meshStandardMaterial color="#1E293B" metalness={0.7} roughness={0.3} />
+          <meshStandardMaterial
+            color="#1E293B"
+            metalness={0.7}
+            roughness={0.3}
+          />
         </mesh>
         {/* DCM Gauges */}
         <mesh position={[-0.08, 0.05, 0.31]} rotation={[Math.PI / 2, 0, 0]}>
@@ -171,7 +191,7 @@ function ExplodedSpacesuitScene({
         <mesh>
           <boxGeometry args={[0.62, 0.82, 0.32]} />
           <meshStandardMaterial
-            color={activeSubsystem === 'plss' ? '#38BDF8' : '#BBC8D8'}
+            color={activeSubsystem === "plss" ? "#38BDF8" : "#BBC8D8"}
             roughness={0.4}
             metalness={0.4}
           />
@@ -196,7 +216,7 @@ function ExplodedSpacesuitScene({
         <mesh>
           <boxGeometry args={[0.56, 0.2, 0.26]} />
           <meshStandardMaterial
-            color={activeSubsystem === 'sop' ? '#EF4444' : '#475569'}
+            color={activeSubsystem === "sop" ? "#EF4444" : "#475569"}
             roughness={0.5}
             metalness={0.6}
           />
@@ -282,7 +302,7 @@ function ExplodedSpacesuitScene({
         >
           <sphereGeometry args={[0.1, 16, 16]} />
           <meshStandardMaterial
-            color={activeSubsystem === 'gloves' ? '#42D9F5' : '#334155'}
+            color={activeSubsystem === "gloves" ? "#42D9F5" : "#334155"}
             roughness={0.7}
           />
         </mesh>
@@ -293,7 +313,7 @@ function ExplodedSpacesuitScene({
         >
           <sphereGeometry args={[0.1, 16, 16]} />
           <meshStandardMaterial
-            color={activeSubsystem === 'gloves' ? '#42D9F5' : '#334155'}
+            color={activeSubsystem === "gloves" ? "#42D9F5" : "#334155"}
             roughness={0.7}
           />
         </mesh>
@@ -303,7 +323,8 @@ function ExplodedSpacesuitScene({
 }
 
 export const SpacesuitComponents3D: React.FC = () => {
-  const [selectedSubsystem, setSelectedSubsystem] = useState<SuitSubsystem>('plss');
+  const [selectedSubsystem, setSelectedSubsystem] =
+    useState<SuitSubsystem>("plss");
   const [explodedView, setExplodedView] = useState(false);
   const [lcvgVisible, setLcvgVisible] = useState(false);
 
@@ -339,24 +360,30 @@ export const SpacesuitComponents3D: React.FC = () => {
               onClick={() => setExplodedView(!explodedView)}
               className={`px-3 py-1.5 text-xs font-mono font-medium rounded-lg border transition-all flex items-center gap-1.5 cursor-pointer ${
                 explodedView
-                  ? 'bg-cyan-500 text-black font-bold border-cyan-400 shadow-lg shadow-cyan-500/25'
-                  : 'bg-space-900 text-space-300 border-space-700 hover:text-white hover:border-space-600'
+                  ? "bg-cyan-500 text-black font-bold border-cyan-400 shadow-lg shadow-cyan-500/25"
+                  : "bg-space-900 text-space-300 border-space-700 hover:text-white hover:border-space-600"
               }`}
             >
-              {explodedView ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
-              <span>{explodedView ? 'COLLAPSE VIEW' : 'EXPLODED VIEW'}</span>
+              {explodedView ? (
+                <Minimize2 className="w-3.5 h-3.5" />
+              ) : (
+                <Maximize2 className="w-3.5 h-3.5" />
+              )}
+              <span>{explodedView ? "COLLAPSE VIEW" : "EXPLODED VIEW"}</span>
             </button>
 
             <button
               onClick={() => setLcvgVisible(!lcvgVisible)}
               className={`px-3 py-1.5 text-xs font-mono font-medium rounded-lg border transition-all flex items-center gap-1.5 cursor-pointer ${
                 lcvgVisible
-                  ? 'bg-blue-500 text-white font-bold border-blue-400 shadow-lg shadow-blue-500/25'
-                  : 'bg-space-900 text-space-300 border-space-700 hover:text-white hover:border-space-600'
+                  ? "bg-blue-500 text-white font-bold border-blue-400 shadow-lg shadow-blue-500/25"
+                  : "bg-space-900 text-space-300 border-space-700 hover:text-white hover:border-space-600"
               }`}
             >
               <Activity className="w-3.5 h-3.5" />
-              <span>{lcvgVisible ? 'HIDE LCVG TUBES' : 'SHOW LCVG (INTERNAL)'}</span>
+              <span>
+                {lcvgVisible ? "HIDE LCVG TUBES" : "SHOW LCVG (INTERNAL)"}
+              </span>
             </button>
           </div>
         </div>
@@ -375,11 +402,11 @@ export const SpacesuitComponents3D: React.FC = () => {
                 onClick={() => setSelectedSubsystem(key)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all cursor-pointer ${
                   isSelected
-                    ? 'bg-cyan-500 text-black font-bold shadow-md shadow-cyan-500/30 ring-1 ring-cyan-300'
-                    : 'bg-space-900/90 text-space-300 hover:bg-space-800 hover:text-white border border-space-800'
+                    ? "bg-cyan-500 text-black font-bold shadow-md shadow-cyan-500/30 ring-1 ring-cyan-300"
+                    : "bg-space-900/90 text-space-300 hover:bg-space-800 hover:text-white border border-space-800"
                 }`}
               >
-                {item.name.split(' (')[0]}
+                {item.name.split(" (")[0]}
               </button>
             );
           })}
@@ -388,11 +415,29 @@ export const SpacesuitComponents3D: React.FC = () => {
 
       {/* 3D Canvas */}
       <div className="relative w-full h-[520px] lg:h-[620px] bg-space-950">
-        <Canvas camera={{ position: [0, 0.4, 3.2], fov: 45 }} className="w-full h-full bg-space-950">
+        <Canvas
+          camera={{ position: [0, 0.4, 3.2], fov: 45 }}
+          className="w-full h-full bg-space-950"
+        >
           <ambientLight intensity={0.7} />
-          <directionalLight position={[4, 5, 4]} intensity={1.5} color="#FFFFFF" />
-          <directionalLight position={[-4, 3, -4]} intensity={0.8} color="#60A5FA" />
-          <Stars radius={60} depth={30} count={2000} factor={3} saturation={0} fade />
+          <directionalLight
+            position={[4, 5, 4]}
+            intensity={1.5}
+            color="#FFFFFF"
+          />
+          <directionalLight
+            position={[-4, 3, -4]}
+            intensity={0.8}
+            color="#60A5FA"
+          />
+          <Stars
+            radius={60}
+            depth={30}
+            count={2000}
+            factor={3}
+            saturation={0}
+            fade
+          />
 
           <ExplodedSpacesuitScene
             activeSubsystem={selectedSubsystem}
@@ -429,16 +474,28 @@ export const SpacesuitComponents3D: React.FC = () => {
           {/* Engineering Specifications Grid */}
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 border-t lg:border-t-0 lg:border-l border-space-800 pt-2 lg:pt-0 lg:pl-4 text-left">
             <div className="bg-space-950/80 px-2.5 py-1.5 rounded border border-space-800">
-              <span className="block text-[9px] font-mono text-space-400 uppercase">Pressure Level</span>
-              <span className="text-[11px] font-mono font-semibold text-cyan-300">{activeData.pressure}</span>
+              <span className="block text-[9px] font-mono text-space-400 uppercase">
+                Pressure Level
+              </span>
+              <span className="text-[11px] font-mono font-semibold text-cyan-300">
+                {activeData.pressure}
+              </span>
             </div>
             <div className="bg-space-950/80 px-2.5 py-1.5 rounded border border-space-800">
-              <span className="block text-[9px] font-mono text-space-400 uppercase">Mass / Gas Flow</span>
-              <span className="text-[11px] font-mono font-semibold text-amber-300">{activeData.flowRate}</span>
+              <span className="block text-[9px] font-mono text-space-400 uppercase">
+                Mass / Gas Flow
+              </span>
+              <span className="text-[11px] font-mono font-semibold text-amber-300">
+                {activeData.flowRate}
+              </span>
             </div>
             <div className="col-span-2 sm:col-span-1 bg-space-950/80 px-2.5 py-1.5 rounded border border-space-800">
-              <span className="block text-[9px] font-mono text-space-400 uppercase">Safety Fail-Safe</span>
-              <span className="text-[11px] font-mono font-semibold text-emerald-300">{activeData.failureMitigation}</span>
+              <span className="block text-[9px] font-mono text-space-400 uppercase">
+                Safety Fail-Safe
+              </span>
+              <span className="text-[11px] font-mono font-semibold text-emerald-300">
+                {activeData.failureMitigation}
+              </span>
             </div>
           </div>
         </div>
