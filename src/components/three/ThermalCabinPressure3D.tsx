@@ -1,7 +1,7 @@
-import React, { useState, useRef, Suspense, useMemo } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, Stars, Html } from '@react-three/drei';
-import * as THREE from 'three';
+import React, { useState, useRef, Suspense, useMemo } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
+import { OrbitControls, Stars, Html } from "@react-three/drei";
+import * as THREE from "three";
 import {
   Thermometer,
   Gauge,
@@ -13,9 +13,13 @@ import {
   RotateCcw,
   ShieldAlert,
   Wind,
-} from 'lucide-react';
+} from "lucide-react";
 
-function HeatExchangePipes({ orbitalState }: { orbitalState: 'SUNLIGHT' | 'ECLIPSE' }) {
+function HeatExchangePipes({
+  orbitalState,
+}: {
+  orbitalState: "SUNLIGHT" | "ECLIPSE";
+}) {
   const lineRef = useRef<THREE.Group>(null!);
 
   useFrame((_, delta) => {
@@ -35,7 +39,7 @@ function HeatExchangePipes({ orbitalState }: { orbitalState: 'SUNLIGHT' | 'ECLIP
       <mesh rotation={[Math.PI / 2, 0, 0]}>
         <torusGeometry args={[1.6, 0.035, 16, 64]} />
         <meshStandardMaterial
-          color={orbitalState === 'SUNLIGHT' ? '#F5B942' : '#38BDF8'}
+          color={orbitalState === "SUNLIGHT" ? "#F5B942" : "#38BDF8"}
           metalness={0.9}
           roughness={0.1}
         />
@@ -45,7 +49,9 @@ function HeatExchangePipes({ orbitalState }: { orbitalState: 'SUNLIGHT' | 'ECLIP
 }
 
 export const ThermalCabinPressure3D: React.FC = () => {
-  const [orbitalState, setOrbitalState] = useState<'SUNLIGHT' | 'ECLIPSE'>('SUNLIGHT');
+  const [orbitalState, setOrbitalState] = useState<"SUNLIGHT" | "ECLIPSE">(
+    "SUNLIGHT",
+  );
   const [radiatorAngle, setRadiatorAngle] = useState<number>(45); // degrees
   const [leakSimActive, setLeakSimActive] = useState<boolean>(false);
   const [cabinPressureKpa, setCabinPressureKpa] = useState<number>(101.3);
@@ -54,13 +60,9 @@ export const ThermalCabinPressure3D: React.FC = () => {
   const controlsRef = useRef<any>(null);
 
   // Dynamic values
-  const hullExteriorTemp = orbitalState === 'SUNLIGHT' ? '+121°C' : '-157°C';
-  const heatRejectionKw = orbitalState === 'SUNLIGHT' ? 14.2 : 9.8;
-  const currentPressure = leakSimActive
-    ? hatchIsolated
-      ? 96.2
-      : 84.5
-    : 101.3;
+  const hullExteriorTemp = orbitalState === "SUNLIGHT" ? "+121°C" : "-157°C";
+  const heatRejectionKw = orbitalState === "SUNLIGHT" ? 14.2 : 9.8;
+  const currentPressure = leakSimActive ? (hatchIsolated ? 96.2 : 84.5) : 101.3;
 
   const handleResetCamera = () => {
     if (controlsRef.current) controlsRef.current.reset();
@@ -88,11 +90,26 @@ export const ThermalCabinPressure3D: React.FC = () => {
         </div>
         <div className="flex items-center gap-3 text-xs font-mono">
           <span className="text-[#94A3B8]">
-            ORBIT: <strong className={orbitalState === 'SUNLIGHT' ? 'text-[#F5B942]' : 'text-[#628CFF]'}>{orbitalState} ({hullExteriorTemp})</strong>
+            ORBIT:{" "}
+            <strong
+              className={
+                orbitalState === "SUNLIGHT"
+                  ? "text-[#F5B942]"
+                  : "text-[#628CFF]"
+              }
+            >
+              {orbitalState} ({hullExteriorTemp})
+            </strong>
           </span>
           <span className="text-[#94A3B8]">
-            CABIN PRESSURE:{' '}
-            <strong className={currentPressure < 90 ? 'text-[#EF4444] animate-pulse' : 'text-[#10B981]'}>
+            CABIN PRESSURE:{" "}
+            <strong
+              className={
+                currentPressure < 90
+                  ? "text-[#EF4444] animate-pulse"
+                  : "text-[#10B981]"
+              }
+            >
               {currentPressure} kPa
             </strong>
           </span>
@@ -110,14 +127,25 @@ export const ThermalCabinPressure3D: React.FC = () => {
             }
           >
             <Canvas camera={{ position: [0, 2.0, 4.5], fov: 45 }}>
-              <color attach="background" args={['#050914']} />
-              <ambientLight intensity={orbitalState === 'SUNLIGHT' ? 0.6 : 0.2} />
-              <directionalLight
-                position={orbitalState === 'SUNLIGHT' ? [5, 4, 3] : [-5, -2, -3]}
-                intensity={orbitalState === 'SUNLIGHT' ? 1.8 : 0.15}
-                color={orbitalState === 'SUNLIGHT' ? '#FFF5EA' : '#60A5FA'}
+              <color attach="background" args={["#050914"]} />
+              <ambientLight
+                intensity={orbitalState === "SUNLIGHT" ? 0.6 : 0.2}
               />
-              <Stars radius={40} depth={20} count={1200} factor={3} fade speed={0.4} />
+              <directionalLight
+                position={
+                  orbitalState === "SUNLIGHT" ? [5, 4, 3] : [-5, -2, -3]
+                }
+                intensity={orbitalState === "SUNLIGHT" ? 1.8 : 0.15}
+                color={orbitalState === "SUNLIGHT" ? "#FFF5EA" : "#60A5FA"}
+              />
+              <Stars
+                radius={40}
+                depth={20}
+                count={1200}
+                factor={3}
+                fade
+                speed={0.4}
+              />
 
               <group position={[0, 0, 0]}>
                 {/* 1. Cylindrical Pressurized Crew Hull */}
@@ -137,7 +165,11 @@ export const ThermalCabinPressure3D: React.FC = () => {
                   <group position={[0.9, 0.2, 0]}>
                     <mesh>
                       <sphereGeometry args={[0.08, 16, 16]} />
-                      <meshStandardMaterial color="#EF4444" emissive="#EF4444" emissiveIntensity={1} />
+                      <meshStandardMaterial
+                        color="#EF4444"
+                        emissive="#EF4444"
+                        emissiveIntensity={1}
+                      />
                     </mesh>
                     <Html position={[0.2, 0.1, 0]} distanceFactor={6}>
                       <div className="bg-[#EF4444] text-white px-1.5 py-0.5 rounded text-[9px] font-mono font-bold animate-pulse whitespace-nowrap">
@@ -193,8 +225,14 @@ export const ThermalCabinPressure3D: React.FC = () => {
               onClick={() => setAutoRotate(!autoRotate)}
               className="flex items-center gap-1.5 text-xs text-[#94A3B8] hover:text-[#42D9F5] transition-colors"
             >
-              {autoRotate ? <Pause className="w-3.5 h-3.5 text-[#F5B942]" /> : <Play className="w-3.5 h-3.5" />}
-              <span className="font-mono text-[11px]">{autoRotate ? 'TURNING' : 'ROTATE'}</span>
+              {autoRotate ? (
+                <Pause className="w-3.5 h-3.5 text-[#F5B942]" />
+              ) : (
+                <Play className="w-3.5 h-3.5" />
+              )}
+              <span className="font-mono text-[11px]">
+                {autoRotate ? "TURNING" : "ROTATE"}
+              </span>
             </button>
             <span className="w-px h-3 bg-[#1E2E4A]" />
             <button
@@ -219,30 +257,34 @@ export const ThermalCabinPressure3D: React.FC = () => {
                 <Gauge className="w-3.5 h-3.5" />
                 ENVIRONMENTAL CONTROLS
               </span>
-              <span className="text-[10px] font-mono text-[#94A3B8]">FLIGHT LOOP</span>
+              <span className="text-[10px] font-mono text-[#94A3B8]">
+                FLIGHT LOOP
+              </span>
             </div>
 
             {/* Orbit Phase Selector */}
             <div className="space-y-1.5">
-              <span className="text-xs text-[#94A3B8] block">Orbital Radiation Environment:</span>
+              <span className="text-xs text-[#94A3B8] block">
+                Orbital Radiation Environment:
+              </span>
               <div className="grid grid-cols-2 gap-2">
                 <button
-                  onClick={() => setOrbitalState('SUNLIGHT')}
+                  onClick={() => setOrbitalState("SUNLIGHT")}
                   className={`py-1.5 px-3 rounded text-xs font-mono font-bold flex items-center justify-center gap-2 border transition-all ${
-                    orbitalState === 'SUNLIGHT'
-                      ? 'bg-[#F5B942]/20 border-[#F5B942] text-[#F5B942]'
-                      : 'bg-[#111E32] border-[#1E2E4A] text-[#94A3B8]'
+                    orbitalState === "SUNLIGHT"
+                      ? "bg-[#F5B942]/20 border-[#F5B942] text-[#F5B942]"
+                      : "bg-[#111E32] border-[#1E2E4A] text-[#94A3B8]"
                   }`}
                 >
                   <Sun className="w-3.5 h-3.5" />
                   <span>SUNLIGHT (+121°C)</span>
                 </button>
                 <button
-                  onClick={() => setOrbitalState('ECLIPSE')}
+                  onClick={() => setOrbitalState("ECLIPSE")}
                   className={`py-1.5 px-3 rounded text-xs font-mono font-bold flex items-center justify-center gap-2 border transition-all ${
-                    orbitalState === 'ECLIPSE'
-                      ? 'bg-[#628CFF]/20 border-[#628CFF] text-[#628CFF]'
-                      : 'bg-[#111E32] border-[#1E2E4A] text-[#94A3B8]'
+                    orbitalState === "ECLIPSE"
+                      ? "bg-[#628CFF]/20 border-[#628CFF] text-[#628CFF]"
+                      : "bg-[#111E32] border-[#1E2E4A] text-[#94A3B8]"
                   }`}
                 >
                   <Moon className="w-3.5 h-3.5" />
@@ -254,8 +296,12 @@ export const ThermalCabinPressure3D: React.FC = () => {
             {/* Radiator Articulation Slider */}
             <div className="space-y-1.5 pt-2 border-t border-[#1E2E4A]">
               <div className="flex justify-between text-xs">
-                <span className="text-[#94A3B8]">Radiator Edge-to-Sun Angle:</span>
-                <span className="font-mono text-white font-bold">{radiatorAngle}°</span>
+                <span className="text-[#94A3B8]">
+                  Radiator Edge-to-Sun Angle:
+                </span>
+                <span className="font-mono text-white font-bold">
+                  {radiatorAngle}°
+                </span>
               </div>
               <input
                 type="range"
@@ -278,12 +324,16 @@ export const ThermalCabinPressure3D: React.FC = () => {
                 onClick={handleToggleLeak}
                 className={`w-full py-2 px-3 rounded-lg text-xs font-mono font-bold flex items-center justify-center gap-2 transition-all border ${
                   leakSimActive
-                    ? 'bg-[#EF4444] text-white border-[#EF4444] animate-pulse shadow-[0_0_12px_rgba(239,68,68,0.4)]'
-                    : 'bg-[#111E32] border-[#EF4444]/40 text-[#EF4444] hover:bg-[#EF4444]/10'
+                    ? "bg-[#EF4444] text-white border-[#EF4444] animate-pulse shadow-[0_0_12px_rgba(239,68,68,0.4)]"
+                    : "bg-[#111E32] border-[#EF4444]/40 text-[#EF4444] hover:bg-[#EF4444]/10"
                 }`}
               >
                 <ShieldAlert className="w-4 h-4" />
-                <span>{leakSimActive ? 'RESOLVE HULL BREACH' : 'TRIGGER MICROMETEOROID LEAK SIM'}</span>
+                <span>
+                  {leakSimActive
+                    ? "RESOLVE HULL BREACH"
+                    : "TRIGGER MICROMETEOROID LEAK SIM"}
+                </span>
               </button>
 
               {leakSimActive && (
@@ -291,11 +341,13 @@ export const ThermalCabinPressure3D: React.FC = () => {
                   onClick={() => setHatchIsolated(!hatchIsolated)}
                   className={`w-full py-1.5 px-3 rounded text-xs font-mono font-bold border transition-colors ${
                     hatchIsolated
-                      ? 'bg-[#10B981]/20 border-[#10B981] text-[#10B981]'
-                      : 'bg-[#F5B942]/20 border-[#F5B942] text-[#F5B942]'
+                      ? "bg-[#10B981]/20 border-[#10B981] text-[#10B981]"
+                      : "bg-[#F5B942]/20 border-[#F5B942] text-[#F5B942]"
                   }`}
                 >
-                  {hatchIsolated ? 'HATCH ISOLATED (STABILIZED)' : 'SEAL COMPARTMENT HATCH'}
+                  {hatchIsolated
+                    ? "HATCH ISOLATED (STABILIZED)"
+                    : "SEAL COMPARTMENT HATCH"}
                 </button>
               )}
             </div>
@@ -307,7 +359,11 @@ export const ThermalCabinPressure3D: React.FC = () => {
               THE VACUUM THERMAL PARADOX:
             </span>
             <p className="text-[#94A3B8] leading-relaxed">
-              Space is not cold in the conventional sense: because space is a vacuum, heat cannot transfer away via conduction or convection. Spacecraft can only lose heat through infrared radiation. Deployable radiators circulate ammonia to dump kilowatts of avionics and human body heat into deep space.
+              Space is not cold in the conventional sense: because space is a
+              vacuum, heat cannot transfer away via conduction or convection.
+              Spacecraft can only lose heat through infrared radiation.
+              Deployable radiators circulate ammonia to dump kilowatts of
+              avionics and human body heat into deep space.
             </p>
           </div>
         </div>
@@ -315,4 +371,3 @@ export const ThermalCabinPressure3D: React.FC = () => {
     </div>
   );
 };
-
