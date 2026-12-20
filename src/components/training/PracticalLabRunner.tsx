@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState } from "react";
 import {
   Wrench,
   AlertTriangle,
@@ -11,13 +11,13 @@ import {
   Activity,
   Layers,
   Award,
-} from 'lucide-react';
+} from "lucide-react";
 import type {
   PracticalExercise,
   SubmitExerciseResponse,
-} from '../../types/training';
-import { trainingApi } from '../../services/api/trainingApi';
-import { toast } from 'sonner';
+} from "../../types/training";
+import { trainingApi } from "../../services/api/trainingApi";
+import { toast } from "sonner";
 
 interface PracticalLabRunnerProps {
   exercise: PracticalExercise;
@@ -35,7 +35,7 @@ export const PracticalLabRunner: React.FC<PracticalLabRunnerProps> = ({
   // Parse JSON payloads with fallbacks
   const initialConditions = React.useMemo(() => {
     try {
-      return JSON.parse(exercise.initialConditions || '{}');
+      return JSON.parse(exercise.initialConditions || "{}");
     } catch {
       return {};
     }
@@ -43,7 +43,7 @@ export const PracticalLabRunner: React.FC<PracticalLabRunnerProps> = ({
 
   const availableActions = React.useMemo(() => {
     try {
-      return JSON.parse(exercise.availableActions || '[]');
+      return JSON.parse(exercise.availableActions || "[]");
     } catch {
       return [];
     }
@@ -51,7 +51,7 @@ export const PracticalLabRunner: React.FC<PracticalLabRunnerProps> = ({
 
   const evaluationCriteria = React.useMemo(() => {
     try {
-      return JSON.parse(exercise.evaluationCriteria || '{}');
+      return JSON.parse(exercise.evaluationCriteria || "{}");
     } catch {
       return {};
     }
@@ -67,7 +67,9 @@ export const PracticalLabRunner: React.FC<PracticalLabRunnerProps> = ({
 
   const handleSubmit = async () => {
     if (Object.keys(decisions).length === 0) {
-      toast.error('Please configure your engineering actions before submitting.');
+      toast.error(
+        "Please configure your engineering actions before submitting.",
+      );
       return;
     }
 
@@ -78,20 +80,27 @@ export const PracticalLabRunner: React.FC<PracticalLabRunnerProps> = ({
         {
           actionHistory: JSON.stringify(decisions),
           decisions,
-        }
+        },
       );
       setResult(response);
       if (response.isPassed) {
-        toast.success(`Lab ${exercise.exerciseNumber} Passed! Score: ${response.score}/100`);
+        toast.success(
+          `Lab ${exercise.exerciseNumber} Passed! Score: ${response.score}/100`,
+        );
       } else {
-        toast.warning(`Lab evaluated: Score ${response.score}/100. Review debriefing and retry.`);
+        toast.warning(
+          `Lab evaluated: Score ${response.score}/100. Review debriefing and retry.`,
+        );
       }
       if (onCompleted) {
         onCompleted();
       }
     } catch (err: any) {
-      console.error('Failed to submit practical exercise:', err);
-      toast.error(err.response?.data?.message || 'Failed to submit practical exercise telemetry.');
+      console.error("Failed to submit practical exercise:", err);
+      toast.error(
+        err.response?.data?.message ||
+          "Failed to submit practical exercise telemetry.",
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -113,7 +122,7 @@ export const PracticalLabRunner: React.FC<PracticalLabRunnerProps> = ({
             </span>
             {exercise.hasAttempt && (
               <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-[#111E32] text-[#10B981] border border-[#10B981]/30">
-                BEST: {exercise.bestScore}/100 {exercise.isPassed ? '✓' : ''}
+                BEST: {exercise.bestScore}/100 {exercise.isPassed ? "✓" : ""}
               </span>
             )}
           </div>
@@ -162,7 +171,7 @@ export const PracticalLabRunner: React.FC<PracticalLabRunnerProps> = ({
               className="p-3 rounded-lg bg-[#0B1424] border border-[#1E2E4A] space-y-1"
             >
               <span className="text-[10px] text-[#64748B] uppercase block truncate">
-                {key.replace(/([A-Z])/g, ' $1').trim()}
+                {key.replace(/([A-Z])/g, " $1").trim()}
               </span>
               <span className="text-white font-bold block truncate">
                 {String(val)}
@@ -211,8 +220,9 @@ export const PracticalLabRunner: React.FC<PracticalLabRunnerProps> = ({
                 {/* Options List */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2">
                   {(action.options || []).map((opt: any) => {
-                    const optKey = typeof opt === 'string' ? opt : opt.value || opt.id;
-                    const optLabel = typeof opt === 'string' ? opt : opt.label;
+                    const optKey =
+                      typeof opt === "string" ? opt : opt.value || opt.id;
+                    const optLabel = typeof opt === "string" ? opt : opt.label;
                     const isSelected = selectedVal === optKey;
 
                     return (
@@ -222,16 +232,16 @@ export const PracticalLabRunner: React.FC<PracticalLabRunnerProps> = ({
                         onClick={() => handleSelectOption(actionId, optKey)}
                         className={`p-3 rounded-lg text-left text-xs font-mono transition-all border ${
                           isSelected
-                            ? 'bg-[#42D9F5]/20 border-[#42D9F5] text-[#42D9F5] shadow-[0_0_10px_rgba(66,217,245,0.2)] font-bold'
-                            : 'bg-[#111E32] border-[#1E2E4A] text-[#94A3B8] hover:text-white hover:border-[#42D9F5]/30'
+                            ? "bg-[#42D9F5]/20 border-[#42D9F5] text-[#42D9F5] shadow-[0_0_10px_rgba(66,217,245,0.2)] font-bold"
+                            : "bg-[#111E32] border-[#1E2E4A] text-[#94A3B8] hover:text-white hover:border-[#42D9F5]/30"
                         }`}
                       >
                         <div className="flex items-center gap-2">
                           <span
                             className={`w-3 h-3 rounded-full border flex items-center justify-center shrink-0 ${
                               isSelected
-                                ? 'border-[#42D9F5] bg-[#42D9F5]'
-                                : 'border-[#64748B]'
+                                ? "border-[#42D9F5] bg-[#42D9F5]"
+                                : "border-[#64748B]"
                             }`}
                           >
                             {isSelected && (
@@ -276,8 +286,8 @@ export const PracticalLabRunner: React.FC<PracticalLabRunnerProps> = ({
         <div
           className={`p-5 rounded-xl border space-y-4 animate-in fade-in duration-300 ${
             result.isPassed
-              ? 'bg-[#10B981]/10 border-[#10B981]/40'
-              : 'bg-[#EF4444]/10 border-[#EF4444]/40'
+              ? "bg-[#10B981]/10 border-[#10B981]/40"
+              : "bg-[#EF4444]/10 border-[#EF4444]/40"
           }`}
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -290,11 +300,12 @@ export const PracticalLabRunner: React.FC<PracticalLabRunnerProps> = ({
               <div>
                 <h4 className="text-base font-bold text-white">
                   {result.isPassed
-                    ? 'EXERCISE PASSED – MISSION STABILIZED'
-                    : 'MISSION CONTINGENCY UNRESOLVED'}
+                    ? "EXERCISE PASSED – MISSION STABILIZED"
+                    : "MISSION CONTINGENCY UNRESOLVED"}
                 </h4>
                 <p className="text-xs font-mono text-[#94A3B8]">
-                  EVALUATION SCORE: {result.score} / 100 // STATUS: {result.isPassed ? 'CERTIFIED' : 'RETRY REQUIRED'}
+                  EVALUATION SCORE: {result.score} / 100 // STATUS:{" "}
+                  {result.isPassed ? "CERTIFIED" : "RETRY REQUIRED"}
                 </p>
               </div>
             </div>
@@ -312,16 +323,19 @@ export const PracticalLabRunner: React.FC<PracticalLabRunnerProps> = ({
             <span className="font-mono text-[#42D9F5] uppercase tracking-wider block font-bold">
               SYSTEM OUTCOME & TELEMETRY RESPONSE:
             </span>
-            <p className="text-[#E2E8F0] leading-relaxed">{result.systemOutcome}</p>
+            <p className="text-[#E2E8F0] leading-relaxed">
+              {result.systemOutcome}
+            </p>
 
             <span className="font-mono text-[#F5B942] uppercase tracking-wider block font-bold pt-2 border-t border-[#1E2E4A]">
               FLIGHT DIRECTOR DEBRIEFING:
             </span>
-            <p className="text-[#94A3B8] leading-relaxed italic">{result.debriefing}</p>
+            <p className="text-[#94A3B8] leading-relaxed italic">
+              {result.debriefing}
+            </p>
           </div>
         </div>
       )}
     </section>
   );
 };
-
