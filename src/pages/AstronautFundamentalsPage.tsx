@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import {
   BookOpen,
   Clock,
@@ -12,18 +12,18 @@ import {
   Layers,
   Play,
   RotateCcw,
-} from 'lucide-react';
-import { trainingApi } from '../services/api/trainingApi';
-import type { TrainingModule, LessonSummary } from '../types/training';
-import { SpacecraftSystems3D } from '../components/three/SpacecraftSystems3D';
-import { toast } from 'sonner';
+} from "lucide-react";
+import { trainingApi } from "../services/api/trainingApi";
+import type { TrainingModule, LessonSummary } from "../types/training";
+import { SpacecraftSystems3D } from "../components/three/SpacecraftSystems3D";
+import { toast } from "sonner";
 
 export const AstronautFundamentalsPage: React.FC = () => {
   const [moduleData, setModuleData] = useState<TrainingModule | null>(null);
   const [lessons, setLessons] = useState<LessonSummary[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
-  const moduleId = '22222222-2222-2222-2222-222222222222'; // Seeded Module 01 GUID
+  const moduleId = "22222222-2222-2222-2222-222222222222"; // Seeded Module 01 GUID
 
   const fetchModuleAndLessons = async () => {
     setIsLoading(true);
@@ -35,8 +35,8 @@ export const AstronautFundamentalsPage: React.FC = () => {
       setModuleData(mod);
       setLessons(lessonList);
     } catch (err) {
-      console.error('Failed to load module details:', err);
-      toast.error('Failed to retrieve module syllabus from Supabase.');
+      console.error("Failed to load module details:", err);
+      toast.error("Failed to retrieve module syllabus from Supabase.");
     } finally {
       setIsLoading(false);
     }
@@ -47,7 +47,10 @@ export const AstronautFundamentalsPage: React.FC = () => {
   }, []);
 
   const completedCount = lessons.filter((l) => l.isCompleted).length;
-  const progressPct = lessons.length > 0 ? Math.round((completedCount / lessons.length) * 100) : 0;
+  const progressPct =
+    lessons.length > 0
+      ? Math.round((completedCount / lessons.length) * 100)
+      : 0;
 
   return (
     <div className="space-y-8 animate-in fade-in duration-300">
@@ -72,9 +75,10 @@ export const AstronautFundamentalsPage: React.FC = () => {
             </h1>
 
             <p className="text-sm md:text-base text-[#94A3B8] leading-relaxed">
-              Discover the science, technology, responsibilities, and operations behind human
-              spaceflight. From the historic dawn of orbital flight to spacesuit life support,
-              microgravity adaptation, flight dynamics, and mission control protocols.
+              Discover the science, technology, responsibilities, and operations
+              behind human spaceflight. From the historic dawn of orbital flight
+              to spacesuit life support, microgravity adaptation, flight
+              dynamics, and mission control protocols.
             </p>
 
             <div className="flex flex-wrap items-center gap-6 text-xs font-mono text-[#94A3B8] pt-2">
@@ -116,7 +120,9 @@ export const AstronautFundamentalsPage: React.FC = () => {
                 to={`/lessons/${lessons[0].lessonId}`}
                 className="px-6 py-3.5 rounded-xl bg-[#42D9F5] text-[#050914] font-bold text-sm tracking-wide text-center hover:bg-[#38bdf8] shadow-[0_0_20px_rgba(66,217,245,0.3)] transition-all flex items-center justify-center gap-2"
               >
-                <span>{completedCount === 0 ? 'Start Lesson 01' : 'Resume Course'}</span>
+                <span>
+                  {completedCount === 0 ? "Start Lesson 01" : "Resume Course"}
+                </span>
                 <ChevronRight className="w-4 h-4" />
               </Link>
             )}
@@ -142,7 +148,9 @@ export const AstronautFundamentalsPage: React.FC = () => {
       {/* 6 Lessons Syllabus Grid */}
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-xl font-bold text-white tracking-wide">Module Syllabus</h2>
+          <h2 className="text-xl font-bold text-white tracking-wide">
+            Module Syllabus
+          </h2>
           <span className="text-xs font-mono text-[#94A3B8]">
             {completedCount} OF 6 COMPLETED
           </span>
@@ -155,8 +163,8 @@ export const AstronautFundamentalsPage: React.FC = () => {
               to={`/lessons/${lesson.lessonId}`}
               className={`p-5 rounded-xl border transition-all duration-200 group flex flex-col justify-between ${
                 lesson.isCompleted
-                  ? 'glass-panel border-[#10B981]/50 hover:border-[#10B981] shadow-[0_0_15px_rgba(16,185,129,0.1)]'
-                  : 'glass-panel border-[#1E2E4A] hover:border-[#42D9F5]/60 hover:shadow-[0_0_15px_rgba(66,217,245,0.1)]'
+                  ? "glass-panel border-[#10B981]/50 hover:border-[#10B981] shadow-[0_0_15px_rgba(16,185,129,0.1)]"
+                  : "glass-panel border-[#1E2E4A] hover:border-[#42D9F5]/60 hover:shadow-[0_0_15px_rgba(66,217,245,0.1)]"
               }`}
             >
               <div>
@@ -172,7 +180,7 @@ export const AstronautFundamentalsPage: React.FC = () => {
                     </span>
                   ) : (
                     <span className="text-[11px] font-mono text-[#94A3B8]">
-                      {lesson.hasQuizAttempt ? 'IN PROGRESS' : 'NOT STARTED'}
+                      {lesson.hasQuizAttempt ? "IN PROGRESS" : "NOT STARTED"}
                     </span>
                   )}
                 </div>
@@ -192,11 +200,12 @@ export const AstronautFundamentalsPage: React.FC = () => {
                   <span>{lesson.estimatedDurationMinutes} mins</span>
                 </div>
 
-                {lesson.bestScore !== null && lesson.bestScore !== undefined && (
-                  <span className="text-[#F5B942] font-semibold">
-                    Quiz Score: {lesson.bestScore}/{lesson.totalQuestions}
-                  </span>
-                )}
+                {lesson.bestScore !== null &&
+                  lesson.bestScore !== undefined && (
+                    <span className="text-[#F5B942] font-semibold">
+                      Quiz Score: {lesson.bestScore}/{lesson.totalQuestions}
+                    </span>
+                  )}
 
                 <span className="text-[#42D9F5] font-semibold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
                   <span>Enter</span>
@@ -218,8 +227,9 @@ export const AstronautFundamentalsPage: React.FC = () => {
             Spacecraft Subsystem Architecture
           </h2>
           <p className="text-xs text-[#94A3B8] mt-1">
-            Rotate the modular spacecraft model to inspect the Crew Module, Service Module,
-            Hypergolic Propulsion, Solar Arrays, Communications, and Environmental Life Support.
+            Rotate the modular spacecraft model to inspect the Crew Module,
+            Service Module, Hypergolic Propulsion, Solar Arrays, Communications,
+            and Environmental Life Support.
           </p>
         </div>
 
@@ -228,4 +238,3 @@ export const AstronautFundamentalsPage: React.FC = () => {
     </div>
   );
 };
-
