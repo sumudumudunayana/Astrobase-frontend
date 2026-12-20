@@ -1,7 +1,7 @@
-import React, { useState, useRef, Suspense, useMemo } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, Stars, Html } from '@react-three/drei';
-import * as THREE from 'three';
+import React, { useState, useRef, Suspense, useMemo } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
+import { OrbitControls, Stars, Html } from "@react-three/drei";
+import * as THREE from "three";
 import {
   Droplet,
   RotateCw,
@@ -13,9 +13,15 @@ import {
   CheckCircle,
   AlertTriangle,
   Sparkles,
-} from 'lucide-react';
+} from "lucide-react";
 
-function CentrifugeDrum({ isSpinning, rpm }: { isSpinning: boolean; rpm: number }) {
+function CentrifugeDrum({
+  isSpinning,
+  rpm,
+}: {
+  isSpinning: boolean;
+  rpm: number;
+}) {
   const drumRef = useRef<THREE.Group>(null!);
 
   useFrame((_, delta) => {
@@ -40,7 +46,11 @@ function CentrifugeDrum({ isSpinning, rpm }: { isSpinning: boolean; rpm: number 
       {[0, 1, 2, 3].map((i) => (
         <mesh key={i} rotation={[0, (i * Math.PI) / 2, 0]}>
           <boxGeometry args={[0.04, 1.0, 0.9]} />
-          <meshStandardMaterial color="#94A3B8" metalness={0.8} roughness={0.2} />
+          <meshStandardMaterial
+            color="#94A3B8"
+            metalness={0.8}
+            roughness={0.2}
+          />
         </mesh>
       ))}
       {/* Centrifugal core shaft */}
@@ -52,7 +62,15 @@ function CentrifugeDrum({ isSpinning, rpm }: { isSpinning: boolean; rpm: number 
   );
 }
 
-function WaterFlowStream({ color, speed, yOffset }: { color: string; speed: number; yOffset: number }) {
+function WaterFlowStream({
+  color,
+  speed,
+  yOffset,
+}: {
+  color: string;
+  speed: number;
+  yOffset: number;
+}) {
   const pointsRef = useRef<THREE.Points>(null!);
   const count = 50;
 
@@ -101,7 +119,7 @@ export const WaterRecovery3D: React.FC = () => {
   const [centrifugeRpm, setCentrifugeRpm] = useState<number>(1200);
   const [catalyticTemp, setCatalyticTemp] = useState<number>(130); // °C
   const [dailyCrewLiters, setDailyCrewLiters] = useState<number>(15.0); // liters of wastewater
-  const [selectedUnit, setSelectedUnit] = useState<string>('UPA');
+  const [selectedUnit, setSelectedUnit] = useState<string>("UPA");
   const [autoRotate, setAutoRotate] = useState<boolean>(false);
   const controlsRef = useRef<any>(null);
 
@@ -109,8 +127,14 @@ export const WaterRecovery3D: React.FC = () => {
   const baseEfficiency = 0.93; // 93% standard ISS WRS
   const bpaBonus = bpaActive ? 0.05 : 0.0; // +5% with BPA
   const recoveryRate = ((baseEfficiency + bpaBonus) * 100).toFixed(1);
-  const potableOutputLiters = (dailyCrewLiters * (baseEfficiency + bpaBonus)).toFixed(2);
-  const brineWasteLiters = (dailyCrewLiters * (1 - (baseEfficiency + bpaBonus))).toFixed(2);
+  const potableOutputLiters = (
+    dailyCrewLiters *
+    (baseEfficiency + bpaBonus)
+  ).toFixed(2);
+  const brineWasteLiters = (
+    dailyCrewLiters *
+    (1 - (baseEfficiency + bpaBonus))
+  ).toFixed(2);
   const conductivityPpm = catalyticTemp >= 125 ? 4.2 : 18.5; // ppm TDS
 
   const handleResetCamera = () => {
@@ -129,12 +153,14 @@ export const WaterRecovery3D: React.FC = () => {
         </div>
         <div className="flex items-center gap-3 text-xs font-mono">
           <span className="text-[#94A3B8]">
-            RECOVERY EFFICIENCY:{' '}
+            RECOVERY EFFICIENCY:{" "}
             <strong className="text-[#10B981]">{recoveryRate}%</strong>
           </span>
           <span className="text-[#94A3B8]">
-            POTABLE OUTPUT:{' '}
-            <strong className="text-[#42D9F5]">{potableOutputLiters} L/day</strong>
+            POTABLE OUTPUT:{" "}
+            <strong className="text-[#42D9F5]">
+              {potableOutputLiters} L/day
+            </strong>
           </span>
         </div>
       </div>
@@ -150,23 +176,38 @@ export const WaterRecovery3D: React.FC = () => {
             }
           >
             <Canvas camera={{ position: [0, 2.0, 4.2], fov: 45 }}>
-              <color attach="background" args={['#050914']} />
+              <color attach="background" args={["#050914"]} />
               <ambientLight intensity={0.5} />
               <directionalLight position={[4, 5, 4]} intensity={1.2} />
-              <pointLight position={[-2, 1, 1]} intensity={0.8} color="#F5B942" />
-              <pointLight position={[2, 1, 1]} intensity={0.8} color="#42D9F5" />
-              <Stars radius={40} depth={20} count={1000} factor={3} fade speed={0.4} />
+              <pointLight
+                position={[-2, 1, 1]}
+                intensity={0.8}
+                color="#F5B942"
+              />
+              <pointLight
+                position={[2, 1, 1]}
+                intensity={0.8}
+                color="#42D9F5"
+              />
+              <Stars
+                radius={40}
+                depth={20}
+                count={1000}
+                factor={3}
+                fade
+                speed={0.4}
+              />
 
               <group position={[0, -0.2, 0]}>
                 {/* 1. UPA Distillation Assembly (Vacuum Centrifuge) - Left */}
                 <group
                   position={[-2.1, 0, 0]}
-                  onClick={() => setSelectedUnit('UPA')}
+                  onClick={() => setSelectedUnit("UPA")}
                 >
                   <mesh castShadow receiveShadow>
                     <boxGeometry args={[0.9, 1.5, 0.8]} />
                     <meshStandardMaterial
-                      color={selectedUnit === 'UPA' ? '#1E3A5F' : '#111E32'}
+                      color={selectedUnit === "UPA" ? "#1E3A5F" : "#111E32"}
                       metalness={0.7}
                       roughness={0.3}
                     />
@@ -189,7 +230,11 @@ export const WaterRecovery3D: React.FC = () => {
                   <group position={[-0.8, 0.5, -0.3]}>
                     <mesh>
                       <boxGeometry args={[0.6, 0.6, 0.4]} />
-                      <meshStandardMaterial color="#0284C7" metalness={0.8} roughness={0.2} />
+                      <meshStandardMaterial
+                        color="#0284C7"
+                        metalness={0.8}
+                        roughness={0.2}
+                      />
                     </mesh>
                     <Html position={[0, -0.45, 0]} center distanceFactor={7}>
                       <div className="bg-[#0B1424]/90 border border-[#38BDF8]/40 px-1.5 py-0.5 rounded text-[9px] font-mono text-[#38BDF8]">
@@ -202,16 +247,24 @@ export const WaterRecovery3D: React.FC = () => {
                 {/* 3. WPA Multi-Filtration Beds & Catalytic Reactor - Center */}
                 <group
                   position={[0.2, 0, 0]}
-                  onClick={() => setSelectedUnit('WPA')}
+                  onClick={() => setSelectedUnit("WPA")}
                 >
                   {/* Two Vertical Filtration Columns */}
                   <mesh position={[-0.3, 0.1, 0]}>
                     <cylinderGeometry args={[0.2, 0.2, 1.3, 24]} />
-                    <meshStandardMaterial color="#475569" metalness={0.8} roughness={0.2} />
+                    <meshStandardMaterial
+                      color="#475569"
+                      metalness={0.8}
+                      roughness={0.2}
+                    />
                   </mesh>
                   <mesh position={[0.3, 0.1, 0]}>
                     <cylinderGeometry args={[0.2, 0.2, 1.3, 24]} />
-                    <meshStandardMaterial color="#475569" metalness={0.8} roughness={0.2} />
+                    <meshStandardMaterial
+                      color="#475569"
+                      metalness={0.8}
+                      roughness={0.2}
+                    />
                   </mesh>
                   {/* Catalytic High-Temp Oxidation Core */}
                   <mesh position={[0, 0.85, 0]}>
@@ -234,12 +287,12 @@ export const WaterRecovery3D: React.FC = () => {
                 {/* 4. Potable Water Storage Tank & Iodine/Silver Microbial Dosing - Right */}
                 <group
                   position={[2.1, 0, 0]}
-                  onClick={() => setSelectedUnit('POTABLE')}
+                  onClick={() => setSelectedUnit("POTABLE")}
                 >
                   <mesh>
                     <cylinderGeometry args={[0.42, 0.42, 1.4, 32]} />
                     <meshStandardMaterial
-                      color={selectedUnit === 'POTABLE' ? '#1E3A5F' : '#0369A1'}
+                      color={selectedUnit === "POTABLE" ? "#1E3A5F" : "#0369A1"}
                       metalness={0.9}
                       roughness={0.15}
                     />
@@ -248,8 +301,8 @@ export const WaterRecovery3D: React.FC = () => {
                   <mesh position={[0, 0.45, 0]}>
                     <torusGeometry args={[0.44, 0.04, 16, 32]} />
                     <meshStandardMaterial
-                      color={conductivityPpm < 10 ? '#10B981' : '#EF4444'}
-                      emissive={conductivityPpm < 10 ? '#10B981' : '#EF4444'}
+                      color={conductivityPpm < 10 ? "#10B981" : "#EF4444"}
+                      emissive={conductivityPpm < 10 ? "#10B981" : "#EF4444"}
                       emissiveIntensity={0.5}
                     />
                   </mesh>
@@ -285,8 +338,14 @@ export const WaterRecovery3D: React.FC = () => {
               onClick={() => setAutoRotate(!autoRotate)}
               className="flex items-center gap-1.5 text-xs text-[#94A3B8] hover:text-[#42D9F5] transition-colors"
             >
-              {autoRotate ? <Pause className="w-3.5 h-3.5 text-[#F5B942]" /> : <Play className="w-3.5 h-3.5" />}
-              <span className="font-mono text-[11px]">{autoRotate ? 'TURNING' : 'ROTATE'}</span>
+              {autoRotate ? (
+                <Pause className="w-3.5 h-3.5 text-[#F5B942]" />
+              ) : (
+                <Play className="w-3.5 h-3.5" />
+              )}
+              <span className="font-mono text-[11px]">
+                {autoRotate ? "TURNING" : "ROTATE"}
+              </span>
             </button>
             <span className="w-px h-3 bg-[#1E2E4A]" />
             <button
@@ -311,26 +370,31 @@ export const WaterRecovery3D: React.FC = () => {
                 <Gauge className="w-3.5 h-3.5" />
                 WATER PURITY CONTROLS
               </span>
-              <span className="text-[10px] font-mono text-[#94A3B8]">WRS RACK 03</span>
+              <span className="text-[10px] font-mono text-[#94A3B8]">
+                WRS RACK 03
+              </span>
             </div>
 
             {/* Brine Processor Toggle */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <span className="text-xs text-[#94A3B8]">Brine Processor Assembly (BPA):</span>
+                <span className="text-xs text-[#94A3B8]">
+                  Brine Processor Assembly (BPA):
+                </span>
                 <button
                   onClick={() => setBpaActive(!bpaActive)}
                   className={`px-2.5 py-1 rounded text-xs font-mono font-bold border transition-colors ${
                     bpaActive
-                      ? 'bg-[#10B981]/20 border-[#10B981] text-[#10B981]'
-                      : 'bg-[#64748B]/20 border-[#64748B] text-[#94A3B8]'
+                      ? "bg-[#10B981]/20 border-[#10B981] text-[#10B981]"
+                      : "bg-[#64748B]/20 border-[#64748B] text-[#94A3B8]"
                   }`}
                 >
-                  {bpaActive ? 'ENABLED (98%)' : 'DISABLED (93%)'}
+                  {bpaActive ? "ENABLED (98%)" : "DISABLED (93%)"}
                 </button>
               </div>
               <p className="text-[10px] text-[#94A3B8]">
-                BPA recovers residual water trapped in concentrated urine brine using vacuum membrane distillation.
+                BPA recovers residual water trapped in concentrated urine brine
+                using vacuum membrane distillation.
               </p>
             </div>
 
@@ -338,7 +402,9 @@ export const WaterRecovery3D: React.FC = () => {
             <div className="space-y-1.5 pt-2 border-t border-[#1E2E4A]">
               <div className="flex justify-between text-xs">
                 <span className="text-[#94A3B8]">UPA Distillation Rotor:</span>
-                <span className="font-mono text-white font-bold">{centrifugeRpm} RPM</span>
+                <span className="font-mono text-white font-bold">
+                  {centrifugeRpm} RPM
+                </span>
               </div>
               <input
                 type="range"
@@ -360,8 +426,11 @@ export const WaterRecovery3D: React.FC = () => {
             <div className="space-y-1.5 pt-2 border-t border-[#1E2E4A]">
               <div className="flex justify-between text-xs">
                 <span className="text-[#94A3B8]">Catalytic Oxidizer Temp:</span>
-                <span className={`font-mono font-bold ${catalyticTemp >= 125 ? 'text-[#10B981]' : 'text-[#EF4444]'}`}>
-                  {catalyticTemp}°C ({catalyticTemp >= 125 ? 'OPTIMAL' : 'LOW PPOX'})
+                <span
+                  className={`font-mono font-bold ${catalyticTemp >= 125 ? "text-[#10B981]" : "text-[#EF4444]"}`}
+                >
+                  {catalyticTemp}°C (
+                  {catalyticTemp >= 125 ? "OPTIMAL" : "LOW PPOX"})
                 </span>
               </div>
               <input
@@ -383,7 +452,13 @@ export const WaterRecovery3D: React.FC = () => {
             <div className="p-2.5 rounded-lg bg-[#0B1424] border border-[#1E2E4A] space-y-1 text-xs font-mono">
               <div className="flex justify-between">
                 <span className="text-[#94A3B8]">TDS Conductivity:</span>
-                <span className={conductivityPpm < 10 ? 'text-[#10B981] font-bold' : 'text-[#EF4444] font-bold'}>
+                <span
+                  className={
+                    conductivityPpm < 10
+                      ? "text-[#10B981] font-bold"
+                      : "text-[#EF4444] font-bold"
+                  }
+                >
                   {conductivityPpm} ppm (Limit: &lt;10 ppm)
                 </span>
               </div>
@@ -399,19 +474,29 @@ export const WaterRecovery3D: React.FC = () => {
             <span className="font-mono text-[#42D9F5] block font-bold mb-1">
               SUBSYSTEM INFO: {selectedUnit}
             </span>
-            {selectedUnit === 'UPA' && (
+            {selectedUnit === "UPA" && (
               <p className="text-[#94A3B8] leading-relaxed">
-                <strong>Urine Processor Assembly (UPA):</strong> Since liquid cannot be boiled normally in microgravity (bubbles cling to heater elements), the UPA spins a distillation centrifuge to create an artificial 1G field, allowing vapor separation under low pressure vacuum boiling.
+                <strong>Urine Processor Assembly (UPA):</strong> Since liquid
+                cannot be boiled normally in microgravity (bubbles cling to
+                heater elements), the UPA spins a distillation centrifuge to
+                create an artificial 1G field, allowing vapor separation under
+                low pressure vacuum boiling.
               </p>
             )}
-            {selectedUnit === 'WPA' && (
+            {selectedUnit === "WPA" && (
               <p className="text-[#94A3B8] leading-relaxed">
-                <strong>Water Processor Assembly (WPA):</strong> Filters combined condensate and UPA distillate through particulate beds, activated carbon, and an oxygen-injected catalytic reactor at 130°C to break down organic impurities into trace CO2.
+                <strong>Water Processor Assembly (WPA):</strong> Filters
+                combined condensate and UPA distillate through particulate beds,
+                activated carbon, and an oxygen-injected catalytic reactor at
+                130°C to break down organic impurities into trace CO2.
               </p>
             )}
-            {selectedUnit === 'POTABLE' && (
+            {selectedUnit === "POTABLE" && (
               <p className="text-[#94A3B8] leading-relaxed">
-                <strong>Potable Water Storage:</strong> Dosed with silver biocide (or iodine on older systems) to inhibit microbial colonization in plumbing lines before delivery to galley hydration stations and astronaut beverage pouches.
+                <strong>Potable Water Storage:</strong> Dosed with silver
+                biocide (or iodine on older systems) to inhibit microbial
+                colonization in plumbing lines before delivery to galley
+                hydration stations and astronaut beverage pouches.
               </p>
             )}
           </div>
@@ -420,4 +505,3 @@ export const WaterRecovery3D: React.FC = () => {
     </div>
   );
 };
-
