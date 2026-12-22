@@ -1,6 +1,6 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import { Lock, Rocket, ArrowLeft, Clock } from 'lucide-react';
+import React from "react";
+import { Link } from "react-router-dom";
+import { Lock, Rocket, ArrowLeft, Clock } from "lucide-react";
 
 interface ComingSoonPageProps {
   title: string;
@@ -12,7 +12,7 @@ interface ComingSoonPageProps {
 export const ComingSoonPage: React.FC<ComingSoonPageProps> = ({
   title,
   category,
-  phase = 'PHASE 02 MILESTONE',
+  phase = "PHASE 02 MILESTONE",
   description,
 }) => {
   return (
@@ -45,8 +45,9 @@ export const ComingSoonPage: React.FC<ComingSoonPageProps> = ({
             Status: Under Active Systems Engineering
           </p>
           <p className="text-[11px]">
-            This mission module is scheduled for development in subsequent milestones. Module 01
-            (Astronaut Fundamentals) is fully accessible now.
+            This mission module is scheduled for development in subsequent
+            milestones. Module 01 (Astronaut Fundamentals) is fully accessible
+            now.
           </p>
         </div>
 
@@ -71,4 +72,3 @@ export const ComingSoonPage: React.FC<ComingSoonPageProps> = ({
     </div>
   );
 };
-
