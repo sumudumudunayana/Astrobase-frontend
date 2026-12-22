@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useState, useEffect, useCallback, useRef } from "react";
+import { Link } from "react-router-dom";
 import {
   ChevronLeft,
   Shield,
@@ -22,31 +22,33 @@ import {
   Unlock,
   AlertOctagon,
   Layers,
-} from 'lucide-react';
-import { EmergencySimulator3D } from '../components/three/EmergencySimulator3D';
-import { emergencyApi } from '../services/api/emergencyApi';
+} from "lucide-react";
+import { EmergencySimulator3D } from "../components/three/EmergencySimulator3D";
+import { emergencyApi } from "../services/api/emergencyApi";
 import type {
   EmergencyScenario,
   EmergencyActionResponse,
   EmergencyCompleteResponse,
   EmergencyCommMessage,
-} from '../types/training';
-import { toast } from 'sonner';
+} from "../types/training";
+import { toast } from "sonner";
 
 export const EmergencySimulatorPage: React.FC = () => {
   const [scenarios, setScenarios] = useState<EmergencyScenario[]>([]);
-  const [activeScenario, setActiveScenario] = useState<EmergencyScenario | null>(null);
+  const [activeScenario, setActiveScenario] =
+    useState<EmergencyScenario | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isExecutingAction, setIsExecutingAction] = useState(false);
   const [actionLog, setActionLog] = useState<string[]>([]);
-  const [commText, setCommText] = useState('');
+  const [commText, setCommText] = useState("");
   const [isSendingComm, setIsSendingComm] = useState(false);
   const [secondsRemaining, setSecondsRemaining] = useState(300);
   const [isTimerRunning, setIsTimerRunning] = useState(true);
 
   // Debrief Modal
   const [showDebrief, setShowDebrief] = useState(false);
-  const [debriefResult, setDebriefResult] = useState<EmergencyCompleteResponse | null>(null);
+  const [debriefResult, setDebriefResult] =
+    useState<EmergencyCompleteResponse | null>(null);
   const [isCompleting, setIsCompleting] = useState(false);
 
   // Load scenarios on mount
@@ -63,8 +65,8 @@ export const EmergencySimulatorPage: React.FC = () => {
           setActionLog([`Simulation initialized: ${started.title}`]);
         }
       } catch (err) {
-        console.error('Failed to load emergency scenarios:', err);
-        toast.error('Failed to connect to Mission Control telemetry.');
+        console.error("Failed to load emergency scenarios:", err);
+        toast.error("Failed to connect to Mission Control telemetry.");
       } finally {
         setIsLoading(false);
       }
@@ -94,8 +96,8 @@ export const EmergencySimulatorPage: React.FC = () => {
       setActionLog([`Emergency Scenario selected: ${started.title}`]);
       toast.info(`Switched to: ${started.scenarioCode}`);
     } catch (err) {
-      console.error('Error switching scenario:', err);
-      toast.error('Failed to load emergency drill.');
+      console.error("Error switching scenario:", err);
+      toast.error("Failed to load emergency drill.");
     } finally {
       setIsLoading(false);
     }
@@ -109,7 +111,7 @@ export const EmergencySimulatorPage: React.FC = () => {
       setIsExecutingAction(true);
       const result: EmergencyActionResponse = await emergencyApi.executeAction(
         activeScenario.scenarioId,
-        { actionCode }
+        { actionCode },
       );
 
       // Mutate active scenario state locally with authoritative result
@@ -128,11 +130,13 @@ export const EmergencySimulatorPage: React.FC = () => {
       toast.success(result.feedbackMessage);
 
       if (result.isResolved) {
-        toast.success('Emergency hazard stabilized! All critical flight rules met.');
+        toast.success(
+          "Emergency hazard stabilized! All critical flight rules met.",
+        );
       }
     } catch (err) {
-      console.error('Action execution failed:', err);
-      toast.error('Action failed to execute on spacecraft bus.');
+      console.error("Action execution failed:", err);
+      toast.error("Action failed to execute on spacecraft bus.");
     } finally {
       setIsExecutingAction(false);
     }
@@ -147,8 +151,8 @@ export const EmergencySimulatorPage: React.FC = () => {
       setIsSendingComm(true);
       const userMsg: EmergencyCommMessage = {
         messageId: Date.now().toString(),
-        sender: 'CREW',
-        channel: 'SPACE_TO_GROUND_1',
+        sender: "CREW",
+        channel: "SPACE_TO_GROUND_1",
         text: msg,
         timestampUtc: new Date().toISOString(),
       };
@@ -162,12 +166,15 @@ export const EmergencySimulatorPage: React.FC = () => {
         };
       });
 
-      setCommText('');
+      setCommText("");
 
-      const reply = await emergencyApi.sendCommunication(activeScenario.scenarioId, {
-        messageText: msg,
-        targetRecipient: 'CAPCOM',
-      });
+      const reply = await emergencyApi.sendCommunication(
+        activeScenario.scenarioId,
+        {
+          messageText: msg,
+          targetRecipient: "CAPCOM",
+        },
+      );
 
       // Append CapCom reply
       setActiveScenario((prev) => {
@@ -178,8 +185,8 @@ export const EmergencySimulatorPage: React.FC = () => {
         };
       });
     } catch (err) {
-      console.error('Communication error:', err);
-      toast.error('Radio loop packet transmission failure.');
+      console.error("Communication error:", err);
+      toast.error("Radio loop packet transmission failure.");
     } finally {
       setIsSendingComm(false);
     }
@@ -191,17 +198,21 @@ export const EmergencySimulatorPage: React.FC = () => {
 
     try {
       setIsCompleting(true);
-      const response = await emergencyApi.completeScenario(activeScenario.scenarioId, {
-        executedChecklistItems: activeScenario.objectives,
-        evacuationUndocked: activeScenario.systemStatus.evacuationVehicleReady,
-      });
+      const response = await emergencyApi.completeScenario(
+        activeScenario.scenarioId,
+        {
+          executedChecklistItems: activeScenario.objectives,
+          evacuationUndocked:
+            activeScenario.systemStatus.evacuationVehicleReady,
+        },
+      );
 
       setDebriefResult(response);
       setShowDebrief(true);
       setIsTimerRunning(false);
     } catch (err) {
-      console.error('Error completing drill:', err);
-      toast.error('Failed to submit emergency evaluation.');
+      console.error("Error completing drill:", err);
+      toast.error("Failed to submit emergency evaluation.");
     } finally {
       setIsCompleting(false);
     }
@@ -232,7 +243,8 @@ export const EmergencySimulatorPage: React.FC = () => {
               </span>
             </div>
             <p className="text-[11px] font-mono text-slate-400 hidden sm:block">
-              Authoritative Simulation Engine • Flight Rules Hierarchy: Life Safety &gt; Vehicle &gt; Mission
+              Authoritative Simulation Engine • Flight Rules Hierarchy: Life
+              Safety &gt; Vehicle &gt; Mission
             </p>
           </div>
         </div>
@@ -244,10 +256,13 @@ export const EmergencySimulatorPage: React.FC = () => {
             <span className="text-slate-400">T-REMAINING:</span>
             <span
               className={`font-bold ${
-                secondsRemaining < 60 ? 'text-rose-400 animate-pulse' : 'text-amber-400'
+                secondsRemaining < 60
+                  ? "text-rose-400 animate-pulse"
+                  : "text-amber-400"
               }`}
             >
-              {minutes.toString().padStart(2, '0')}:{seconds.toString().padStart(2, '0')}
+              {minutes.toString().padStart(2, "0")}:
+              {seconds.toString().padStart(2, "0")}
             </span>
           </div>
 
@@ -275,12 +290,12 @@ export const EmergencySimulatorPage: React.FC = () => {
               onClick={() => handleSelectScenario(sc)}
               className={`px-3 py-1.5 rounded-lg text-xs font-mono font-semibold whitespace-nowrap transition-all flex items-center gap-1.5 ${
                 isSelected
-                  ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 shadow-[0_0_10px_rgba(6,182,212,0.2)]'
-                  : 'bg-slate-900/60 text-slate-400 border border-slate-800 hover:text-slate-200 hover:bg-slate-800'
+                  ? "bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 shadow-[0_0_10px_rgba(6,182,212,0.2)]"
+                  : "bg-slate-900/60 text-slate-400 border border-slate-800 hover:text-slate-200 hover:bg-slate-800"
               }`}
             >
               <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
-              {sc.scenarioCode}: {sc.title.split('–')[1] || sc.title}
+              {sc.scenarioCode}: {sc.title.split("–")[1] || sc.title}
             </button>
           );
         })}
@@ -311,7 +326,7 @@ export const EmergencySimulatorPage: React.FC = () => {
 
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">
               <button
-                onClick={() => handleExecuteAction('SILENCE_ALARM')}
+                onClick={() => handleExecuteAction("SILENCE_ALARM")}
                 className="px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-cyan-500/40 text-xs font-semibold text-slate-300 hover:text-cyan-300 flex items-center gap-2 transition-all"
               >
                 <RotateCcw className="w-3.5 h-3.5 text-cyan-400" />
@@ -319,7 +334,7 @@ export const EmergencySimulatorPage: React.FC = () => {
               </button>
 
               <button
-                onClick={() => handleExecuteAction('DON_MASK')}
+                onClick={() => handleExecuteAction("DON_MASK")}
                 className="px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/40 text-xs font-semibold text-slate-300 hover:text-emerald-300 flex items-center gap-2 transition-all"
               >
                 <HeartPulse className="w-3.5 h-3.5 text-emerald-400" />
@@ -327,7 +342,7 @@ export const EmergencySimulatorPage: React.FC = () => {
               </button>
 
               <button
-                onClick={() => handleExecuteAction('SEAL_HATCH')}
+                onClick={() => handleExecuteAction("SEAL_HATCH")}
                 className="px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-cyan-500/40 text-xs font-semibold text-slate-300 hover:text-cyan-300 flex items-center gap-2 transition-all"
               >
                 <Lock className="w-3.5 h-3.5 text-cyan-400" />
@@ -335,7 +350,7 @@ export const EmergencySimulatorPage: React.FC = () => {
               </button>
 
               <button
-                onClick={() => handleExecuteAction('SHUTDOWN_VENTILATION')}
+                onClick={() => handleExecuteAction("SHUTDOWN_VENTILATION")}
                 className="px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-rose-500/40 text-xs font-semibold text-slate-300 hover:text-rose-300 flex items-center gap-2 transition-all"
               >
                 <Wind className="w-3.5 h-3.5 text-rose-400" />
@@ -343,7 +358,7 @@ export const EmergencySimulatorPage: React.FC = () => {
               </button>
 
               <button
-                onClick={() => handleExecuteAction('DISCHARGE_EXTINGUISHER')}
+                onClick={() => handleExecuteAction("DISCHARGE_EXTINGUISHER")}
                 className="px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-amber-500/40 text-xs font-semibold text-slate-300 hover:text-amber-300 flex items-center gap-2 transition-all"
               >
                 <Flame className="w-3.5 h-3.5 text-amber-400" />
@@ -351,7 +366,7 @@ export const EmergencySimulatorPage: React.FC = () => {
               </button>
 
               <button
-                onClick={() => handleExecuteAction('ENGAGE_TOXIC_SCRUBBER')}
+                onClick={() => handleExecuteAction("ENGAGE_TOXIC_SCRUBBER")}
                 className="px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-indigo-500/40 text-xs font-semibold text-slate-300 hover:text-indigo-300 flex items-center gap-2 transition-all"
               >
                 <Layers className="w-3.5 h-3.5 text-indigo-400" />
@@ -359,7 +374,7 @@ export const EmergencySimulatorPage: React.FC = () => {
               </button>
 
               <button
-                onClick={() => handleExecuteAction('ISOLATE_O2_VALVE')}
+                onClick={() => handleExecuteAction("ISOLATE_O2_VALVE")}
                 className="px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-cyan-500/40 text-xs font-semibold text-slate-300 hover:text-cyan-300 flex items-center gap-2 transition-all"
               >
                 <Shield className="w-3.5 h-3.5 text-cyan-400" />
@@ -367,7 +382,7 @@ export const EmergencySimulatorPage: React.FC = () => {
               </button>
 
               <button
-                onClick={() => handleExecuteAction('INJECT_NITROGEN_DILUTION')}
+                onClick={() => handleExecuteAction("INJECT_NITROGEN_DILUTION")}
                 className="px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/40 text-xs font-semibold text-slate-300 hover:text-emerald-300 flex items-center gap-2 transition-all"
               >
                 <Wind className="w-3.5 h-3.5 text-emerald-400" />
@@ -375,7 +390,7 @@ export const EmergencySimulatorPage: React.FC = () => {
               </button>
 
               <button
-                onClick={() => handleExecuteAction('DEPLOY_WATER_WALLS')}
+                onClick={() => handleExecuteAction("DEPLOY_WATER_WALLS")}
                 className="px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-cyan-500/40 text-xs font-semibold text-slate-300 hover:text-cyan-300 flex items-center gap-2 transition-all"
               >
                 <Shield className="w-3.5 h-3.5 text-cyan-400" />
@@ -383,7 +398,7 @@ export const EmergencySimulatorPage: React.FC = () => {
               </button>
 
               <button
-                onClick={() => handleExecuteAction('EXECUTE_LOAD_SHED')}
+                onClick={() => handleExecuteAction("EXECUTE_LOAD_SHED")}
                 className="px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-amber-500/40 text-xs font-semibold text-slate-300 hover:text-amber-300 flex items-center gap-2 transition-all"
               >
                 <Zap className="w-3.5 h-3.5 text-amber-400" />
@@ -391,7 +406,7 @@ export const EmergencySimulatorPage: React.FC = () => {
               </button>
 
               <button
-                onClick={() => handleExecuteAction('ENGAGE_BUS_CROSSTIE')}
+                onClick={() => handleExecuteAction("ENGAGE_BUS_CROSSTIE")}
                 className="px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-cyan-500/40 text-xs font-semibold text-slate-300 hover:text-cyan-300 flex items-center gap-2 transition-all"
               >
                 <Zap className="w-3.5 h-3.5 text-cyan-400" />
@@ -399,7 +414,7 @@ export const EmergencySimulatorPage: React.FC = () => {
               </button>
 
               <button
-                onClick={() => handleExecuteAction('DECLARE_MAYDAY')}
+                onClick={() => handleExecuteAction("DECLARE_MAYDAY")}
                 className="px-3 py-2 rounded-xl bg-rose-950/60 border border-rose-800 hover:bg-rose-900/60 text-xs font-bold text-rose-300 flex items-center gap-2 transition-all"
               >
                 <AlertOctagon className="w-3.5 h-3.5 text-rose-400" />
@@ -410,7 +425,9 @@ export const EmergencySimulatorPage: React.FC = () => {
             {/* Recent Action Log */}
             <div className="mt-3 pt-2.5 border-t border-slate-800 text-[11px] font-mono text-slate-400 flex items-center gap-2">
               <span className="text-cyan-400 font-bold">LAST ACTION:</span>
-              <span className="text-slate-200 truncate">{actionLog[0] || 'Awaiting action.'}</span>
+              <span className="text-slate-200 truncate">
+                {actionLog[0] || "Awaiting action."}
+              </span>
             </div>
           </div>
         </div>
@@ -427,60 +444,84 @@ export const EmergencySimulatorPage: React.FC = () => {
                 </h3>
               </div>
               <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800">
-                {activeScenario?.environment?.pressureTrend || 'STABLE'}
+                {activeScenario?.environment?.pressureTrend || "STABLE"}
               </span>
             </div>
 
             <div className="grid grid-cols-2 gap-2.5">
               <div className="p-2.5 rounded-xl bg-slate-900/80 border border-slate-800">
-                <span className="text-[10px] font-mono text-slate-400 block">CABIN PRESSURE</span>
+                <span className="text-[10px] font-mono text-slate-400 block">
+                  CABIN PRESSURE
+                </span>
                 <span
                   className={`text-xl font-mono font-bold ${
-                    (activeScenario?.environment?.cabinPressureKpa ?? 101.3) < 90
-                      ? 'text-rose-400'
-                      : 'text-emerald-400'
+                    (activeScenario?.environment?.cabinPressureKpa ?? 101.3) <
+                    90
+                      ? "text-rose-400"
+                      : "text-emerald-400"
                   }`}
                 >
-                  {(activeScenario?.environment?.cabinPressureKpa ?? 101.3).toFixed(1)} kPa
+                  {(
+                    activeScenario?.environment?.cabinPressureKpa ?? 101.3
+                  ).toFixed(1)}{" "}
+                  kPa
                 </span>
               </div>
 
               <div className="p-2.5 rounded-xl bg-slate-900/80 border border-slate-800">
-                <span className="text-[10px] font-mono text-slate-400 block">O2 FRACTION</span>
+                <span className="text-[10px] font-mono text-slate-400 block">
+                  O2 FRACTION
+                </span>
                 <span
                   className={`text-xl font-mono font-bold ${
                     (activeScenario?.environment?.oxygenPercent ?? 20.9) > 24.1
-                      ? 'text-rose-400'
-                      : 'text-emerald-400'
+                      ? "text-rose-400"
+                      : "text-emerald-400"
                   }`}
                 >
-                  {(activeScenario?.environment?.oxygenPercent ?? 20.9).toFixed(1)}%
+                  {(activeScenario?.environment?.oxygenPercent ?? 20.9).toFixed(
+                    1,
+                  )}
+                  %
                 </span>
               </div>
 
               <div className="p-2.5 rounded-xl bg-slate-900/80 border border-slate-800">
-                <span className="text-[10px] font-mono text-slate-400 block">SMOKE DENSITY</span>
+                <span className="text-[10px] font-mono text-slate-400 block">
+                  SMOKE DENSITY
+                </span>
                 <span
                   className={`text-xl font-mono font-bold ${
-                    (activeScenario?.environment?.smokeObscurationPercent ?? 0) > 10
-                      ? 'text-rose-400'
-                      : 'text-slate-300'
+                    (activeScenario?.environment?.smokeObscurationPercent ??
+                      0) > 10
+                      ? "text-rose-400"
+                      : "text-slate-300"
                   }`}
                 >
-                  {(activeScenario?.environment?.smokeObscurationPercent ?? 0).toFixed(1)}%
+                  {(
+                    activeScenario?.environment?.smokeObscurationPercent ?? 0
+                  ).toFixed(1)}
+                  %
                 </span>
               </div>
 
               <div className="p-2.5 rounded-xl bg-slate-900/80 border border-slate-800">
-                <span className="text-[10px] font-mono text-slate-400 block">RADIATION RATE</span>
+                <span className="text-[10px] font-mono text-slate-400 block">
+                  RADIATION RATE
+                </span>
                 <span
                   className={`text-xl font-mono font-bold ${
-                    (activeScenario?.environment?.radiationDoseRateMicroSvHr ?? 22) > 100
-                      ? 'text-rose-400'
-                      : 'text-slate-300'
+                    (activeScenario?.environment?.radiationDoseRateMicroSvHr ??
+                      22) > 100
+                      ? "text-rose-400"
+                      : "text-slate-300"
                   }`}
                 >
-                  {(activeScenario?.environment?.radiationDoseRateMicroSvHr ?? 22).toFixed(0)} μSv/h
+                  {(
+                    activeScenario?.environment?.radiationDoseRateMicroSvHr ??
+                    22
+                  ).toFixed(0)}{" "}
+                  μSv/h
                 </span>
               </div>
             </div>
@@ -495,7 +536,9 @@ export const EmergencySimulatorPage: React.FC = () => {
                   CREW MUSTER &amp; VITALS
                 </h3>
               </div>
-              <span className="text-[10px] font-mono text-slate-400">4 ACTIVE</span>
+              <span className="text-[10px] font-mono text-slate-400">
+                4 ACTIVE
+              </span>
             </div>
 
             <div className="space-y-2">
@@ -505,13 +548,19 @@ export const EmergencySimulatorPage: React.FC = () => {
                   className="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800 flex items-center justify-between text-xs font-mono"
                 >
                   <div>
-                    <span className="font-bold text-white block">{crew.name}</span>
-                    <span className="text-[10px] text-slate-400">{crew.role}</span>
+                    <span className="font-bold text-white block">
+                      {crew.name}
+                    </span>
+                    <span className="text-[10px] text-slate-400">
+                      {crew.role}
+                    </span>
                   </div>
                   <div className="text-right">
                     <span
                       className={`font-bold block ${
-                        crew.heartRateBpm > 100 ? 'text-amber-400' : 'text-emerald-400'
+                        crew.heartRateBpm > 100
+                          ? "text-amber-400"
+                          : "text-emerald-400"
                       }`}
                     >
                       {crew.heartRateBpm} BPM • SpO2: {crew.spO2Percent}%
@@ -519,11 +568,11 @@ export const EmergencySimulatorPage: React.FC = () => {
                     <span
                       className={`text-[9px] px-1.5 py-0.5 rounded ${
                         crew.maskEquipped
-                          ? 'bg-emerald-950 text-emerald-300'
-                          : 'bg-slate-800 text-slate-400'
+                          ? "bg-emerald-950 text-emerald-300"
+                          : "bg-slate-800 text-slate-400"
                       }`}
                     >
-                      {crew.maskEquipped ? 'MASK ON' : 'MASK OFF'}
+                      {crew.maskEquipped ? "MASK ON" : "MASK OFF"}
                     </span>
                   </div>
                 </div>
@@ -540,20 +589,22 @@ export const EmergencySimulatorPage: React.FC = () => {
                   SPACE-TO-GROUND COMMS LOOP
                 </h3>
               </div>
-              <span className="text-[10px] font-mono text-cyan-400">SG-1 DIRECT</span>
+              <span className="text-[10px] font-mono text-cyan-400">
+                SG-1 DIRECT
+              </span>
             </div>
 
             {/* Message Thread */}
             <div className="flex-1 overflow-y-auto space-y-2 max-h-[220px] pr-1">
               {(activeScenario?.commHistory ?? []).map((m, i) => {
-                const isCrew = m.sender === 'CREW';
+                const isCrew = m.sender === "CREW";
                 return (
                   <div
                     key={i}
                     className={`p-2.5 rounded-xl text-xs font-mono ${
                       isCrew
-                        ? 'bg-cyan-950/40 border border-cyan-800/60 ml-4'
-                        : 'bg-slate-900/80 border border-slate-800 mr-4'
+                        ? "bg-cyan-950/40 border border-cyan-800/60 ml-4"
+                        : "bg-slate-900/80 border border-slate-800 mr-4"
                     }`}
                   >
                     <span className="text-[10px] font-bold text-cyan-400 block mb-0.5">
@@ -568,19 +619,31 @@ export const EmergencySimulatorPage: React.FC = () => {
             {/* Quick Transmitter Pills */}
             <div className="mt-3 pt-2 border-t border-slate-800 flex flex-wrap gap-1.5">
               <button
-                onClick={() => handleSendCommunication('All crew have donned emergency oxygen masks.')}
+                onClick={() =>
+                  handleSendCommunication(
+                    "All crew have donned emergency oxygen masks.",
+                  )
+                }
                 className="text-[10px] font-mono px-2 py-1 rounded bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800"
               >
                 &quot;Masks Donned&quot;
               </button>
               <button
-                onClick={() => handleSendCommunication('Node 2 isolation hatch closed and dogs locked.')}
+                onClick={() =>
+                  handleSendCommunication(
+                    "Node 2 isolation hatch closed and dogs locked.",
+                  )
+                }
                 className="text-[10px] font-mono px-2 py-1 rounded bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800"
               >
                 &quot;Hatch Sealed&quot;
               </button>
               <button
-                onClick={() => handleSendCommunication('Mayday declared. Moving to emergency return vehicle.')}
+                onClick={() =>
+                  handleSendCommunication(
+                    "Mayday declared. Moving to emergency return vehicle.",
+                  )
+                }
                 className="text-[10px] font-mono px-2 py-1 rounded bg-rose-950 text-rose-300 hover:bg-rose-900 border border-rose-800"
               >
                 &quot;MAYDAY / Egress&quot;
@@ -623,8 +686,8 @@ export const EmergencySimulatorPage: React.FC = () => {
                 <div
                   className={`w-10 h-10 rounded-xl flex items-center justify-center ${
                     debriefResult.isPassed
-                      ? 'bg-emerald-500/10 border border-emerald-500/30 text-emerald-400'
-                      : 'bg-rose-500/10 border border-rose-500/30 text-rose-400'
+                      ? "bg-emerald-500/10 border border-emerald-500/30 text-emerald-400"
+                      : "bg-rose-500/10 border border-rose-500/30 text-rose-400"
                   }`}
                 >
                   <Award className="w-6 h-6" />
@@ -643,7 +706,9 @@ export const EmergencySimulatorPage: React.FC = () => {
                 <span className="text-xs text-slate-400 block">SCORE:</span>
                 <span
                   className={`text-2xl font-bold ${
-                    debriefResult.isPassed ? 'text-emerald-400' : 'text-rose-400'
+                    debriefResult.isPassed
+                      ? "text-emerald-400"
+                      : "text-rose-400"
                   }`}
                 >
                   {debriefResult.score} / 100
@@ -654,19 +719,25 @@ export const EmergencySimulatorPage: React.FC = () => {
             {/* Debrief Metrics Grid */}
             <div className="grid grid-cols-3 gap-3 my-4">
               <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 text-center">
-                <span className="text-[10px] font-mono text-slate-400 block">PROTOCOL ADHERENCE</span>
+                <span className="text-[10px] font-mono text-slate-400 block">
+                  PROTOCOL ADHERENCE
+                </span>
                 <span className="text-lg font-mono font-bold text-cyan-300">
                   {debriefResult.protocolAdherencePercent}%
                 </span>
               </div>
               <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 text-center">
-                <span className="text-[10px] font-mono text-slate-400 block">CREW SURVIVAL</span>
+                <span className="text-[10px] font-mono text-slate-400 block">
+                  CREW SURVIVAL
+                </span>
                 <span className="text-lg font-mono font-bold text-emerald-400">
                   {debriefResult.crewSurvivalScore}%
                 </span>
               </div>
               <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 text-center">
-                <span className="text-[10px] font-mono text-slate-400 block">RESPONSE TIME</span>
+                <span className="text-[10px] font-mono text-slate-400 block">
+                  RESPONSE TIME
+                </span>
                 <span className="text-lg font-mono font-bold text-amber-400">
                   {debriefResult.elapsedSeconds}s
                 </span>
@@ -675,7 +746,9 @@ export const EmergencySimulatorPage: React.FC = () => {
 
             {/* Flight Director Notes */}
             <div className="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 my-4 text-xs font-mono text-slate-300 leading-relaxed">
-              <span className="text-cyan-400 font-bold block mb-1">DIRECTOR COMMENTARY:</span>
+              <span className="text-cyan-400 font-bold block mb-1">
+                DIRECTOR COMMENTARY:
+              </span>
               {debriefResult.flightDirectorDebrief}
             </div>
 
