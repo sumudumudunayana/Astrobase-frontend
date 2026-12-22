@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import {
   BookOpen,
   Clock,
@@ -19,17 +19,17 @@ import {
   Sun,
   Activity,
   Compass,
-} from 'lucide-react';
-import { trainingApi } from '../services/api/trainingApi';
-import type { TrainingModule, LessonSummary } from '../types/training';
-import { CabinPressureLoss3D } from '../components/three/CabinPressureLoss3D';
+} from "lucide-react";
+import { trainingApi } from "../services/api/trainingApi";
+import type { TrainingModule, LessonSummary } from "../types/training";
+import { CabinPressureLoss3D } from "../components/three/CabinPressureLoss3D";
 
 export const EmergencyPage: React.FC = () => {
   const [moduleData, setModuleData] = useState<TrainingModule | null>(null);
   const [lessons, setLessons] = useState<LessonSummary[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
-  const moduleId = '66666666-6666-6666-6666-666666666666'; // Seeded Module 04 GUID
+  const moduleId = "66666666-6666-6666-6666-666666666666"; // Seeded Module 04 GUID
 
   const fetchModuleAndLessons = async () => {
     setIsLoading(true);
@@ -41,7 +41,7 @@ export const EmergencyPage: React.FC = () => {
       setModuleData(mod);
       setLessons(lessonList);
     } catch (err) {
-      console.error('Failed to load Module 04 details:', err);
+      console.error("Failed to load Module 04 details:", err);
     } finally {
       setIsLoading(false);
     }
@@ -52,7 +52,10 @@ export const EmergencyPage: React.FC = () => {
   }, []);
 
   const completedCount = lessons.filter((l) => l.isCompleted).length;
-  const progressPct = lessons.length > 0 ? Math.round((completedCount / lessons.length) * 100) : 0;
+  const progressPct =
+    lessons.length > 0
+      ? Math.round((completedCount / lessons.length) * 100)
+      : 0;
 
   const lessonIcons = [
     <Wind key="1" className="w-4 h-4 text-cyan-400" />,
@@ -73,7 +76,9 @@ export const EmergencyPage: React.FC = () => {
             Training Academy
           </Link>
           <span>/</span>
-          <span className="text-rose-400 font-semibold">Module 04: Emergency Response & Safety</span>
+          <span className="text-rose-400 font-semibold">
+            Module 04: Emergency Response & Safety
+          </span>
         </div>
 
         <Link
@@ -108,9 +113,12 @@ export const EmergencyPage: React.FC = () => {
           </h1>
 
           <p className="text-sm md:text-base text-slate-300 leading-relaxed max-w-3xl">
-            Learn how astronauts identify, assess, and respond to catastrophic hazards in spacecraft and planetary habitats.
-            Master rapid depressurization hatch isolation, oxygen enrichment flammability protocols, microgravity fire suppression,
-            space weather radiation storm shelters, equipment failure cross-ties, zero-g medical stabilization, and emergency spacecraft evacuation.
+            Learn how astronauts identify, assess, and respond to catastrophic
+            hazards in spacecraft and planetary habitats. Master rapid
+            depressurization hatch isolation, oxygen enrichment flammability
+            protocols, microgravity fire suppression, space weather radiation
+            storm shelters, equipment failure cross-ties, zero-g medical
+            stabilization, and emergency spacecraft evacuation.
           </p>
 
           {/* Module Progress Bar */}
@@ -155,7 +163,9 @@ export const EmergencyPage: React.FC = () => {
               SEVEN EMERGENCY TRAINING LESSONS &amp; PRACTICAL LABS
             </h2>
           </div>
-          <span className="text-xs font-mono text-slate-400">7 LESSONS • 21 ASSESSMENTS</span>
+          <span className="text-xs font-mono text-slate-400">
+            7 LESSONS • 21 ASSESSMENTS
+          </span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -163,65 +173,65 @@ export const EmergencyPage: React.FC = () => {
             ? lessons
             : [
                 {
-                  lessonId: '66666666-6666-6666-6666-666666666601',
+                  lessonId: "66666666-6666-6666-6666-666666666601",
                   lessonNumber: 1,
-                  title: 'Cabin Pressure Loss',
+                  title: "Cabin Pressure Loss",
                   description:
-                    'Analyze rapid decompression versus slow micro-leaks, calculate Time of Useful Consciousness, and master module hatch isolation protocols.',
+                    "Analyze rapid decompression versus slow micro-leaks, calculate Time of Useful Consciousness, and master module hatch isolation protocols.",
                   estimatedDurationMinutes: 60,
                   isCompleted: false,
                 },
                 {
-                  lessonId: '66666666-6666-6666-6666-666666666602',
+                  lessonId: "66666666-6666-6666-6666-666666666602",
                   lessonNumber: 2,
-                  title: 'Oxygen Leaks and Atmosphere Enrichment',
+                  title: "Oxygen Leaks and Atmosphere Enrichment",
                   description:
-                    'Study the critical dangers of elevated oxygen concentrations, flammability limits, high-pressure distribution manifold failures, and N2 purge.',
+                    "Study the critical dangers of elevated oxygen concentrations, flammability limits, high-pressure distribution manifold failures, and N2 purge.",
                   estimatedDurationMinutes: 60,
                   isCompleted: false,
                 },
                 {
-                  lessonId: '66666666-6666-6666-6666-666666666603',
+                  lessonId: "66666666-6666-6666-6666-666666666603",
                   lessonNumber: 3,
-                  title: 'Fire and Smoke Emergencies',
+                  title: "Fire and Smoke Emergencies",
                   description:
-                    'Master the unique physics of microgravity flames, obscuration smoke detection systems, ventilation shutdown tactics, and toxic scrubbing.',
+                    "Master the unique physics of microgravity flames, obscuration smoke detection systems, ventilation shutdown tactics, and toxic scrubbing.",
                   estimatedDurationMinutes: 60,
                   isCompleted: false,
                 },
                 {
-                  lessonId: '66666666-6666-6666-6666-666666666604',
+                  lessonId: "66666666-6666-6666-6666-666666666604",
                   lessonNumber: 4,
-                  title: 'Radiation Exposure Events',
+                  title: "Radiation Exposure Events",
                   description:
-                    'Understand cosmic radiation hazards, differentiate Solar Particle Events from GCRs, configure storm shelters using water mass, and track dosimetry.',
+                    "Understand cosmic radiation hazards, differentiate Solar Particle Events from GCRs, configure storm shelters using water mass, and track dosimetry.",
                   estimatedDurationMinutes: 60,
                   isCompleted: false,
                 },
                 {
-                  lessonId: '66666666-6666-6666-6666-666666666605',
+                  lessonId: "66666666-6666-6666-6666-666666666605",
                   lessonNumber: 5,
-                  title: 'Equipment Malfunctions and Systems Failure',
+                  title: "Equipment Malfunctions and Systems Failure",
                   description:
-                    'Diagnose critical failures across thermal loops, electrical buses, and avionics multiplexers, and execute load shedding and cross-ties.',
+                    "Diagnose critical failures across thermal loops, electrical buses, and avionics multiplexers, and execute load shedding and cross-ties.",
                   estimatedDurationMinutes: 60,
                   isCompleted: false,
                 },
                 {
-                  lessonId: '66666666-6666-6666-6666-666666666606',
+                  lessonId: "66666666-6666-6666-6666-666666666606",
                   lessonNumber: 6,
-                  title: 'Medical Emergency Scenarios',
+                  title: "Medical Emergency Scenarios",
                   description:
-                    'Manage trauma in microgravity, severe decompression sickness (bends), cardiac dysrhythmias, telemedicine with flight surgeons, and hyperbaric bags.',
+                    "Manage trauma in microgravity, severe decompression sickness (bends), cardiac dysrhythmias, telemedicine with flight surgeons, and hyperbaric bags.",
                   estimatedDurationMinutes: 60,
                   isCompleted: false,
                 },
                 {
-                  lessonId: '66666666-6666-6666-6666-666666666607',
+                  lessonId: "66666666-6666-6666-6666-666666666607",
                   lessonNumber: 7,
-                  title: 'Emergency Communication and Evacuation',
+                  title: "Emergency Communication and Evacuation",
                   description:
-                    'Master distress calling protocols (MAYDAY), emergency safe-haven sheltering, catastrophic station evacuation, and rapid undocking procedures.',
+                    "Master distress calling protocols (MAYDAY), emergency safe-haven sheltering, catastrophic station evacuation, and rapid undocking procedures.",
                   estimatedDurationMinutes: 60,
                   isCompleted: false,
                 },
@@ -236,7 +246,9 @@ export const EmergencyPage: React.FC = () => {
                 <div className="flex items-center justify-between mb-3">
                   <div className="flex items-center gap-2">
                     <div className="p-2 rounded-xl bg-slate-900 border border-slate-800 group-hover:scale-105 transition-transform">
-                      {lessonIcons[idx] || <BookOpen className="w-4 h-4 text-cyan-400" />}
+                      {lessonIcons[idx] || (
+                        <BookOpen className="w-4 h-4 text-cyan-400" />
+                      )}
                     </div>
                     <span className="text-xs font-mono font-bold text-rose-400">
                       LESSON 0{l.lessonNumber}
