@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import {
   Rocket,
   Compass,
@@ -17,107 +17,123 @@ import {
   Lightbulb,
   Radio,
   AlertCircle,
-} from 'lucide-react';
-import { HeroSpaceScene } from '../components/three/HeroSpaceScene';
-import { trainingApi } from '../services/api/trainingApi';
-import type { LearnerProgress, LearnerActivity, TrainingModule } from '../types/training';
-import { toast } from 'sonner';
+} from "lucide-react";
+import { HeroSpaceScene } from "../components/three/HeroSpaceScene";
+import { trainingApi } from "../services/api/trainingApi";
+import type {
+  LearnerProgress,
+  LearnerActivity,
+  TrainingModule,
+} from "../types/training";
+import { toast } from "sonner";
 
 const ROADMAP_MODULES = [
   {
     number: 1,
-    title: 'Astronaut Fundamentals',
-    category: 'FOUNDATION',
-    status: 'Available',
-    description: 'Human spaceflight history, crew command structures, spacesuit & habitat systems, orbital physics, and mission communication.',
-    path: '/academy/astronaut-fundamentals',
+    title: "Astronaut Fundamentals",
+    category: "FOUNDATION",
+    status: "Available",
+    description:
+      "Human spaceflight history, crew command structures, spacesuit & habitat systems, orbital physics, and mission communication.",
+    path: "/academy/astronaut-fundamentals",
     isAvailable: true,
   },
   {
     number: 2,
-    title: 'Life Support & Space Habitat Systems',
-    category: 'HABITAT ENGINEERING',
-    status: 'Available',
-    description: 'Closed-loop environmental control (ECLSS), oxygen generation, water recovery distillation, CO2 removal, greenhouses, thermal loops, and power systems.',
-    path: '/academy/life-support',
+    title: "Life Support & Space Habitat Systems",
+    category: "HABITAT ENGINEERING",
+    status: "Available",
+    description:
+      "Closed-loop environmental control (ECLSS), oxygen generation, water recovery distillation, CO2 removal, greenhouses, thermal loops, and power systems.",
+    path: "/academy/life-support",
     isAvailable: true,
   },
   {
     number: 3,
-    title: 'EVA & Astronaut Operations',
-    category: 'EXTRAVEHICULAR OPERATIONS',
-    status: 'Available',
-    description: 'Airlock cycling protocols, EMU spacesuit subsystems, spacewalk tether dynamics, zero-g torque dynamics, and post-EVA ingress.',
-    path: '/academy/eva',
+    title: "EVA & Astronaut Operations",
+    category: "EXTRAVEHICULAR OPERATIONS",
+    status: "Available",
+    description:
+      "Airlock cycling protocols, EMU spacesuit subsystems, spacewalk tether dynamics, zero-g torque dynamics, and post-EVA ingress.",
+    path: "/academy/eva",
     isAvailable: true,
   },
   {
     number: 4,
-    title: 'Emergency Response & Safety',
-    category: 'CRITICAL OPERATIONS',
-    status: 'Available',
-    description: 'Cabin depressurization containment, oxygen enrichment mitigation, microgravity fire suppression, solar radiation storm shelter, and emergency spacecraft evacuation.',
-    path: '/academy/emergency',
+    title: "Emergency Response & Safety",
+    category: "CRITICAL OPERATIONS",
+    status: "Available",
+    description:
+      "Cabin depressurization containment, oxygen enrichment mitigation, microgravity fire suppression, solar radiation storm shelter, and emergency spacecraft evacuation.",
+    path: "/academy/emergency",
     isAvailable: true,
   },
   {
     number: 5,
-    title: 'Planetary Science & Exploration',
-    category: 'SCIENCE & EXPLORATION',
-    status: 'Available',
-    description: 'Lunar regolith geology, Martian sedimentology, robotic rover mobility with rocker-bogie suspension, core drilling, and landing site trade studies.',
-    path: '/academy/planetary',
+    title: "Planetary Science & Exploration",
+    category: "SCIENCE & EXPLORATION",
+    status: "Available",
+    description:
+      "Lunar regolith geology, Martian sedimentology, robotic rover mobility with rocker-bogie suspension, core drilling, and landing site trade studies.",
+    path: "/academy/planetary",
     isAvailable: true,
   },
   {
     number: 6,
-    title: 'Mission Planning & Operations',
-    category: 'MISSION OPERATIONS',
-    status: 'Available',
-    description: 'Mission architecture, operational constraints, Gantt/timeline scheduling, crew roles & work-rest cycles, DSN communications & light-time delay, consumables & mass-energy budgets, Mission Control console positions, and risk mitigation.',
-    path: '/academy/mission-planning',
+    title: "Mission Planning & Operations",
+    category: "MISSION OPERATIONS",
+    status: "Available",
+    description:
+      "Mission architecture, operational constraints, Gantt/timeline scheduling, crew roles & work-rest cycles, DSN communications & light-time delay, consumables & mass-energy budgets, Mission Control console positions, and risk mitigation.",
+    path: "/academy/mission-planning",
     isAvailable: true,
   },
   {
     number: 7,
-    title: 'Space Science & Research',
-    category: 'ACADEMIC & SCIENTIFIC RESEARCH',
-    status: 'Available',
-    description: 'Microgravity protein crystallography, capillary fluid kinetics, plant gravitropism, planetary core spectroscopy, and formal IMRAD scientific reporting.',
-    path: '/academy/space-science',
+    title: "Space Science & Research",
+    category: "ACADEMIC & SCIENTIFIC RESEARCH",
+    status: "Available",
+    description:
+      "Microgravity protein crystallography, capillary fluid kinetics, plant gravitropism, planetary core spectroscopy, and formal IMRAD scientific reporting.",
+    path: "/academy/space-science",
     isAvailable: true,
   },
   {
     number: 8,
-    title: 'Leadership & Crew Resource Management',
-    category: 'HUMAN FACTORS & CRM',
-    status: 'Available',
-    description: 'Cockpit crew coordination, situational leadership under pressure, Endsley SA error management, sleep pod circadian biology, DESC conflict mediation, and Bayesian decisions.',
-    path: '/academy/crm',
+    title: "Leadership & Crew Resource Management",
+    category: "HUMAN FACTORS & CRM",
+    status: "Available",
+    description:
+      "Cockpit crew coordination, situational leadership under pressure, Endsley SA error management, sleep pod circadian biology, DESC conflict mediation, and Bayesian decisions.",
+    path: "/academy/crm",
     isAvailable: true,
   },
 ];
 
 const DID_YOU_KNOW_FACTS = [
   {
-    title: 'Gravity in Low Earth Orbit',
-    content: 'At the International Space Station altitude (approx. 408 km), Earth\'s gravity is still ~90% of sea level. Astronauts float not because there is no gravity, but because the station is in continuous horizontal free fall at 27,600 km/h.',
-    source: 'NASA Human Research Program',
+    title: "Gravity in Low Earth Orbit",
+    content:
+      "At the International Space Station altitude (approx. 408 km), Earth's gravity is still ~90% of sea level. Astronauts float not because there is no gravity, but because the station is in continuous horizontal free fall at 27,600 km/h.",
+    source: "NASA Human Research Program",
   },
   {
-    title: 'The Puffy-Head Bird-Legs Effect',
-    content: 'In microgravity, about 2 liters of fluid shift from the legs to the upper chest and head within hours. This triggers the body to eliminate fluid, reducing blood plasma volume by up to 20% during missions.',
-    source: 'NASA Space Medicine',
+    title: "The Puffy-Head Bird-Legs Effect",
+    content:
+      "In microgravity, about 2 liters of fluid shift from the legs to the upper chest and head within hours. This triggers the body to eliminate fluid, reducing blood plasma volume by up to 20% during missions.",
+    source: "NASA Space Medicine",
   },
   {
-    title: 'Gold-Plated Astronaut Visors',
-    content: 'Spacesuit outer visors are coated with a micro-thin layer of pure 24-karat gold. Gold reflects 90% of dangerous solar infrared and ultraviolet radiation while maintaining optical clarity for the spacewalker.',
-    source: 'NASA Johnson Space Center',
+    title: "Gold-Plated Astronaut Visors",
+    content:
+      "Spacesuit outer visors are coated with a micro-thin layer of pure 24-karat gold. Gold reflects 90% of dangerous solar infrared and ultraviolet radiation while maintaining optical clarity for the spacewalker.",
+    source: "NASA Johnson Space Center",
   },
   {
-    title: 'Orbital Sunset Frequencies',
-    content: 'Because the ISS completes an orbit every 90 to 92 minutes, astronauts aboard experience 16 sunrises and 16 sunsets every 24-hour terrestrial day.',
-    source: 'NASA ISS Flight Operations',
+    title: "Orbital Sunset Frequencies",
+    content:
+      "Because the ISS completes an orbit every 90 to 92 minutes, astronauts aboard experience 16 sunrises and 16 sunsets every 24-hour terrestrial day.",
+    source: "NASA ISS Flight Operations",
   },
 ];
 
@@ -125,7 +141,7 @@ export const DashboardPage: React.FC = () => {
   const [progress, setProgress] = useState<LearnerProgress | null>(null);
   const [activities, setActivities] = useState<LearnerActivity[]>([]);
   const [moduleData, setModuleData] = useState<TrainingModule | null>(null);
-  const [dbStatus, setDbStatus] = useState<string>('Connecting...');
+  const [dbStatus, setDbStatus] = useState<string>("Connecting...");
   const [isLoading, setIsLoading] = useState(true);
   const [currentFactIndex, setCurrentFactIndex] = useState(0);
 
@@ -135,9 +151,13 @@ export const DashboardPage: React.FC = () => {
       // 1. Health check
       try {
         const health = await trainingApi.checkDatabaseHealth();
-        setDbStatus(health.database === 'Connected' ? 'Supabase Connected' : 'Disconnected');
+        setDbStatus(
+          health.database === "Connected"
+            ? "Supabase Connected"
+            : "Disconnected",
+        );
       } catch {
-        setDbStatus('Offline');
+        setDbStatus("Offline");
       }
 
       // 2. Real Learner Progress
@@ -154,8 +174,10 @@ export const DashboardPage: React.FC = () => {
       const acts = await trainingApi.getLearnerActivity();
       setActivities(acts);
     } catch (err: any) {
-      console.error('Failed to load dashboard data:', err);
-      toast.error('Mission control telemetry error: Unable to load records from Supabase.');
+      console.error("Failed to load dashboard data:", err);
+      toast.error(
+        "Mission control telemetry error: Unable to load records from Supabase.",
+      );
     } finally {
       setIsLoading(false);
     }
@@ -188,8 +210,9 @@ export const DashboardPage: React.FC = () => {
               </h1>
 
               <p className="text-sm md:text-base text-[#94A3B8] leading-relaxed mb-6 max-w-2xl">
-                Train, explore, and master the fundamentals of human spaceflight through interactive
-                astronaut training experiences designed for university-level aerospace education.
+                Train, explore, and master the fundamentals of human spaceflight
+                through interactive astronaut training experiences designed for
+                university-level aerospace education.
               </p>
 
               {/* CTAs */}
@@ -225,7 +248,9 @@ export const DashboardPage: React.FC = () => {
         {/* Total Modules */}
         <div className="glass-panel p-5 rounded-xl border border-[#1E2E4A] relative overflow-hidden group hover:border-[#42D9F5]/40 transition-colors">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-mono text-[#94A3B8] uppercase">TRAINING MODULES</span>
+            <span className="text-xs font-mono text-[#94A3B8] uppercase">
+              TRAINING MODULES
+            </span>
             <Layers className="w-4 h-4 text-[#42D9F5]" />
           </div>
           <div className="flex items-baseline gap-2">
@@ -240,12 +265,18 @@ export const DashboardPage: React.FC = () => {
         {/* Lessons Completed (Actual DB Data) */}
         <div className="glass-panel p-5 rounded-xl border border-[#1E2E4A] relative overflow-hidden group hover:border-[#42D9F5]/40 transition-colors">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-mono text-[#94A3B8] uppercase">LESSONS COMPLETED</span>
+            <span className="text-xs font-mono text-[#94A3B8] uppercase">
+              LESSONS COMPLETED
+            </span>
             <CheckCircle2 className="w-4 h-4 text-[#10B981]" />
           </div>
           <div className="flex items-baseline gap-2">
-            <span className="text-3xl font-black text-white">{progress?.completedLessons ?? 0}</span>
-            <span className="text-xs font-mono text-[#94A3B8]">/ {progress?.totalLessons ?? 6}</span>
+            <span className="text-3xl font-black text-white">
+              {progress?.completedLessons ?? 0}
+            </span>
+            <span className="text-xs font-mono text-[#94A3B8]">
+              / {progress?.totalLessons ?? 6}
+            </span>
           </div>
           <div className="mt-2 text-[11px] font-mono text-[#10B981]">
             Actual Database Record
@@ -255,7 +286,9 @@ export const DashboardPage: React.FC = () => {
         {/* Overall Training Progress % */}
         <div className="glass-panel p-5 rounded-xl border border-[#1E2E4A] relative overflow-hidden group hover:border-[#42D9F5]/40 transition-colors">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-mono text-[#94A3B8] uppercase">TOTAL PROGRESS</span>
+            <span className="text-xs font-mono text-[#94A3B8] uppercase">
+              TOTAL PROGRESS
+            </span>
             <Award className="w-4 h-4 text-[#F5B942]" />
           </div>
           <div className="flex items-baseline gap-2">
@@ -274,15 +307,17 @@ export const DashboardPage: React.FC = () => {
         {/* Current Training Level */}
         <div className="glass-panel p-5 rounded-xl border border-[#1E2E4A] relative overflow-hidden group hover:border-[#42D9F5]/40 transition-colors">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-mono text-[#94A3B8] uppercase">TRAINING LEVEL</span>
+            <span className="text-xs font-mono text-[#94A3B8] uppercase">
+              TRAINING LEVEL
+            </span>
             <Shield className="w-4 h-4 text-[#628CFF]" />
           </div>
           <div className="text-sm font-bold text-white truncate mb-1">
-            {progress?.currentTrainingLevel ?? 'Beginner / Foundation'}
+            {progress?.currentTrainingLevel ?? "Beginner / Foundation"}
           </div>
           <div className="text-[11px] font-mono text-[#94A3B8]">
             {progress?.completedLessons === 6
-              ? 'Level 1 Certified'
+              ? "Level 1 Certified"
               : `${6 - (progress?.completedLessons ?? 0)} lessons to Level 1`}
           </div>
         </div>
@@ -309,9 +344,10 @@ export const DashboardPage: React.FC = () => {
             </h2>
 
             <p className="text-sm text-[#94A3B8] leading-relaxed">
-              Explore the history, systems, science, and operations that make human spaceflight
-              possible. Master rocket flight phases, spacesuit life support, microgravity adaptation,
-              and mission control communication protocols.
+              Explore the history, systems, science, and operations that make
+              human spaceflight possible. Master rocket flight phases, spacesuit
+              life support, microgravity adaptation, and mission control
+              communication protocols.
             </p>
 
             {/* Metrics Row */}
@@ -337,7 +373,9 @@ export const DashboardPage: React.FC = () => {
             <div className="w-full bg-[#0B1424] rounded-full h-2.5 overflow-hidden border border-[#1E2E4A] max-w-lg mt-2">
               <div
                 className="bg-gradient-to-r from-[#42D9F5] to-[#628CFF] h-full rounded-full transition-all duration-500 shadow-[0_0_10px_rgba(66,217,245,0.4)]"
-                style={{ width: `${progress?.activeModuleProgressPercent ?? 0}%` }}
+                style={{
+                  width: `${progress?.activeModuleProgressPercent ?? 0}%`,
+                }}
               />
             </div>
           </div>
@@ -348,7 +386,11 @@ export const DashboardPage: React.FC = () => {
               to="/academy/astronaut-fundamentals"
               className="px-6 py-3.5 rounded-xl bg-[#42D9F5] text-[#050914] font-bold text-sm tracking-wide text-center hover:bg-[#38bdf8] shadow-[0_0_20px_rgba(66,217,245,0.3)] transition-all flex items-center justify-center gap-2"
             >
-              <span>{progress?.completedLessons === 0 ? 'Start Module 01' : 'Continue Module'}</span>
+              <span>
+                {progress?.completedLessons === 0
+                  ? "Start Module 01"
+                  : "Continue Module"}
+              </span>
               <ChevronRight className="w-4 h-4" />
             </Link>
 
@@ -389,8 +431,8 @@ export const DashboardPage: React.FC = () => {
               key={mod.number}
               className={`p-5 rounded-xl border transition-all duration-200 flex flex-col justify-between ${
                 mod.isAvailable
-                  ? 'glass-panel border-[#42D9F5]/40 hover:border-[#42D9F5] shadow-[0_0_15px_rgba(66,217,245,0.1)]'
-                  : 'bg-[#0B1424]/60 border-[#1E2E4A]/80 opacity-75'
+                  ? "glass-panel border-[#42D9F5]/40 hover:border-[#42D9F5] shadow-[0_0_15px_rgba(66,217,245,0.1)]"
+                  : "bg-[#0B1424]/60 border-[#1E2E4A]/80 opacity-75"
               }`}
             >
               <div>
@@ -398,15 +440,15 @@ export const DashboardPage: React.FC = () => {
                   <span
                     className={`text-[10px] font-mono px-2 py-0.5 rounded font-bold ${
                       mod.isAvailable
-                        ? 'bg-[#42D9F5]/20 text-[#42D9F5] border border-[#42D9F5]/40'
-                        : 'bg-[#111E32] text-[#64748B] border border-[#1E2E4A]'
+                        ? "bg-[#42D9F5]/20 text-[#42D9F5] border border-[#42D9F5]/40"
+                        : "bg-[#111E32] text-[#64748B] border border-[#1E2E4A]"
                     }`}
                   >
                     MODULE 0{mod.number}
                   </span>
                   <span
                     className={`text-[10px] font-mono font-medium ${
-                      mod.isAvailable ? 'text-[#10B981]' : 'text-[#64748B]'
+                      mod.isAvailable ? "text-[#10B981]" : "text-[#64748B]"
                     }`}
                   >
                     {mod.status}
@@ -455,16 +497,20 @@ export const DashboardPage: React.FC = () => {
               <Clock className="w-4 h-4 text-[#42D9F5]" />
               <span>Recent Training Telemetry</span>
             </h4>
-            <span className="text-[10px] font-mono text-[#94A3B8]">LIVE DATABASE LOG</span>
+            <span className="text-[10px] font-mono text-[#94A3B8]">
+              LIVE DATABASE LOG
+            </span>
           </div>
 
           {activities.length === 0 ? (
             <div className="text-center py-10 px-4 rounded-lg bg-[#0B1424] border border-[#1E2E4A]">
               <Rocket className="w-8 h-8 text-[#64748B] mx-auto mb-2 opacity-50" />
-              <h5 className="text-sm font-semibold text-white mb-1">No Completed Sessions Yet</h5>
+              <h5 className="text-sm font-semibold text-white mb-1">
+                No Completed Sessions Yet
+              </h5>
               <p className="text-xs text-[#94A3B8] max-w-sm mx-auto mb-4">
-                You have not completed any lesson quizzes yet. Begin Lesson 01 to record your first
-                astronaut training telemetry in Supabase.
+                You have not completed any lesson quizzes yet. Begin Lesson 01
+                to record your first astronaut training telemetry in Supabase.
               </p>
               <Link
                 to="/academy/astronaut-fundamentals"
@@ -482,8 +528,12 @@ export const DashboardPage: React.FC = () => {
                   className="p-3 rounded-lg bg-[#0B1424] border border-[#1E2E4A] flex items-start justify-between gap-3"
                 >
                   <div className="space-y-0.5">
-                    <span className="text-xs font-semibold text-white block">{act.title}</span>
-                    <p className="text-[11px] text-[#94A3B8]">{act.description}</p>
+                    <span className="text-xs font-semibold text-white block">
+                      {act.title}
+                    </span>
+                    <p className="text-[11px] text-[#94A3B8]">
+                      {act.description}
+                    </p>
                   </div>
                   <span className="text-[10px] font-mono text-[#42D9F5] shrink-0">
                     {new Date(act.timestamp).toLocaleDateString()}
@@ -505,7 +555,9 @@ export const DashboardPage: React.FC = () => {
               </span>
               <button
                 onClick={() =>
-                  setCurrentFactIndex((prev) => (prev + 1) % DID_YOU_KNOW_FACTS.length)
+                  setCurrentFactIndex(
+                    (prev) => (prev + 1) % DID_YOU_KNOW_FACTS.length,
+                  )
                 }
                 className="text-xs font-mono text-[#94A3B8] hover:text-[#42D9F5] flex items-center gap-1 transition-colors"
                 title="Next Fact"
@@ -515,8 +567,12 @@ export const DashboardPage: React.FC = () => {
               </button>
             </div>
 
-            <h4 className="text-base font-bold text-white mb-2">{currentFact.title}</h4>
-            <p className="text-xs text-[#94A3B8] leading-relaxed mb-4">{currentFact.content}</p>
+            <h4 className="text-base font-bold text-white mb-2">
+              {currentFact.title}
+            </h4>
+            <p className="text-xs text-[#94A3B8] leading-relaxed mb-4">
+              {currentFact.content}
+            </p>
 
             <div className="flex items-center justify-between text-[10px] font-mono text-[#64748B] border-t border-[#1E2E4A] pt-2">
               <span>REFERENCE: {currentFact.source}</span>
@@ -534,19 +590,31 @@ export const DashboardPage: React.FC = () => {
             <ul className="space-y-2 text-xs text-[#94A3B8]">
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="w-3.5 h-3.5 text-[#42D9F5] shrink-0 mt-0.5" />
-                <span>Master historical milestones from Vostok to Apollo, Shuttle, ISS, and Artemis.</span>
+                <span>
+                  Master historical milestones from Vostok to Apollo, Shuttle,
+                  ISS, and Artemis.
+                </span>
               </li>
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="w-3.5 h-3.5 text-[#42D9F5] shrink-0 mt-0.5" />
-                <span>Understand flight crew hierarchy, CRM decision making, and ASCAN training.</span>
+                <span>
+                  Understand flight crew hierarchy, CRM decision making, and
+                  ASCAN training.
+                </span>
               </li>
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="w-3.5 h-3.5 text-[#42D9F5] shrink-0 mt-0.5" />
-                <span>Analyze spacesuit EMU life support, thermal loops, and pressure garments.</span>
+                <span>
+                  Analyze spacesuit EMU life support, thermal loops, and
+                  pressure garments.
+                </span>
               </li>
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="w-3.5 h-3.5 text-[#42D9F5] shrink-0 mt-0.5" />
-                <span>Differentiate orbital free fall from zero gravity and study human adaptation.</span>
+                <span>
+                  Differentiate orbital free fall from zero gravity and study
+                  human adaptation.
+                </span>
               </li>
             </ul>
           </div>
@@ -555,4 +623,3 @@ export const DashboardPage: React.FC = () => {
     </div>
   );
 };
-
