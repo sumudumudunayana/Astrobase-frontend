@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import {
   Users,
   Compass,
@@ -14,17 +14,17 @@ import {
   ShieldAlert,
   Activity,
   Layers,
-} from 'lucide-react';
-import { trainingApi } from '../services/api/trainingApi';
-import type { TrainingModule, LessonSummary } from '../types/training';
-import { CrewCoordination3D } from '../components/three/CrewCoordination3D';
+} from "lucide-react";
+import { trainingApi } from "../services/api/trainingApi";
+import type { TrainingModule, LessonSummary } from "../types/training";
+import { CrewCoordination3D } from "../components/three/CrewCoordination3D";
 
 export const CrmPage: React.FC = () => {
   const [moduleData, setModuleData] = useState<TrainingModule | null>(null);
   const [lessons, setLessons] = useState<LessonSummary[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
-  const moduleId = '80808080-8080-8080-8080-808080808080'; // Module 08 Seeded GUID
+  const moduleId = "80808080-8080-8080-8080-808080808080"; // Module 08 Seeded GUID
 
   const fetchModuleAndLessons = async () => {
     setIsLoading(true);
@@ -36,7 +36,7 @@ export const CrmPage: React.FC = () => {
       setModuleData(mod);
       setLessons(lessonList);
     } catch (err) {
-      console.error('Failed to load Module 08 details:', err);
+      console.error("Failed to load Module 08 details:", err);
     } finally {
       setIsLoading(false);
     }
@@ -47,7 +47,10 @@ export const CrmPage: React.FC = () => {
   }, []);
 
   const completedCount = lessons.filter((l) => l.isCompleted).length;
-  const progressPct = lessons.length > 0 ? Math.round((completedCount / lessons.length) * 100) : 0;
+  const progressPct =
+    lessons.length > 0
+      ? Math.round((completedCount / lessons.length) * 100)
+      : 0;
 
   const lessonIcons = [
     <Users key="1" className="w-4 h-4 text-cyan-400" />,
@@ -95,8 +98,7 @@ export const CrmPage: React.FC = () => {
               Difficulty: Intermediate / Advanced Foundation
             </span>
             <span className="px-3 py-1 rounded-full bg-[#1e293b] text-slate-300 font-mono text-xs flex items-center gap-1.5">
-              <Clock className="w-3.5 h-3.5 text-cyan-400" />
-              7 Hours Est.
+              <Clock className="w-3.5 h-3.5 text-cyan-400" />7 Hours Est.
             </span>
           </div>
 
@@ -105,8 +107,9 @@ export const CrmPage: React.FC = () => {
           </h1>
 
           <p className="text-sm md:text-base text-[#94A3B8] leading-relaxed">
-            Develop world-class astronautic leadership, multi-station team coordination, situational awareness,
-            error prevention, fatigue countermeasures, and interpersonal mediation. Build the human-factor
+            Develop world-class astronautic leadership, multi-station team
+            coordination, situational awareness, error prevention, fatigue
+            countermeasures, and interpersonal mediation. Build the human-factor
             resilience essential for long-duration deep space exploration.
           </p>
 
@@ -226,8 +229,11 @@ export const CrmPage: React.FC = () => {
             Crew Resource Management Training Center
           </h3>
           <p className="text-xs md:text-sm text-slate-300 leading-relaxed">
-            Take command of integrated deep space mission scenarios: Lunar Research Expedition and Mars Deep Space Transit.
-            Coordinate crew tasks, resolve high-stress conflicts, diagnose telemetry anomalies, manage circadian shifts, and review authoritative post-flight debriefs.
+            Take command of integrated deep space mission scenarios: Lunar
+            Research Expedition and Mars Deep Space Transit. Coordinate crew
+            tasks, resolve high-stress conflicts, diagnose telemetry anomalies,
+            manage circadian shifts, and review authoritative post-flight
+            debriefs.
           </p>
         </div>
 
