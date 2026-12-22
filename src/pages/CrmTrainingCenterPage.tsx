@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import {
   Users,
   Compass,
@@ -21,8 +21,8 @@ import {
   FileText,
   HelpCircle,
   Radio,
-} from 'lucide-react';
-import { crmApi } from '../services/api/crmApi';
+} from "lucide-react";
+import { crmApi } from "../services/api/crmApi";
 import type {
   CrmTrainingCenterState,
   CrmCrewMember,
@@ -32,20 +32,29 @@ import type {
   CrmSituationalTelemetry,
   CrmMissionDebrief,
   ExecuteCrmActionRequest,
-} from '../types/training';
-import { CrewAssignments3D } from '../components/three/CrewAssignments3D';
-import { CrewCoordination3D } from '../components/three/CrewCoordination3D';
-import { LeadershipPressure3D } from '../components/three/LeadershipPressure3D';
-import { SituationalAwareness3D } from '../components/three/SituationalAwareness3D';
-import { CrewFatigue3D } from '../components/three/CrewFatigue3D';
-import { ConflictResolution3D } from '../components/three/ConflictResolution3D';
-import { MissionDebriefing3D } from '../components/three/MissionDebriefing3D';
+} from "../types/training";
+import { CrewAssignments3D } from "../components/three/CrewAssignments3D";
+import { CrewCoordination3D } from "../components/three/CrewCoordination3D";
+import { LeadershipPressure3D } from "../components/three/LeadershipPressure3D";
+import { SituationalAwareness3D } from "../components/three/SituationalAwareness3D";
+import { CrewFatigue3D } from "../components/three/CrewFatigue3D";
+import { ConflictResolution3D } from "../components/three/ConflictResolution3D";
+import { MissionDebriefing3D } from "../components/three/MissionDebriefing3D";
 
-type StationTab = 'CREW' | 'COORDINATION' | 'LEADERSHIP' | 'AWARENESS' | 'WELLNESS' | 'CONFLICT' | 'DEBRIEF';
+type StationTab =
+  | "CREW"
+  | "COORDINATION"
+  | "LEADERSHIP"
+  | "AWARENESS"
+  | "WELLNESS"
+  | "CONFLICT"
+  | "DEBRIEF";
 
 export const CrmTrainingCenterPage: React.FC = () => {
-  const [activeScenario, setActiveScenario] = useState<string>('LUNAR_EXPEDITION_CRM');
-  const [activeTab, setActiveTab] = useState<StationTab>('CREW');
+  const [activeScenario, setActiveScenario] = useState<string>(
+    "LUNAR_EXPEDITION_CRM",
+  );
+  const [activeTab, setActiveTab] = useState<StationTab>("CREW");
   const [state, setState] = useState<CrmTrainingCenterState | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [actionFeedback, setActionFeedback] = useState<string | null>(null);
@@ -63,7 +72,7 @@ export const CrmTrainingCenterPage: React.FC = () => {
         setSelectedCrewId(data.crewRoster[0].crewId);
       }
     } catch (err) {
-      console.error('Failed to load CRM state:', err);
+      console.error("Failed to load CRM state:", err);
     } finally {
       setIsLoading(false);
     }
@@ -78,7 +87,7 @@ export const CrmTrainingCenterPage: React.FC = () => {
     actionType: string,
     targetId?: string,
     parameterValue?: string,
-    rationale?: string
+    rationale?: string,
   ) => {
     if (!state) return;
     setIsExecuting(true);
@@ -89,7 +98,7 @@ export const CrmTrainingCenterPage: React.FC = () => {
         actionType,
         targetId,
         parameterValue,
-        decisionRationale: rationale || 'Standard CRM Protocol Execution',
+        decisionRationale: rationale || "Standard CRM Protocol Execution",
       };
       const res = await crmApi.executeAction(req);
       setActionFeedback(res.feedbackMessage);
@@ -105,14 +114,18 @@ export const CrmTrainingCenterPage: React.FC = () => {
         };
       });
     } catch (err) {
-      console.error('Failed to execute action:', err);
-      setActionFeedback('Action failed to execute. Telemetry connection error.');
+      console.error("Failed to execute action:", err);
+      setActionFeedback(
+        "Action failed to execute. Telemetry connection error.",
+      );
     } finally {
       setIsExecuting(false);
     }
   };
 
-  const selectedCrew = state?.crewRoster.find((c) => c.crewId === selectedCrewId) || state?.crewRoster[0];
+  const selectedCrew =
+    state?.crewRoster.find((c) => c.crewId === selectedCrewId) ||
+    state?.crewRoster[0];
 
   return (
     <div className="min-h-screen bg-[#050914] text-white p-4 md:p-8 space-y-6 select-none">
@@ -124,7 +137,10 @@ export const CrmTrainingCenterPage: React.FC = () => {
               Academy
             </Link>
             <span>/</span>
-            <Link to="/academy/crm" className="hover:text-white transition-colors">
+            <Link
+              to="/academy/crm"
+              className="hover:text-white transition-colors"
+            >
               Module 08: CRM
             </Link>
             <span>/</span>
@@ -138,21 +154,21 @@ export const CrmTrainingCenterPage: React.FC = () => {
         {/* Scenario Switcher Controls */}
         <div className="flex items-center gap-2 bg-[#09172a] p-1.5 rounded-xl border border-slate-800">
           <button
-            onClick={() => setActiveScenario('LUNAR_EXPEDITION_CRM')}
+            onClick={() => setActiveScenario("LUNAR_EXPEDITION_CRM")}
             className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all ${
-              activeScenario === 'LUNAR_EXPEDITION_CRM'
-                ? 'bg-cyan-600 text-white shadow-md shadow-cyan-900/40'
-                : 'text-slate-400 hover:text-white'
+              activeScenario === "LUNAR_EXPEDITION_CRM"
+                ? "bg-cyan-600 text-white shadow-md shadow-cyan-900/40"
+                : "text-slate-400 hover:text-white"
             }`}
           >
             🌙 Lunar Expedition (Artemis Base)
           </button>
           <button
-            onClick={() => setActiveScenario('MARS_TRANSIT_CRM')}
+            onClick={() => setActiveScenario("MARS_TRANSIT_CRM")}
             className={`px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all ${
-              activeScenario === 'MARS_TRANSIT_CRM'
-                ? 'bg-amber-600 text-white shadow-md shadow-amber-900/40'
-                : 'text-slate-400 hover:text-white'
+              activeScenario === "MARS_TRANSIT_CRM"
+                ? "bg-amber-600 text-white shadow-md shadow-amber-900/40"
+                : "text-slate-400 hover:text-white"
             }`}
           >
             🔴 Mars Transit (Deep Space)
@@ -180,32 +196,53 @@ export const CrmTrainingCenterPage: React.FC = () => {
       {state && (
         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3">
           <div className="bg-[#09172a] p-3 rounded-xl border border-slate-800">
-            <span className="text-[10px] font-mono text-slate-400 block uppercase">Mission Profile</span>
-            <span className="text-xs font-mono font-bold text-cyan-400">{state.missionTitle}</span>
+            <span className="text-[10px] font-mono text-slate-400 block uppercase">
+              Mission Profile
+            </span>
+            <span className="text-xs font-mono font-bold text-cyan-400">
+              {state.missionTitle}
+            </span>
           </div>
           <div className="bg-[#09172a] p-3 rounded-xl border border-slate-800">
-            <span className="text-[10px] font-mono text-slate-400 block uppercase">Target Body</span>
-            <span className="text-xs font-mono font-bold text-white">{state.targetBody}</span>
+            <span className="text-[10px] font-mono text-slate-400 block uppercase">
+              Target Body
+            </span>
+            <span className="text-xs font-mono font-bold text-white">
+              {state.targetBody}
+            </span>
           </div>
           <div className="bg-[#09172a] p-3 rounded-xl border border-slate-800">
-            <span className="text-[10px] font-mono text-slate-400 block uppercase">Mission Elapsed Time</span>
-            <span className="text-xs font-mono font-bold text-amber-400">{state.missionElapsedTimeHours} MET Hours</span>
+            <span className="text-[10px] font-mono text-slate-400 block uppercase">
+              Mission Elapsed Time
+            </span>
+            <span className="text-xs font-mono font-bold text-amber-400">
+              {state.missionElapsedTimeHours} MET Hours
+            </span>
           </div>
           <div className="bg-[#09172a] p-3 rounded-xl border border-slate-800">
-            <span className="text-[10px] font-mono text-slate-400 block uppercase">Crew Complement</span>
-            <span className="text-xs font-mono font-bold text-emerald-400">{state.crewRoster.length} Astronauts</span>
+            <span className="text-[10px] font-mono text-slate-400 block uppercase">
+              Crew Complement
+            </span>
+            <span className="text-xs font-mono font-bold text-emerald-400">
+              {state.crewRoster.length} Astronauts
+            </span>
           </div>
           <div className="bg-[#09172a] p-3 rounded-xl border border-slate-800">
-            <span className="text-[10px] font-mono text-slate-400 block uppercase">Active Tasks</span>
+            <span className="text-[10px] font-mono text-slate-400 block uppercase">
+              Active Tasks
+            </span>
             <span className="text-xs font-mono font-bold text-cyan-300">
-              {state.activeTasks.filter((t) => t.status !== 'COMPLETED').length} Pending
+              {state.activeTasks.filter((t) => t.status !== "COMPLETED").length}{" "}
+              Pending
             </span>
           </div>
           <div className="bg-[#09172a] p-3 rounded-xl border border-slate-800 flex items-center justify-between">
             <div>
-              <span className="text-[10px] font-mono text-slate-400 block uppercase">3D Lab Visualizer</span>
+              <span className="text-[10px] font-mono text-slate-400 block uppercase">
+                3D Lab Visualizer
+              </span>
               <span className="text-xs font-mono font-bold text-purple-400">
-                {show3dSim ? 'EXPANDED' : 'COLLAPSED'}
+                {show3dSim ? "EXPANDED" : "COLLAPSED"}
               </span>
             </div>
             <button
@@ -232,17 +269,17 @@ export const CrmTrainingCenterPage: React.FC = () => {
               Close Visualizer
             </button>
           </div>
-          {activeTab === 'CREW' ? (
+          {activeTab === "CREW" ? (
             <CrewAssignments3D />
-          ) : activeTab === 'COORDINATION' ? (
+          ) : activeTab === "COORDINATION" ? (
             <CrewCoordination3D />
-          ) : activeTab === 'LEADERSHIP' ? (
+          ) : activeTab === "LEADERSHIP" ? (
             <LeadershipPressure3D />
-          ) : activeTab === 'AWARENESS' ? (
+          ) : activeTab === "AWARENESS" ? (
             <SituationalAwareness3D />
-          ) : activeTab === 'WELLNESS' ? (
+          ) : activeTab === "WELLNESS" ? (
             <CrewFatigue3D />
-          ) : activeTab === 'CONFLICT' ? (
+          ) : activeTab === "CONFLICT" ? (
             <ConflictResolution3D />
           ) : (
             <MissionDebriefing3D />
@@ -253,11 +290,11 @@ export const CrmTrainingCenterPage: React.FC = () => {
       {/* 7 Station Navigation Tabs */}
       <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-slate-800 scrollbar-none">
         <button
-          onClick={() => setActiveTab('CREW')}
+          onClick={() => setActiveTab("CREW")}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-mono text-xs whitespace-nowrap transition-all ${
-            activeTab === 'CREW'
-              ? 'bg-cyan-600 text-white font-bold shadow-lg shadow-cyan-900/30'
-              : 'bg-[#09172a] text-slate-400 hover:text-white'
+            activeTab === "CREW"
+              ? "bg-cyan-600 text-white font-bold shadow-lg shadow-cyan-900/30"
+              : "bg-[#09172a] text-slate-400 hover:text-white"
           }`}
         >
           <Users className="w-4 h-4" />
@@ -265,11 +302,11 @@ export const CrmTrainingCenterPage: React.FC = () => {
         </button>
 
         <button
-          onClick={() => setActiveTab('COORDINATION')}
+          onClick={() => setActiveTab("COORDINATION")}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-mono text-xs whitespace-nowrap transition-all ${
-            activeTab === 'COORDINATION'
-              ? 'bg-cyan-600 text-white font-bold shadow-lg shadow-cyan-900/30'
-              : 'bg-[#09172a] text-slate-400 hover:text-white'
+            activeTab === "COORDINATION"
+              ? "bg-cyan-600 text-white font-bold shadow-lg shadow-cyan-900/30"
+              : "bg-[#09172a] text-slate-400 hover:text-white"
           }`}
         >
           <Compass className="w-4 h-4" />
@@ -277,11 +314,11 @@ export const CrmTrainingCenterPage: React.FC = () => {
         </button>
 
         <button
-          onClick={() => setActiveTab('LEADERSHIP')}
+          onClick={() => setActiveTab("LEADERSHIP")}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-mono text-xs whitespace-nowrap transition-all ${
-            activeTab === 'LEADERSHIP'
-              ? 'bg-cyan-600 text-white font-bold shadow-lg shadow-cyan-900/30'
-              : 'bg-[#09172a] text-slate-400 hover:text-white'
+            activeTab === "LEADERSHIP"
+              ? "bg-cyan-600 text-white font-bold shadow-lg shadow-cyan-900/30"
+              : "bg-[#09172a] text-slate-400 hover:text-white"
           }`}
         >
           <Zap className="w-4 h-4" />
@@ -289,11 +326,11 @@ export const CrmTrainingCenterPage: React.FC = () => {
         </button>
 
         <button
-          onClick={() => setActiveTab('AWARENESS')}
+          onClick={() => setActiveTab("AWARENESS")}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-mono text-xs whitespace-nowrap transition-all ${
-            activeTab === 'AWARENESS'
-              ? 'bg-cyan-600 text-white font-bold shadow-lg shadow-cyan-900/30'
-              : 'bg-[#09172a] text-slate-400 hover:text-white'
+            activeTab === "AWARENESS"
+              ? "bg-cyan-600 text-white font-bold shadow-lg shadow-cyan-900/30"
+              : "bg-[#09172a] text-slate-400 hover:text-white"
           }`}
         >
           <Radar className="w-4 h-4" />
@@ -301,11 +338,11 @@ export const CrmTrainingCenterPage: React.FC = () => {
         </button>
 
         <button
-          onClick={() => setActiveTab('WELLNESS')}
+          onClick={() => setActiveTab("WELLNESS")}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-mono text-xs whitespace-nowrap transition-all ${
-            activeTab === 'WELLNESS'
-              ? 'bg-cyan-600 text-white font-bold shadow-lg shadow-cyan-900/30'
-              : 'bg-[#09172a] text-slate-400 hover:text-white'
+            activeTab === "WELLNESS"
+              ? "bg-cyan-600 text-white font-bold shadow-lg shadow-cyan-900/30"
+              : "bg-[#09172a] text-slate-400 hover:text-white"
           }`}
         >
           <HeartPulse className="w-4 h-4" />
@@ -313,11 +350,11 @@ export const CrmTrainingCenterPage: React.FC = () => {
         </button>
 
         <button
-          onClick={() => setActiveTab('CONFLICT')}
+          onClick={() => setActiveTab("CONFLICT")}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-mono text-xs whitespace-nowrap transition-all ${
-            activeTab === 'CONFLICT'
-              ? 'bg-cyan-600 text-white font-bold shadow-lg shadow-cyan-900/30'
-              : 'bg-[#09172a] text-slate-400 hover:text-white'
+            activeTab === "CONFLICT"
+              ? "bg-cyan-600 text-white font-bold shadow-lg shadow-cyan-900/30"
+              : "bg-[#09172a] text-slate-400 hover:text-white"
           }`}
         >
           <MessageSquare className="w-4 h-4" />
@@ -325,11 +362,11 @@ export const CrmTrainingCenterPage: React.FC = () => {
         </button>
 
         <button
-          onClick={() => setActiveTab('DEBRIEF')}
+          onClick={() => setActiveTab("DEBRIEF")}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-mono text-xs whitespace-nowrap transition-all ${
-            activeTab === 'DEBRIEF'
-              ? 'bg-cyan-600 text-white font-bold shadow-lg shadow-cyan-900/30'
-              : 'bg-[#09172a] text-slate-400 hover:text-white'
+            activeTab === "DEBRIEF"
+              ? "bg-cyan-600 text-white font-bold shadow-lg shadow-cyan-900/30"
+              : "bg-[#09172a] text-slate-400 hover:text-white"
           }`}
         >
           <Award className="w-4 h-4" />
@@ -350,7 +387,7 @@ export const CrmTrainingCenterPage: React.FC = () => {
       ) : (
         <div>
           {/* TAB 1: CREW MANAGEMENT */}
-          {activeTab === 'CREW' && (
+          {activeTab === "CREW" && (
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               {/* Crew Roster List */}
               <div className="lg:col-span-1 space-y-3">
@@ -364,25 +401,30 @@ export const CrmTrainingCenterPage: React.FC = () => {
                       onClick={() => setSelectedCrewId(crew.crewId)}
                       className={`w-full text-left p-3.5 rounded-xl border transition-all ${
                         selectedCrew?.crewId === crew.crewId
-                          ? 'bg-[#0d223f] border-cyan-500 shadow-md shadow-cyan-950/50'
-                          : 'bg-[#09172a] border-slate-800 hover:border-slate-700'
+                          ? "bg-[#0d223f] border-cyan-500 shadow-md shadow-cyan-950/50"
+                          : "bg-[#09172a] border-slate-800 hover:border-slate-700"
                       }`}
                     >
                       <div className="flex items-center justify-between">
-                        <span className="font-bold text-white text-sm">{crew.name}</span>
+                        <span className="font-bold text-white text-sm">
+                          {crew.name}
+                        </span>
                         <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-950 border border-cyan-800 text-cyan-300">
                           {crew.role}
                         </span>
                       </div>
                       <div className="flex items-center justify-between text-xs text-slate-400 mt-2 font-mono">
-                        <span>Workload: {crew.workloadHoursToday}h / {crew.maxWorkloadHours}h</span>
+                        <span>
+                          Workload: {crew.workloadHoursToday}h /{" "}
+                          {crew.maxWorkloadHours}h
+                        </span>
                         <span
                           className={`font-bold ${
                             crew.fatigueScore > 50
-                              ? 'text-red-400'
+                              ? "text-red-400"
                               : crew.fatigueScore > 30
-                              ? 'text-amber-400'
-                              : 'text-emerald-400'
+                                ? "text-amber-400"
+                                : "text-emerald-400"
                           }`}
                         >
                           Fatigue: {crew.fatigueScore}%
@@ -399,20 +441,27 @@ export const CrmTrainingCenterPage: React.FC = () => {
                   <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-800">
                     <div>
                       <div className="flex items-center gap-2">
-                        <h2 className="text-xl font-bold font-mono text-white">{selectedCrew.name}</h2>
+                        <h2 className="text-xl font-bold font-mono text-white">
+                          {selectedCrew.name}
+                        </h2>
                         <span className="px-2 py-0.5 rounded text-xs font-mono bg-cyan-950 border border-cyan-800 text-cyan-400">
                           {selectedCrew.callSign}
                         </span>
                       </div>
                       <p className="text-xs text-slate-400 font-mono mt-0.5">
-                        Role: {selectedCrew.role} // Spec: {selectedCrew.specialization}
+                        Role: {selectedCrew.role} // Spec:{" "}
+                        {selectedCrew.specialization}
                       </p>
                     </div>
 
                     <div className="flex items-center gap-2">
                       <button
                         onClick={() =>
-                          handleExecuteAction('ADJUST_REST_SCHEDULE', selectedCrew.crewId, 'REST_BREAK')
+                          handleExecuteAction(
+                            "ADJUST_REST_SCHEDULE",
+                            selectedCrew.crewId,
+                            "REST_BREAK",
+                          )
                         }
                         disabled={isExecuting}
                         className="px-3 py-1.5 rounded-lg bg-emerald-600/30 hover:bg-emerald-600/50 border border-emerald-500 text-emerald-300 font-mono text-xs font-bold transition-all"
@@ -427,29 +476,35 @@ export const CrmTrainingCenterPage: React.FC = () => {
                     <div className="p-4 rounded-xl bg-[#0b1b33] border border-slate-800 space-y-1">
                       <div className="flex justify-between text-xs font-mono text-slate-400">
                         <span>Fatigue Score</span>
-                        <span className="font-bold text-white">{selectedCrew.fatigueScore}/100</span>
+                        <span className="font-bold text-white">
+                          {selectedCrew.fatigueScore}/100
+                        </span>
                       </div>
                       <div className="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
                         <div
                           className={`h-full ${
                             selectedCrew.fatigueScore > 50
-                              ? 'bg-red-500'
+                              ? "bg-red-500"
                               : selectedCrew.fatigueScore > 30
-                              ? 'bg-amber-500'
-                              : 'bg-emerald-500'
+                                ? "bg-amber-500"
+                                : "bg-emerald-500"
                           }`}
                           style={{ width: `${selectedCrew.fatigueScore}%` }}
                         />
                       </div>
                       <span className="text-[10px] text-slate-500 font-mono">
-                        {selectedCrew.fatigueScore > 50 ? 'Requires Circadian Reset' : 'Within Flight Limit'}
+                        {selectedCrew.fatigueScore > 50
+                          ? "Requires Circadian Reset"
+                          : "Within Flight Limit"}
                       </span>
                     </div>
 
                     <div className="p-4 rounded-xl bg-[#0b1b33] border border-slate-800 space-y-1">
                       <div className="flex justify-between text-xs font-mono text-slate-400">
                         <span>Stress Level</span>
-                        <span className="font-bold text-white">{selectedCrew.stressLevel}/100</span>
+                        <span className="font-bold text-white">
+                          {selectedCrew.stressLevel}/100
+                        </span>
                       </div>
                       <div className="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
                         <div
@@ -465,7 +520,9 @@ export const CrmTrainingCenterPage: React.FC = () => {
                     <div className="p-4 rounded-xl bg-[#0b1b33] border border-slate-800 space-y-1">
                       <div className="flex justify-between text-xs font-mono text-slate-400">
                         <span>Morale Index</span>
-                        <span className="font-bold text-white">{selectedCrew.moraleScore}/100</span>
+                        <span className="font-bold text-white">
+                          {selectedCrew.moraleScore}/100
+                        </span>
                       </div>
                       <div className="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
                         <div
@@ -502,7 +559,7 @@ export const CrmTrainingCenterPage: React.FC = () => {
           )}
 
           {/* TAB 2: TEAM COORDINATION & TASKS */}
-          {activeTab === 'COORDINATION' && (
+          {activeTab === "COORDINATION" && (
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div>
@@ -510,14 +567,17 @@ export const CrmTrainingCenterPage: React.FC = () => {
                     Flight Task Board & Multi-Station Handover
                   </h3>
                   <p className="text-xs text-slate-400 font-mono mt-0.5">
-                    Tasks marked with Cross-Check require two-person verification before execution.
+                    Tasks marked with Cross-Check require two-person
+                    verification before execution.
                   </p>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {state.activeTasks.map((task) => {
-                  const assignedAstronaut = state.crewRoster.find((c) => c.crewId === task.assignedCrewId);
+                  const assignedAstronaut = state.crewRoster.find(
+                    (c) => c.crewId === task.assignedCrewId,
+                  );
                   return (
                     <div
                       key={task.taskId}
@@ -527,46 +587,73 @@ export const CrmTrainingCenterPage: React.FC = () => {
                         <div className="flex items-center justify-between">
                           <span
                             className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold ${
-                              task.priority === 'CRITICAL'
-                                ? 'bg-red-950 text-red-400 border border-red-700'
-                                : 'bg-cyan-950 text-cyan-400 border border-cyan-800'
+                              task.priority === "CRITICAL"
+                                ? "bg-red-950 text-red-400 border border-red-700"
+                                : "bg-cyan-950 text-cyan-400 border border-cyan-800"
                             }`}
                           >
                             {task.priority} // {task.phase}
                           </span>
-                          <span className="text-xs font-mono text-slate-400">{task.estimatedMinutes} Mins</span>
+                          <span className="text-xs font-mono text-slate-400">
+                            {task.estimatedMinutes} Mins
+                          </span>
                         </div>
 
-                        <h4 className="text-base font-bold text-white">{task.title}</h4>
-                        <p className="text-xs text-slate-300 leading-relaxed">{task.description}</p>
+                        <h4 className="text-base font-bold text-white">
+                          {task.title}
+                        </h4>
+                        <p className="text-xs text-slate-300 leading-relaxed">
+                          {task.description}
+                        </p>
                       </div>
 
                       <div className="pt-3 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2">
                         <div className="text-xs font-mono text-slate-400">
-                          Assigned: <span className="text-cyan-300 font-bold">{assignedAstronaut?.name || 'Unassigned'}</span>
+                          Assigned:{" "}
+                          <span className="text-cyan-300 font-bold">
+                            {assignedAstronaut?.name || "Unassigned"}
+                          </span>
                         </div>
 
                         <div className="flex items-center gap-2">
                           {task.requiresCrossCheck && (
                             <button
-                              onClick={() => handleExecuteAction('VERIFY_CROSSCHECK', task.taskId)}
+                              onClick={() =>
+                                handleExecuteAction(
+                                  "VERIFY_CROSSCHECK",
+                                  task.taskId,
+                                )
+                              }
                               disabled={task.crossCheckCompleted || isExecuting}
                               className={`px-2.5 py-1 rounded text-xs font-mono font-bold flex items-center gap-1.5 transition-all ${
                                 task.crossCheckCompleted
-                                  ? 'bg-emerald-950 text-emerald-400 border border-emerald-700'
-                                  : 'bg-amber-950/70 text-amber-300 border border-amber-600 hover:bg-amber-900/50'
+                                  ? "bg-emerald-950 text-emerald-400 border border-emerald-700"
+                                  : "bg-amber-950/70 text-amber-300 border border-amber-600 hover:bg-amber-900/50"
                               }`}
                             >
                               <ShieldCheck className="w-3.5 h-3.5" />
-                              <span>{task.crossCheckCompleted ? 'Cross-Checked' : 'Perform Cross-Check'}</span>
+                              <span>
+                                {task.crossCheckCompleted
+                                  ? "Cross-Checked"
+                                  : "Perform Cross-Check"}
+                              </span>
                             </button>
                           )}
 
                           {state.crewRoster.map((crew) => (
                             <button
                               key={crew.crewId}
-                              onClick={() => handleExecuteAction('ASSIGN_TASK', task.taskId, crew.crewId)}
-                              disabled={task.assignedCrewId === crew.crewId || isExecuting}
+                              onClick={() =>
+                                handleExecuteAction(
+                                  "ASSIGN_TASK",
+                                  task.taskId,
+                                  crew.crewId,
+                                )
+                              }
+                              disabled={
+                                task.assignedCrewId === crew.crewId ||
+                                isExecuting
+                              }
                               className="px-2 py-1 rounded text-[11px] font-mono bg-[#0c1a30] hover:bg-cyan-900 border border-slate-700 text-slate-300 disabled:opacity-40"
                               title={`Assign to ${crew.name}`}
                             >
@@ -583,10 +670,13 @@ export const CrmTrainingCenterPage: React.FC = () => {
           )}
 
           {/* TAB 3: LEADERSHIP CONSOLE */}
-          {activeTab === 'LEADERSHIP' && (
+          {activeTab === "LEADERSHIP" && (
             <div className="space-y-6">
               {state.activeLeadershipEvents.map((evt) => (
-                <div key={evt.scenarioId} className="bg-[#09172a] border border-cyan-800/40 rounded-2xl p-6 space-y-4">
+                <div
+                  key={evt.scenarioId}
+                  className="bg-[#09172a] border border-cyan-800/40 rounded-2xl p-6 space-y-4"
+                >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <span className="px-2.5 py-1 rounded bg-red-950 border border-red-700 text-red-400 font-mono text-xs font-bold uppercase">
@@ -598,11 +688,16 @@ export const CrmTrainingCenterPage: React.FC = () => {
                     </div>
                   </div>
 
-                  <h3 className="text-lg font-bold font-mono text-white">{evt.title}</h3>
-                  <p className="text-sm text-slate-300 leading-relaxed">{evt.situationContext}</p>
+                  <h3 className="text-lg font-bold font-mono text-white">
+                    {evt.title}
+                  </h3>
+                  <p className="text-sm text-slate-300 leading-relaxed">
+                    {evt.situationContext}
+                  </p>
 
                   <div className="p-3 rounded-xl bg-[#0c1a30] border border-slate-800 text-xs font-mono text-cyan-300">
-                    <strong>Flight Director Note:</strong> {evt.commanderGuidanceNote}
+                    <strong>Flight Director Note:</strong>{" "}
+                    {evt.commanderGuidanceNote}
                   </div>
 
                   <div className="pt-2 space-y-2">
@@ -617,27 +712,39 @@ export const CrmTrainingCenterPage: React.FC = () => {
                         >
                           <div>
                             <div className="flex items-center justify-between">
-                              <h4 className="font-bold text-white text-sm">{opt.title}</h4>
+                              <h4 className="font-bold text-white text-sm">
+                                {opt.title}
+                              </h4>
                               <span
                                 className={`text-[10px] font-mono px-2 py-0.5 rounded ${
-                                  opt.riskLevel === 'LOW'
-                                    ? 'bg-emerald-950 text-emerald-300'
-                                    : opt.riskLevel === 'MODERATE'
-                                    ? 'bg-amber-950 text-amber-300'
-                                    : 'bg-red-950 text-red-300'
+                                  opt.riskLevel === "LOW"
+                                    ? "bg-emerald-950 text-emerald-300"
+                                    : opt.riskLevel === "MODERATE"
+                                      ? "bg-amber-950 text-amber-300"
+                                      : "bg-red-950 text-red-300"
                                 }`}
                               >
                                 {opt.riskLevel} Risk
                               </span>
                             </div>
-                            <p className="text-xs text-slate-300 mt-1 leading-relaxed">{opt.description}</p>
+                            <p className="text-xs text-slate-300 mt-1 leading-relaxed">
+                              {opt.description}
+                            </p>
                             <p className="text-[11px] text-cyan-300 mt-2 font-mono">
-                              <strong>Expected Outcome:</strong> {opt.consequenceOutcome}
+                              <strong>Expected Outcome:</strong>{" "}
+                              {opt.consequenceOutcome}
                             </p>
                           </div>
 
                           <button
-                            onClick={() => handleExecuteAction('MAKE_DECISION', opt.optionId, evt.scenarioId, opt.operationalRationale)}
+                            onClick={() =>
+                              handleExecuteAction(
+                                "MAKE_DECISION",
+                                opt.optionId,
+                                evt.scenarioId,
+                                opt.operationalRationale,
+                              )
+                            }
                             disabled={isExecuting}
                             className="mt-3 w-full py-2 px-3 rounded-lg bg-cyan-600 hover:bg-cyan-500 disabled:opacity-40 text-white font-mono text-xs font-bold transition-all flex items-center justify-center gap-2"
                           >
@@ -654,7 +761,7 @@ export const CrmTrainingCenterPage: React.FC = () => {
           )}
 
           {/* TAB 4: SITUATIONAL AWARENESS CENTER */}
-          {activeTab === 'AWARENESS' && (
+          {activeTab === "AWARENESS" && (
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div>
@@ -662,47 +769,62 @@ export const CrmTrainingCenterPage: React.FC = () => {
                     Spacecraft Subsystems & Environmental Telemetry
                   </h3>
                   <p className="text-xs text-slate-400 font-mono mt-0.5">
-                    Continuous cross-monitoring for sensor drift, rate-of-change spikes, and alert thresholds.
+                    Continuous cross-monitoring for sensor drift, rate-of-change
+                    spikes, and alert thresholds.
                   </p>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {state.situationalTelemetry.map((item, idx) => {
-                  const isWarning = item.severity === 'WARNING';
-                  const isCaution = item.severity === 'CAUTION';
+                  const isWarning = item.severity === "WARNING";
+                  const isCaution = item.severity === "CAUTION";
                   return (
                     <div
                       key={idx}
                       className={`p-4 rounded-xl border transition-all ${
                         isWarning
-                          ? 'bg-red-950/40 border-red-600'
+                          ? "bg-red-950/40 border-red-600"
                           : isCaution
-                          ? 'bg-amber-950/40 border-amber-600'
-                          : 'bg-[#09172a] border-slate-800'
+                            ? "bg-amber-950/40 border-amber-600"
+                            : "bg-[#09172a] border-slate-800"
                       }`}
                     >
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-mono text-slate-400">{item.subsystemName}</span>
+                        <span className="text-[10px] font-mono text-slate-400">
+                          {item.subsystemName}
+                        </span>
                         <span
                           className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded ${
-                            isWarning ? 'bg-red-900 text-red-200' : isCaution ? 'bg-amber-900 text-amber-200' : 'bg-emerald-950 text-emerald-300'
+                            isWarning
+                              ? "bg-red-900 text-red-200"
+                              : isCaution
+                                ? "bg-amber-900 text-amber-200"
+                                : "bg-emerald-950 text-emerald-300"
                           }`}
                         >
                           {item.severity}
                         </span>
                       </div>
-                      <h4 className="text-sm font-bold text-white mt-1">{item.parameterName}</h4>
+                      <h4 className="text-sm font-bold text-white mt-1">
+                        {item.parameterName}
+                      </h4>
 
                       <div className="mt-3 flex items-baseline justify-between">
                         <span className="text-2xl font-bold font-mono text-white">
-                          {item.value} <span className="text-xs font-normal text-slate-400">{item.unit}</span>
+                          {item.value}{" "}
+                          <span className="text-xs font-normal text-slate-400">
+                            {item.unit}
+                          </span>
                         </span>
-                        <span className="text-xs font-mono text-cyan-400">{item.trend}</span>
+                        <span className="text-xs font-mono text-cyan-400">
+                          {item.trend}
+                        </span>
                       </div>
 
                       <div className="mt-2 text-[10px] font-mono text-slate-500">
-                        Nominal Envelope: {item.normalMin} - {item.normalMax} {item.unit}
+                        Nominal Envelope: {item.normalMin} - {item.normalMax}{" "}
+                        {item.unit}
                       </div>
                     </div>
                   );
@@ -719,12 +841,21 @@ export const CrmTrainingCenterPage: React.FC = () => {
                 </div>
                 <div className="space-y-2 max-h-48 overflow-y-auto">
                   {state.communicationFeed.map((log) => (
-                    <div key={log.logId} className="p-2.5 rounded bg-[#0b192e] text-xs font-mono flex items-start gap-3">
-                      <span className="text-cyan-400 font-bold whitespace-nowrap">MET +{log.timestampMetHours}h</span>
-                      <span className="text-amber-400 font-semibold whitespace-nowrap">[{log.senderRole} → {log.recipientRole}]:</span>
+                    <div
+                      key={log.logId}
+                      className="p-2.5 rounded bg-[#0b192e] text-xs font-mono flex items-start gap-3"
+                    >
+                      <span className="text-cyan-400 font-bold whitespace-nowrap">
+                        MET +{log.timestampMetHours}h
+                      </span>
+                      <span className="text-amber-400 font-semibold whitespace-nowrap">
+                        [{log.senderRole} → {log.recipientRole}]:
+                      </span>
                       <span className="text-slate-200">{log.messageText}</span>
                       {log.readBackConfirmed && (
-                        <span className="text-emerald-400 ml-auto whitespace-nowrap">✓ Readback Verified</span>
+                        <span className="text-emerald-400 ml-auto whitespace-nowrap">
+                          ✓ Readback Verified
+                        </span>
                       )}
                     </div>
                   ))}
@@ -734,40 +865,58 @@ export const CrmTrainingCenterPage: React.FC = () => {
           )}
 
           {/* TAB 5: WELLNESS & FATIGUE */}
-          {activeTab === 'WELLNESS' && (
+          {activeTab === "WELLNESS" && (
             <div className="space-y-6">
               <div className="bg-[#09172a] border border-slate-800 rounded-2xl p-6 space-y-4">
                 <div className="flex items-center justify-between">
                   <h3 className="text-base font-mono font-bold text-white uppercase">
                     Circadian Rhythm & Flight Rule Rest Periods
                   </h3>
-                  <span className="text-xs font-mono text-cyan-400">NASA STD-3001 Compliance</span>
+                  <span className="text-xs font-mono text-cyan-400">
+                    NASA STD-3001 Compliance
+                  </span>
                 </div>
                 <p className="text-xs text-slate-300 leading-relaxed">
-                  In long-duration spaceflight, circadian desynchrony and chronic sleep restriction directly degrade
-                  psychomotor vigilance, leading to missed alarms and computational errors. Astronauts are scheduled
-                  for 8.5 hours of continuous sleep per flight day.
+                  In long-duration spaceflight, circadian desynchrony and
+                  chronic sleep restriction directly degrade psychomotor
+                  vigilance, leading to missed alarms and computational errors.
+                  Astronauts are scheduled for 8.5 hours of continuous sleep per
+                  flight day.
                 </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
                   {state.crewRoster.map((crew) => (
-                    <div key={crew.crewId} className="p-4 rounded-xl bg-[#0b192e] border border-slate-800 space-y-2">
+                    <div
+                      key={crew.crewId}
+                      className="p-4 rounded-xl bg-[#0b192e] border border-slate-800 space-y-2"
+                    >
                       <div className="flex items-center justify-between">
-                        <span className="font-bold text-white">{crew.name}</span>
+                        <span className="font-bold text-white">
+                          {crew.name}
+                        </span>
                         <span
                           className={`text-xs font-mono font-bold ${
-                            crew.status === 'OVERLOADED' ? 'text-red-400' : 'text-emerald-400'
+                            crew.status === "OVERLOADED"
+                              ? "text-red-400"
+                              : "text-emerald-400"
                           }`}
                         >
                           {crew.status}
                         </span>
                       </div>
                       <div className="text-xs font-mono text-slate-400">
-                        Shift Hours: {crew.workloadHoursToday}h / 9.0h Maximum Safe Duty
+                        Shift Hours: {crew.workloadHoursToday}h / 9.0h Maximum
+                        Safe Duty
                       </div>
                       <div className="flex items-center gap-2 pt-1">
                         <button
-                          onClick={() => handleExecuteAction('ADJUST_REST_SCHEDULE', crew.crewId, 'REST_BREAK')}
+                          onClick={() =>
+                            handleExecuteAction(
+                              "ADJUST_REST_SCHEDULE",
+                              crew.crewId,
+                              "REST_BREAK",
+                            )
+                          }
                           disabled={isExecuting}
                           className="px-2.5 py-1 rounded bg-cyan-600/30 hover:bg-cyan-600/50 border border-cyan-500 text-cyan-300 text-xs font-mono transition-all"
                         >
@@ -782,20 +931,26 @@ export const CrmTrainingCenterPage: React.FC = () => {
           )}
 
           {/* TAB 6: CONFLICT RESOLUTION */}
-          {activeTab === 'CONFLICT' && (
+          {activeTab === "CONFLICT" && (
             <div className="space-y-6">
               {state.activeConflicts.map((conf) => (
-                <div key={conf.conflictId} className="bg-[#09172a] border border-amber-800/40 rounded-2xl p-6 space-y-4">
+                <div
+                  key={conf.conflictId}
+                  className="bg-[#09172a] border border-amber-800/40 rounded-2xl p-6 space-y-4"
+                >
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-mono font-bold text-amber-400 uppercase">
                       Interpersonal Contention Incident
                     </span>
                     <span className="text-xs font-mono text-slate-400">
-                      Involved: {conf.initiatingCrewName} & {conf.targetCrewName}
+                      Involved: {conf.initiatingCrewName} &{" "}
+                      {conf.targetCrewName}
                     </span>
                   </div>
 
-                  <h3 className="text-lg font-bold font-mono text-white">{conf.title}</h3>
+                  <h3 className="text-lg font-bold font-mono text-white">
+                    {conf.title}
+                  </h3>
                   <p className="text-xs text-slate-300 font-mono bg-[#0c1a30] p-3 rounded-xl border border-slate-800">
                     "{conf.scenarioDialogue}"
                   </p>
@@ -811,18 +966,31 @@ export const CrmTrainingCenterPage: React.FC = () => {
                       {conf.choices.map((ch) => (
                         <button
                           key={ch.choiceId}
-                          onClick={() => handleExecuteAction('RESOLVE_CONFLICT', ch.choiceId, conf.conflictId)}
+                          onClick={() =>
+                            handleExecuteAction(
+                              "RESOLVE_CONFLICT",
+                              ch.choiceId,
+                              conf.conflictId,
+                            )
+                          }
                           disabled={isExecuting}
                           className="w-full text-left p-3 rounded-xl bg-[#0b182d] hover:bg-[#122442] border border-slate-800 hover:border-cyan-600 transition-all font-mono text-xs space-y-1"
                         >
                           <div className="flex items-center justify-between">
-                            <span className="font-bold text-white">{ch.approachType} Approach</span>
+                            <span className="font-bold text-white">
+                              {ch.approachType} Approach
+                            </span>
                             <span
                               className={`text-[10px] font-bold ${
-                                ch.deescalationPoints > 0 ? 'text-emerald-400' : 'text-red-400'
+                                ch.deescalationPoints > 0
+                                  ? "text-emerald-400"
+                                  : "text-red-400"
                               }`}
                             >
-                              {ch.deescalationPoints > 0 ? `+${ch.deescalationPoints}` : ch.deescalationPoints} Points
+                              {ch.deescalationPoints > 0
+                                ? `+${ch.deescalationPoints}`
+                                : ch.deescalationPoints}{" "}
+                              Points
                             </span>
                           </div>
                           <p className="text-slate-300">{ch.dialogueText}</p>
@@ -836,7 +1004,7 @@ export const CrmTrainingCenterPage: React.FC = () => {
           )}
 
           {/* TAB 7: MISSION DEBRIEFING */}
-          {activeTab === 'DEBRIEF' && (
+          {activeTab === "DEBRIEF" && (
             <div className="space-y-6">
               {state.latestDebrief ? (
                 <div className="bg-[#09172a] border border-cyan-800/40 rounded-2xl p-6 space-y-6">
@@ -852,13 +1020,17 @@ export const CrmTrainingCenterPage: React.FC = () => {
 
                     <div className="flex items-center gap-3">
                       <div className="text-right">
-                        <span className="text-[10px] font-mono text-slate-400 block">Overall CRM Rating</span>
+                        <span className="text-[10px] font-mono text-slate-400 block">
+                          Overall CRM Rating
+                        </span>
                         <span className="text-2xl font-mono font-bold text-emerald-400">
                           {state.latestDebrief.overallScore}%
                         </span>
                       </div>
                       <div className="px-3 py-1.5 rounded-lg bg-emerald-950 border border-emerald-600 text-emerald-300 font-mono text-xs font-bold">
-                        {state.latestDebrief.isPassed ? 'MISSION CERTIFIED' : 'REMEDIAL REQUIRED'}
+                        {state.latestDebrief.isPassed
+                          ? "MISSION CERTIFIED"
+                          : "REMEDIAL REQUIRED"}
                       </div>
                     </div>
                   </div>
@@ -866,37 +1038,49 @@ export const CrmTrainingCenterPage: React.FC = () => {
                   {/* 6 Dimension Score Grid */}
                   <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
                     <div className="p-3 rounded-xl bg-[#0b192e] border border-slate-800 text-center">
-                      <span className="text-[10px] font-mono text-slate-400 block">Team Coordination</span>
+                      <span className="text-[10px] font-mono text-slate-400 block">
+                        Team Coordination
+                      </span>
                       <span className="text-base font-bold font-mono text-cyan-400">
                         {state.latestDebrief.teamCoordinationScore}%
                       </span>
                     </div>
                     <div className="p-3 rounded-xl bg-[#0b192e] border border-slate-800 text-center">
-                      <span className="text-[10px] font-mono text-slate-400 block">Leadership</span>
+                      <span className="text-[10px] font-mono text-slate-400 block">
+                        Leadership
+                      </span>
                       <span className="text-base font-bold font-mono text-emerald-400">
                         {state.latestDebrief.leadershipUnderPressureScore}%
                       </span>
                     </div>
                     <div className="p-3 rounded-xl bg-[#0b192e] border border-slate-800 text-center">
-                      <span className="text-[10px] font-mono text-slate-400 block">Situational Awareness</span>
+                      <span className="text-[10px] font-mono text-slate-400 block">
+                        Situational Awareness
+                      </span>
                       <span className="text-base font-bold font-mono text-purple-400">
                         {state.latestDebrief.situationalAwarenessScore}%
                       </span>
                     </div>
                     <div className="p-3 rounded-xl bg-[#0b192e] border border-slate-800 text-center">
-                      <span className="text-[10px] font-mono text-slate-400 block">Fatigue Mgmt</span>
+                      <span className="text-[10px] font-mono text-slate-400 block">
+                        Fatigue Mgmt
+                      </span>
                       <span className="text-base font-bold font-mono text-amber-400">
                         {state.latestDebrief.fatigueManagementScore}%
                       </span>
                     </div>
                     <div className="p-3 rounded-xl bg-[#0b192e] border border-slate-800 text-center">
-                      <span className="text-[10px] font-mono text-slate-400 block">Conflict Resolution</span>
+                      <span className="text-[10px] font-mono text-slate-400 block">
+                        Conflict Resolution
+                      </span>
                       <span className="text-base font-bold font-mono text-rose-400">
                         {state.latestDebrief.conflictResolutionScore}%
                       </span>
                     </div>
                     <div className="p-3 rounded-xl bg-[#0b192e] border border-slate-800 text-center">
-                      <span className="text-[10px] font-mono text-slate-400 block">Decision-Making</span>
+                      <span className="text-[10px] font-mono text-slate-400 block">
+                        Decision-Making
+                      </span>
                       <span className="text-base font-bold font-mono text-teal-400">
                         {state.latestDebrief.decisionMakingScore}%
                       </span>
@@ -940,7 +1124,8 @@ export const CrmTrainingCenterPage: React.FC = () => {
                 </div>
               ) : (
                 <div className="py-12 text-center text-slate-400 font-mono">
-                  No mission debrief generated yet. Complete operational scenarios to trigger post-flight debriefing.
+                  No mission debrief generated yet. Complete operational
+                  scenarios to trigger post-flight debriefing.
                 </div>
               )}
             </div>
