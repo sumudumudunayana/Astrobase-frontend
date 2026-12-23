@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import {
   BookOpen,
   Clock,
@@ -16,18 +16,18 @@ import {
   Zap,
   Play,
   RotateCcw,
-} from 'lucide-react';
-import { trainingApi } from '../services/api/trainingApi';
-import type { TrainingModule, LessonSummary } from '../types/training';
-import { EVAFundamentals3D } from '../components/three/EVAFundamentals3D';
-import { toast } from 'sonner';
+} from "lucide-react";
+import { trainingApi } from "../services/api/trainingApi";
+import type { TrainingModule, LessonSummary } from "../types/training";
+import { EVAFundamentals3D } from "../components/three/EVAFundamentals3D";
+import { toast } from "sonner";
 
 export const EVAPage: React.FC = () => {
   const [moduleData, setModuleData] = useState<TrainingModule | null>(null);
   const [lessons, setLessons] = useState<LessonSummary[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
-  const moduleId = '77777777-7777-7777-7777-777777777777'; // Seeded Module 03 GUID
+  const moduleId = "77777777-7777-7777-7777-777777777777"; // Seeded Module 03 GUID
 
   const fetchModuleAndLessons = async () => {
     setIsLoading(true);
@@ -39,7 +39,7 @@ export const EVAPage: React.FC = () => {
       setModuleData(mod);
       setLessons(lessonList);
     } catch (err) {
-      console.error('Failed to load Module 03 details:', err);
+      console.error("Failed to load Module 03 details:", err);
       // Non-blocking fallback for offline/sandbox
     } finally {
       setIsLoading(false);
@@ -51,7 +51,10 @@ export const EVAPage: React.FC = () => {
   }, []);
 
   const completedCount = lessons.filter((l) => l.isCompleted).length;
-  const progressPct = lessons.length > 0 ? Math.round((completedCount / lessons.length) * 100) : 0;
+  const progressPct =
+    lessons.length > 0
+      ? Math.round((completedCount / lessons.length) * 100)
+      : 0;
 
   const lessonIcons = [
     <Radio key="1" className="w-4 h-4 text-[#42D9F5]" />,
@@ -88,14 +91,20 @@ export const EVAPage: React.FC = () => {
               EVA & Astronaut Operations
             </h1>
             <p className="text-sm md:text-base text-[#94A3B8] leading-relaxed">
-              Master the protocols and physics of Extravehicular Activities. Learn to operate Extravehicular Mobility Units (EMU), manage dual safety tether systems, utilize Pistol Grip Tools (PGT) under zero-gravity reaction dynamics, and navigate staged Quest airlock depressurization.
+              Master the protocols and physics of Extravehicular Activities.
+              Learn to operate Extravehicular Mobility Units (EMU), manage dual
+              safety tether systems, utilize Pistol Grip Tools (PGT) under
+              zero-gravity reaction dynamics, and navigate staged Quest airlock
+              depressurization.
             </p>
           </div>
 
           {/* Quick Actions & Progress Card */}
           <div className="w-full lg:w-72 p-5 rounded-xl bg-[#111E32]/70 border border-[#1E2E4A] space-y-4">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-mono text-[#94A3B8] uppercase">Sortie Readiness</span>
+              <span className="text-xs font-mono text-[#94A3B8] uppercase">
+                Sortie Readiness
+              </span>
               <span className="text-sm font-bold font-mono text-[#42D9F5]">
                 {progressPct}% COMPLETED
               </span>
@@ -141,7 +150,8 @@ export const EVAPage: React.FC = () => {
               INTERACTIVE 3D LAB: EVA FUNDAMENTALS & SPACE ENVIRONMENT
             </h2>
             <p className="text-xs text-[#94A3B8]">
-              Inspect an astronaut outside the Quest airlock, rotate orbital views, and explore space environment hazards.
+              Inspect an astronaut outside the Quest airlock, rotate orbital
+              views, and explore space environment hazards.
             </p>
           </div>
         </div>
@@ -185,7 +195,7 @@ export const EVAPage: React.FC = () => {
 
                 <div>
                   <span className="text-[10px] font-mono text-[#42D9F5] font-semibold block uppercase">
-                    LESSON {lesson.lessonNumber.toString().padStart(2, '0')}
+                    LESSON {lesson.lessonNumber.toString().padStart(2, "0")}
                   </span>
                   <h3 className="text-base font-bold text-white group-hover:text-[#42D9F5] transition-colors mt-0.5">
                     {lesson.title}
@@ -201,7 +211,7 @@ export const EVAPage: React.FC = () => {
                   <Award className="w-3.5 h-3.5 text-[#F5B942]" />
                   {lesson.hasQuizAttempt
                     ? `Quiz: ${lesson.bestScore}/${lesson.totalQuestions ?? 3}`
-                    : 'Quiz & Lab Included'}
+                    : "Quiz & Lab Included"}
                 </span>
                 <span className="text-[#42D9F5] font-semibold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
                   Enter Lesson <ChevronRight className="w-3.5 h-3.5" />
@@ -214,4 +224,3 @@ export const EVAPage: React.FC = () => {
     </div>
   );
 };
-
