@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import {
   BookOpen,
   Clock,
@@ -15,18 +15,18 @@ import {
   Zap,
   Home,
   HelpCircle,
-} from 'lucide-react';
-import { trainingApi } from '../services/api/trainingApi';
-import type { TrainingModule, LessonSummary } from '../types/training';
-import { SpaceHabitatWalkthrough3D } from '../components/three/SpaceHabitatWalkthrough3D';
-import { toast } from 'sonner';
+} from "lucide-react";
+import { trainingApi } from "../services/api/trainingApi";
+import type { TrainingModule, LessonSummary } from "../types/training";
+import { SpaceHabitatWalkthrough3D } from "../components/three/SpaceHabitatWalkthrough3D";
+import { toast } from "sonner";
 
 export const LifeSupportPage: React.FC = () => {
   const [moduleData, setModuleData] = useState<TrainingModule | null>(null);
   const [lessons, setLessons] = useState<LessonSummary[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
-  const moduleId = '44444444-4444-4444-4444-444444444444'; // Seeded Module 02 GUID
+  const moduleId = "44444444-4444-4444-4444-444444444444"; // Seeded Module 02 GUID
 
   const fetchModuleAndLessons = async () => {
     setIsLoading(true);
@@ -38,8 +38,8 @@ export const LifeSupportPage: React.FC = () => {
       setModuleData(mod);
       setLessons(lessonList);
     } catch (err) {
-      console.error('Failed to load Module 02 details:', err);
-      toast.error('Failed to retrieve Module 02 syllabus from Supabase.');
+      console.error("Failed to load Module 02 details:", err);
+      toast.error("Failed to retrieve Module 02 syllabus from Supabase.");
     } finally {
       setIsLoading(false);
     }
@@ -50,7 +50,10 @@ export const LifeSupportPage: React.FC = () => {
   }, []);
 
   const completedCount = lessons.filter((l) => l.isCompleted).length;
-  const progressPct = lessons.length > 0 ? Math.round((completedCount / lessons.length) * 100) : 0;
+  const progressPct =
+    lessons.length > 0
+      ? Math.round((completedCount / lessons.length) * 100)
+      : 0;
 
   const lessonIcons = [
     <Wind className="w-4 h-4 text-[#42D9F5]" />,
@@ -85,10 +88,12 @@ export const LifeSupportPage: React.FC = () => {
             </h1>
 
             <p className="text-sm md:text-base text-[#94A3B8] leading-relaxed">
-              Master the engineering principles governing closed-loop environmental control and
-              life support systems (ECLSS). Learn how modern spacecraft and deep-space orbital
-              habitats generate breathable oxygen, scrub carbon dioxide, recycle wastewater, cultivate
-              crops, regulate thermal-pressure envelopes, inspect pressurized modules, and manage electrical power.
+              Master the engineering principles governing closed-loop
+              environmental control and life support systems (ECLSS). Learn how
+              modern spacecraft and deep-space orbital habitats generate
+              breathable oxygen, scrub carbon dioxide, recycle wastewater,
+              cultivate crops, regulate thermal-pressure envelopes, inspect
+              pressurized modules, and manage electrical power.
             </p>
 
             <div className="flex flex-wrap items-center gap-6 text-xs font-mono text-[#94A3B8] pt-2">
@@ -134,7 +139,9 @@ export const LifeSupportPage: React.FC = () => {
                 to={`/lessons/${lessons[0].lessonId}`}
                 className="px-6 py-3.5 rounded-xl bg-[#42D9F5] text-[#050914] font-bold text-sm tracking-wide text-center hover:bg-[#38bdf8] shadow-[0_0_20px_rgba(66,217,245,0.3)] transition-all flex items-center justify-center gap-2"
               >
-                <span>{completedCount === 0 ? 'Start Lesson 01' : 'Resume Course'}</span>
+                <span>
+                  {completedCount === 0 ? "Start Lesson 01" : "Resume Course"}
+                </span>
                 <ChevronRight className="w-4 h-4" />
               </Link>
             )}
@@ -161,9 +168,13 @@ export const LifeSupportPage: React.FC = () => {
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-xl font-bold text-white tracking-wide">Module Syllabus & Labs</h2>
+            <h2 className="text-xl font-bold text-white tracking-wide">
+              Module Syllabus & Labs
+            </h2>
             <p className="text-xs text-[#94A3B8]">
-              Each lesson includes university theory, interactive 3D simulations, knowledge-check quizzes, and practical telemetry labs.
+              Each lesson includes university theory, interactive 3D
+              simulations, knowledge-check quizzes, and practical telemetry
+              labs.
             </p>
           </div>
           <span className="text-xs font-mono text-[#94A3B8]">
@@ -178,8 +189,8 @@ export const LifeSupportPage: React.FC = () => {
               to={`/lessons/${lesson.lessonId}`}
               className={`p-5 rounded-xl border transition-all duration-200 group flex flex-col justify-between ${
                 lesson.isCompleted
-                  ? 'glass-panel border-[#10B981]/50 hover:border-[#10B981] shadow-[0_0_15px_rgba(16,185,129,0.1)]'
-                  : 'glass-panel border-[#1E2E4A] hover:border-[#42D9F5]/60 hover:shadow-[0_0_15px_rgba(66,217,245,0.1)]'
+                  ? "glass-panel border-[#10B981]/50 hover:border-[#10B981] shadow-[0_0_15px_rgba(16,185,129,0.1)]"
+                  : "glass-panel border-[#1E2E4A] hover:border-[#42D9F5]/60 hover:shadow-[0_0_15px_rgba(66,217,245,0.1)]"
               }`}
             >
               <div>
@@ -201,7 +212,7 @@ export const LifeSupportPage: React.FC = () => {
                     </span>
                   ) : (
                     <span className="text-[11px] font-mono text-[#94A3B8]">
-                      {lesson.hasQuizAttempt ? 'IN PROGRESS' : 'READY'}
+                      {lesson.hasQuizAttempt ? "IN PROGRESS" : "READY"}
                     </span>
                   )}
                 </div>
@@ -221,11 +232,12 @@ export const LifeSupportPage: React.FC = () => {
                   <span>{lesson.estimatedDurationMinutes} mins</span>
                 </div>
 
-                {lesson.bestScore !== null && lesson.bestScore !== undefined && (
-                  <span className="text-[#F5B942] font-semibold">
-                    Score: {lesson.bestScore}/{lesson.totalQuestions}
-                  </span>
-                )}
+                {lesson.bestScore !== null &&
+                  lesson.bestScore !== undefined && (
+                    <span className="text-[#F5B942] font-semibold">
+                      Score: {lesson.bestScore}/{lesson.totalQuestions}
+                    </span>
+                  )}
 
                 <span className="text-[#42D9F5] font-semibold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
                   <span>Enter</span>
@@ -238,7 +250,10 @@ export const LifeSupportPage: React.FC = () => {
       </div>
 
       {/* Embedded 3D Interactive Space Habitat Systems Architecture */}
-      <div id="habitat-walkthrough" className="space-y-4 pt-4 border-t border-[#1E2E4A]">
+      <div
+        id="habitat-walkthrough"
+        className="space-y-4 pt-4 border-t border-[#1E2E4A]"
+      >
         <div>
           <span className="text-xs font-mono text-[#42D9F5] uppercase tracking-wider font-semibold">
             INTERACTIVE HABITAT & ECLSS EXPLORATION
@@ -247,8 +262,9 @@ export const LifeSupportPage: React.FC = () => {
             Modular Deep Space Habitat Architecture
           </h2>
           <p className="text-xs text-[#94A3B8] mt-1">
-            Explore the multi-module orbital habitat layout. Click each compartment (ECLSS Core, Crew Quarters,
-            Bio Lab, Airlock) to inspect systems and execute scheduled astronaut maintenance audits.
+            Explore the multi-module orbital habitat layout. Click each
+            compartment (ECLSS Core, Crew Quarters, Bio Lab, Airlock) to inspect
+            systems and execute scheduled astronaut maintenance audits.
           </p>
         </div>
 
@@ -257,4 +273,3 @@ export const LifeSupportPage: React.FC = () => {
     </div>
   );
 };
-
