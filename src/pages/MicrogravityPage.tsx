@@ -1,7 +1,7 @@
-import React from 'react';
-import { MicrogravityDemo3D } from '../components/three/MicrogravityDemo3D';
-import { Sparkles, ExternalLink } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import React from "react";
+import { MicrogravityDemo3D } from "../components/three/MicrogravityDemo3D";
+import { Sparkles, ExternalLink } from "lucide-react";
+import { Link } from "react-router-dom";
 
 export const MicrogravityPage: React.FC = () => {
   return (
@@ -18,9 +18,10 @@ export const MicrogravityPage: React.FC = () => {
           </h1>
 
           <p className="text-sm md:text-base text-[#94A3B8] leading-relaxed mb-4">
-            Demystify why objects float in orbital flight. Toggle gravitational acceleration
-            between Microgravity (LEO free fall), Moon (0.166 g), Mars (0.376 g), and Earth (1.0 g) to
-            observe realistic kinematic responses.
+            Demystify why objects float in orbital flight. Toggle gravitational
+            acceleration between Microgravity (LEO free fall), Moon (0.166 g),
+            Mars (0.376 g), and Earth (1.0 g) to observe realistic kinematic
+            responses.
           </p>
 
           <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-[#94A3B8]">
@@ -28,7 +29,9 @@ export const MicrogravityPage: React.FC = () => {
               to="/lessons/33333333-3333-3333-3333-333333333304"
               className="text-[#42D9F5] hover:underline flex items-center gap-1"
             >
-              <span>Accompanying Lesson: Lesson 04 Microgravity & Human Adaptation</span>
+              <span>
+                Accompanying Lesson: Lesson 04 Microgravity & Human Adaptation
+              </span>
               <ExternalLink className="w-3.5 h-3.5" />
             </Link>
           </div>
@@ -40,4 +43,3 @@ export const MicrogravityPage: React.FC = () => {
     </div>
   );
 };
-
