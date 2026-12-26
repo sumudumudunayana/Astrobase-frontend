@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useState, useEffect, useCallback, useRef } from "react";
+import { Link } from "react-router-dom";
 import {
   ChevronLeft,
   Compass,
@@ -24,20 +24,22 @@ import {
   Award,
   Globe2,
   Sliders,
-} from 'lucide-react';
-import { PlanetaryMission3D } from '../components/three/PlanetaryMission3D';
-import { planetaryApi } from '../services/api/planetaryApi';
+} from "lucide-react";
+import { PlanetaryMission3D } from "../components/three/PlanetaryMission3D";
+import { planetaryApi } from "../services/api/planetaryApi";
 import type {
   PlanetaryMission,
   RoverTelemetry,
   ScientificSample,
   PlanetaryMissionCompleteResponse,
-} from '../types/training';
-import { toast } from 'sonner';
+} from "../types/training";
+import { toast } from "sonner";
 
 export const PlanetarySimulatorPage: React.FC = () => {
   const [missions, setMissions] = useState<PlanetaryMission[]>([]);
-  const [activeMission, setActiveMission] = useState<PlanetaryMission | null>(null);
+  const [activeMission, setActiveMission] = useState<PlanetaryMission | null>(
+    null,
+  );
   const [isLoading, setIsLoading] = useState(true);
   const [isExecutingAction, setIsExecutingAction] = useState(false);
   const [isDrilling, setIsDrilling] = useState(false);
@@ -50,7 +52,8 @@ export const PlanetarySimulatorPage: React.FC = () => {
 
   // Mission debrief modal
   const [showDebrief, setShowDebrief] = useState(false);
-  const [debriefResult, setDebriefResult] = useState<PlanetaryMissionCompleteResponse | null>(null);
+  const [debriefResult, setDebriefResult] =
+    useState<PlanetaryMissionCompleteResponse | null>(null);
   const [isCompleting, setIsCompleting] = useState(false);
 
   // Load missions on mount
@@ -73,10 +76,13 @@ export const PlanetarySimulatorPage: React.FC = () => {
           ]);
         }
       } catch (err) {
-        console.warn('Backend unavailable, initializing autonomous local simulation mode:', err);
+        console.warn(
+          "Backend unavailable, initializing autonomous local simulation mode:",
+          err,
+        );
         // Fallback default mission
         const defaultTelemetry: RoverTelemetry = {
-          roverName: 'AstroBase Explorer I',
+          roverName: "AstroBase Explorer I",
           batteryPercent: 98,
           powerDrawWatts: 320,
           positionX: 0,
@@ -91,7 +97,7 @@ export const PlanetarySimulatorPage: React.FC = () => {
           mastCameraYaw: 0,
           roboticArmExtended: false,
           obstacleAhead: false,
-          terrainSlopeWarning: 'NOMINAL (<5 deg)',
+          terrainSlopeWarning: "NOMINAL (<5 deg)",
           subsystemWarnings: [],
           x: 0,
           z: 0,
@@ -103,57 +109,64 @@ export const PlanetarySimulatorPage: React.FC = () => {
 
         const defaultSamples: ScientificSample[] = [
           {
-            sampleId: 's1',
-            sampleCode: 'SMP-01',
-            targetName: 'Deltaic Mudstone Core',
-            rockType: 'Lacustrine Smectite',
-            targetBody: 'Mars',
-            collectionMethod: 'PERCUSSIVE_CORE_DRILL',
+            sampleId: "s1",
+            sampleCode: "SMP-01",
+            targetName: "Deltaic Mudstone Core",
+            rockType: "Lacustrine Smectite",
+            targetBody: "Mars",
+            collectionMethod: "PERCUSSIVE_CORE_DRILL",
             massGrams: 14.5,
-            contaminationProtocolStatus: 'STERILE',
-            scientificSignificance: 'Ancient lake bed with high biosignature preservation potential.',
+            contaminationProtocolStatus: "STERILE",
+            scientificSignificance:
+              "Ancient lake bed with high biosignature preservation potential.",
             collectedAtUtc: new Date().toISOString(),
             isCollected: false,
             locationCoords: [4, -3],
-            sampleName: 'Deltaic Mudstone Core',
+            sampleName: "Deltaic Mudstone Core",
             depthCm: 6.5,
             contaminationCheckPass: true,
           },
           {
-            sampleId: 's2',
-            sampleCode: 'SMP-02',
-            targetName: 'Crater Floor Olivine Core',
-            rockType: 'Cumulate Olivine Basalt',
-            targetBody: 'Mars',
-            collectionMethod: 'PERCUSSIVE_CORE_DRILL',
+            sampleId: "s2",
+            sampleCode: "SMP-02",
+            targetName: "Crater Floor Olivine Core",
+            rockType: "Cumulate Olivine Basalt",
+            targetBody: "Mars",
+            collectionMethod: "PERCUSSIVE_CORE_DRILL",
             massGrams: 16.2,
-            contaminationProtocolStatus: 'STERILE',
-            scientificSignificance: 'Igneous bedrock marking crystallization age of crater floor.',
+            contaminationProtocolStatus: "STERILE",
+            scientificSignificance:
+              "Igneous bedrock marking crystallization age of crater floor.",
             collectedAtUtc: new Date().toISOString(),
             isCollected: false,
             locationCoords: [-5, 4],
-            sampleName: 'Crater Floor Olivine Core',
+            sampleName: "Crater Floor Olivine Core",
             depthCm: 6.8,
             contaminationCheckPass: true,
           },
         ];
 
         const defaultMission: PlanetaryMission = {
-          missionId: 'b1111111-1111-1111-1111-111111111111',
-          missionCode: 'MARS-SURF-01',
-          title: 'Mars Jezero Delta Astrobiology Traverse',
-          targetBody: 'Mars',
-          landingSiteName: 'Octavia E. Butler Landing (Jezero Crater)',
-          briefing: 'Investigate ancient delta sediments and extract core samples.',
+          missionId: "b1111111-1111-1111-1111-111111111111",
+          missionCode: "MARS-SURF-01",
+          title: "Mars Jezero Delta Astrobiology Traverse",
+          targetBody: "Mars",
+          landingSiteName: "Octavia E. Butler Landing (Jezero Crater)",
+          briefing:
+            "Investigate ancient delta sediments and extract core samples.",
           estimatedDurationMinutes: 45,
-          objectives: ['Perform landing site survey', 'Extract lacustrine mudstone core', 'Verify zero organic contamination'],
+          objectives: [
+            "Perform landing site survey",
+            "Extract lacustrine mudstone core",
+            "Verify zero organic contamination",
+          ],
           roverTelemetry: defaultTelemetry,
           collectedSamples: defaultSamples,
           observations: [],
           candidateLandingSites: [],
           telemetry: defaultTelemetry,
           samples: defaultSamples,
-          status: 'IN_PROGRESS',
+          status: "IN_PROGRESS",
         };
         setMissions([defaultMission]);
         setActiveMission(defaultMission);
@@ -169,20 +182,37 @@ export const PlanetarySimulatorPage: React.FC = () => {
   }, []);
 
   // Handle Rover Motion Action with Comm Delay Buffer
-  const handleRoverAction = async (actionType: 'DRIVE_FORWARD' | 'DRIVE_REVERSE' | 'TURN_LEFT' | 'TURN_RIGHT' | 'PAN_MAST') => {
+  const handleRoverAction = async (
+    actionType:
+      | "DRIVE_FORWARD"
+      | "DRIVE_REVERSE"
+      | "TURN_LEFT"
+      | "TURN_RIGHT"
+      | "PAN_MAST",
+  ) => {
     if (!activeMission || isUplinking || isExecutingAction) return;
 
-    const currentTelemetry = activeMission.telemetry || activeMission.roverTelemetry;
-    const delaySec = currentTelemetry.commDelaySec || currentTelemetry.commDelaySeconds || 3.5;
+    const currentTelemetry =
+      activeMission.telemetry || activeMission.roverTelemetry;
+    const delaySec =
+      currentTelemetry.commDelaySec || currentTelemetry.commDelaySeconds || 3.5;
     setIsUplinking(true);
     setPendingCommand(`${actionType} (${delaySec}s latency buffer)`);
 
     try {
-      const response = await planetaryApi.executeRoverAction(activeMission.missionId, {
-        actionType: actionType.startsWith('TURN') ? 'TURN' : 'DRIVE',
-        moveDistanceMeters: actionType === 'DRIVE_REVERSE' ? -1.0 : 1.5,
-        turnDegrees: actionType === 'TURN_LEFT' ? -25 : actionType === 'TURN_RIGHT' ? 25 : 0,
-      });
+      const response = await planetaryApi.executeRoverAction(
+        activeMission.missionId,
+        {
+          actionType: actionType.startsWith("TURN") ? "TURN" : "DRIVE",
+          moveDistanceMeters: actionType === "DRIVE_REVERSE" ? -1.0 : 1.5,
+          turnDegrees:
+            actionType === "TURN_LEFT"
+              ? -25
+              : actionType === "TURN_RIGHT"
+                ? 25
+                : 0,
+        },
+      );
 
       setTimeout(() => {
         setIsUplinking(false);
@@ -194,7 +224,7 @@ export const PlanetarySimulatorPage: React.FC = () => {
                 telemetry: response.telemetry,
                 roverTelemetry: response.telemetry,
               }
-            : null
+            : null,
         );
         setActionLog((prev) => [
           `Uplink executed: ${actionType} -> ${response.feedbackMessage}`,
@@ -214,15 +244,15 @@ export const PlanetarySimulatorPage: React.FC = () => {
           let newHeading = t.headingDeg ?? t.headingDegrees ?? 0;
           const rad = (newHeading * Math.PI) / 180;
 
-          if (actionType === 'DRIVE_FORWARD') {
+          if (actionType === "DRIVE_FORWARD") {
             newX -= Math.sin(rad) * 1.2;
             newZ -= Math.cos(rad) * 1.2;
-          } else if (actionType === 'DRIVE_REVERSE') {
+          } else if (actionType === "DRIVE_REVERSE") {
             newX += Math.sin(rad) * 0.8;
             newZ += Math.cos(rad) * 0.8;
-          } else if (actionType === 'TURN_LEFT') {
+          } else if (actionType === "TURN_LEFT") {
             newHeading = (newHeading - 25 + 360) % 360;
-          } else if (actionType === 'TURN_RIGHT') {
+          } else if (actionType === "TURN_RIGHT") {
             newHeading = (newHeading + 25) % 360;
           }
 
@@ -234,10 +264,20 @@ export const PlanetarySimulatorPage: React.FC = () => {
             positionZ: newZ,
             headingDeg: newHeading,
             headingDegrees: newHeading,
-            batteryPct: Math.max(10, (t.batteryPct ?? t.batteryPercent ?? 98) - 0.4),
-            batteryPercent: Math.max(10, (t.batteryPct ?? t.batteryPercent ?? 98) - 0.4),
-            distanceTraversedMeters: (t.distanceTraversedMeters ?? t.distanceTraveledMeters ?? 0) + 1.2,
-            distanceTraveledMeters: (t.distanceTraversedMeters ?? t.distanceTraveledMeters ?? 0) + 1.2,
+            batteryPct: Math.max(
+              10,
+              (t.batteryPct ?? t.batteryPercent ?? 98) - 0.4,
+            ),
+            batteryPercent: Math.max(
+              10,
+              (t.batteryPct ?? t.batteryPercent ?? 98) - 0.4,
+            ),
+            distanceTraversedMeters:
+              (t.distanceTraversedMeters ?? t.distanceTraveledMeters ?? 0) +
+              1.2,
+            distanceTraveledMeters:
+              (t.distanceTraversedMeters ?? t.distanceTraveledMeters ?? 0) +
+              1.2,
           };
 
           return {
@@ -246,7 +286,10 @@ export const PlanetarySimulatorPage: React.FC = () => {
             roverTelemetry: updatedTel,
           };
         });
-        setActionLog((prev) => [`Command verified: ${actionType}`, ...prev.slice(0, 6)]);
+        setActionLog((prev) => [
+          `Command verified: ${actionType}`,
+          ...prev.slice(0, 6),
+        ]);
       }, delaySec * 1000);
     }
   };
@@ -257,7 +300,10 @@ export const PlanetarySimulatorPage: React.FC = () => {
 
     setIsDrilling(true);
     setDrillProgress(10);
-    setActionLog((prev) => ['Robotic arm deployed. Starting rotary percussive drill...', ...prev.slice(0, 6)]);
+    setActionLog((prev) => [
+      "Robotic arm deployed. Starting rotary percussive drill...",
+      ...prev.slice(0, 6),
+    ]);
 
     const interval = setInterval(() => {
       setDrillProgress((p) => {
@@ -271,18 +317,21 @@ export const PlanetarySimulatorPage: React.FC = () => {
 
     setTimeout(async () => {
       try {
-        const response = await planetaryApi.executeSampleAction(activeMission.missionId, {
-          targetId: sampleId,
-          toolType: 'PERCUSSIVE_CORE_DRILL',
-          applyHermeticSeal: true,
-          verifyContaminationBarrier: true,
-        });
+        const response = await planetaryApi.executeSampleAction(
+          activeMission.missionId,
+          {
+            targetId: sampleId,
+            toolType: "PERCUSSIVE_CORE_DRILL",
+            applyHermeticSeal: true,
+            verifyContaminationBarrier: true,
+          },
+        );
 
         setActiveMission((prev) => {
           if (!prev) return null;
           const currentList = prev.samples || prev.collectedSamples || [];
           const updated = currentList.map((s) =>
-            s.sampleId === sampleId ? { ...s, isCollected: true } : s
+            s.sampleId === sampleId ? { ...s, isCollected: true } : s,
           );
           return {
             ...prev,
@@ -294,14 +343,16 @@ export const PlanetarySimulatorPage: React.FC = () => {
           `Sample acquired: ${response.feedbackMessage}`,
           ...prev.slice(0, 6),
         ]);
-        toast.success('Core sample successfully drilled and hermetically sealed!');
+        toast.success(
+          "Core sample successfully drilled and hermetically sealed!",
+        );
       } catch (err) {
         // Local fallback
         setActiveMission((prev) => {
           if (!prev) return null;
           const currentList = prev.samples || prev.collectedSamples || [];
           const updated = currentList.map((s) =>
-            s.sampleId === sampleId ? { ...s, isCollected: true } : s
+            s.sampleId === sampleId ? { ...s, isCollected: true } : s,
           );
           return {
             ...prev,
@@ -313,7 +364,7 @@ export const PlanetarySimulatorPage: React.FC = () => {
           `Core drilled & sealed in titanium sample tube: ${sampleId}`,
           ...prev.slice(0, 6),
         ]);
-        toast.success('Core sample hermetically sealed.');
+        toast.success("Core sample hermetically sealed.");
       } finally {
         setIsDrilling(false);
       }
@@ -324,16 +375,23 @@ export const PlanetarySimulatorPage: React.FC = () => {
   const handleCompleteMission = async () => {
     if (!activeMission) return;
     setIsCompleting(true);
-    const sampleList = activeMission.samples || activeMission.collectedSamples || [];
-    const collectedIds = sampleList.filter((s) => s.isCollected).map((s) => s.sampleId);
+    const sampleList =
+      activeMission.samples || activeMission.collectedSamples || [];
+    const collectedIds = sampleList
+      .filter((s) => s.isCollected)
+      .map((s) => s.sampleId);
 
     try {
-      const result = await planetaryApi.completeMission(activeMission.missionId, {
-        targetBody: activeMission.targetBody,
-        completedObjectives: activeMission.objectives || [],
-        collectedSampleIds: collectedIds,
-        finalScienceReportSummary: 'Surface traverse completed with verified zero-contamination sample curation.',
-      });
+      const result = await planetaryApi.completeMission(
+        activeMission.missionId,
+        {
+          targetBody: activeMission.targetBody,
+          completedObjectives: activeMission.objectives || [],
+          collectedSampleIds: collectedIds,
+          finalScienceReportSummary:
+            "Surface traverse completed with verified zero-contamination sample curation.",
+        },
+      );
       setDebriefResult(result);
       setShowDebrief(true);
     } catch (err) {
@@ -345,17 +403,27 @@ export const PlanetarySimulatorPage: React.FC = () => {
         score,
         isPassed: score >= 70,
         passed: score >= 70,
-        certificationTitle: 'CERTIFIED_PLANETARY_EXPLORER_TIER_1',
+        certificationTitle: "CERTIFIED_PLANETARY_EXPLORER_TIER_1",
         elapsedSeconds: 1840,
         scientificYieldScore: 92,
         roverHealthScore: 96,
         samplesCollectedCount: collectedCount,
-        completedObjectives: ['Surface Traverse Completed', 'Core Sample Sealed'],
-        keyDiscoveries: ['Smectite clay lacustrine strata in Jezero crater paleolake.'],
-        scientificRecommendations: ['Prioritize sample return for mass spectrometry analysis on Earth.'],
-        flightDirectorDebrief: 'Excellent surface traverse execution. AutoNav avoided terrain hazards and samples were sealed without biological contamination.',
-        flightDirectorComments: 'Flight Director: Planetary surface exploration certification approved. Nominal sample return readiness.',
-        debriefNotes: 'Autonomous mobility and percussive coring verified compliant with Category V Planetary Protection requirements.',
+        completedObjectives: [
+          "Surface Traverse Completed",
+          "Core Sample Sealed",
+        ],
+        keyDiscoveries: [
+          "Smectite clay lacustrine strata in Jezero crater paleolake.",
+        ],
+        scientificRecommendations: [
+          "Prioritize sample return for mass spectrometry analysis on Earth.",
+        ],
+        flightDirectorDebrief:
+          "Excellent surface traverse execution. AutoNav avoided terrain hazards and samples were sealed without biological contamination.",
+        flightDirectorComments:
+          "Flight Director: Planetary surface exploration certification approved. Nominal sample return readiness.",
+        debriefNotes:
+          "Autonomous mobility and percussive coring verified compliant with Category V Planetary Protection requirements.",
         completedAt: new Date().toISOString(),
       });
       setShowDebrief(true);
@@ -382,18 +450,29 @@ export const PlanetarySimulatorPage: React.FC = () => {
     return (
       <div className="min-h-screen bg-[#050914] text-white flex flex-col items-center justify-center p-4">
         <Globe2 className="w-12 h-12 text-cyan-400 animate-spin mb-4" />
-        <h2 className="text-lg font-mono text-cyan-300">ESTABLISHING PLANETARY SURFACE TELEMETRY...</h2>
-        <p className="text-xs font-mono text-[#64748b] mt-1">Deep Space Network Uplink</p>
+        <h2 className="text-lg font-mono text-cyan-300">
+          ESTABLISHING PLANETARY SURFACE TELEMETRY...
+        </h2>
+        <p className="text-xs font-mono text-[#64748b] mt-1">
+          Deep Space Network Uplink
+        </p>
       </div>
     );
   }
 
-  const sampleList = activeMission.samples || activeMission.collectedSamples || [];
+  const sampleList =
+    activeMission.samples || activeMission.collectedSamples || [];
   const collectedCount = sampleList.filter((s) => s.isCollected).length;
-  const currentTelemetry = activeMission.telemetry || activeMission.roverTelemetry;
-  const batteryPct = currentTelemetry.batteryPct ?? currentTelemetry.batteryPercent ?? 98;
-  const distTraveled = currentTelemetry.distanceTraversedMeters ?? currentTelemetry.distanceTraveledMeters ?? 0;
-  const commDelay = currentTelemetry.commDelaySec ?? currentTelemetry.commDelaySeconds ?? 3.5;
+  const currentTelemetry =
+    activeMission.telemetry || activeMission.roverTelemetry;
+  const batteryPct =
+    currentTelemetry.batteryPct ?? currentTelemetry.batteryPercent ?? 98;
+  const distTraveled =
+    currentTelemetry.distanceTraversedMeters ??
+    currentTelemetry.distanceTraveledMeters ??
+    0;
+  const commDelay =
+    currentTelemetry.commDelaySec ?? currentTelemetry.commDelaySeconds ?? 3.5;
 
   return (
     <div className="min-h-screen bg-[#050914] text-white p-4 md:p-8 space-y-6 select-none">
@@ -404,11 +483,16 @@ export const PlanetarySimulatorPage: React.FC = () => {
             Training Academy
           </Link>
           <span>/</span>
-          <Link to="/academy/planetary" className="hover:text-white transition-colors">
+          <Link
+            to="/academy/planetary"
+            className="hover:text-white transition-colors"
+          >
             Module 05: Planetary Science
           </Link>
           <span>/</span>
-          <span className="text-cyan-400 font-semibold">Surface Exploration Simulator</span>
+          <span className="text-cyan-400 font-semibold">
+            Surface Exploration Simulator
+          </span>
         </div>
 
         {/* Mission Switcher */}
@@ -419,11 +503,11 @@ export const PlanetarySimulatorPage: React.FC = () => {
               onClick={() => handleSwitchMission(m.missionId)}
               className={`px-3 py-1.5 rounded-xl text-xs font-mono transition-all border cursor-pointer ${
                 activeMission.missionId === m.missionId
-                  ? 'bg-cyan-950 border-cyan-500 text-white'
-                  : 'bg-[#0b1329] border-[#1e293b] text-[#94a3b8] hover:text-white'
+                  ? "bg-cyan-950 border-cyan-500 text-white"
+                  : "bg-[#0b1329] border-[#1e293b] text-[#94a3b8] hover:text-white"
               }`}
             >
-              {m.targetBody}: {m.title.split(' ')[0]}
+              {m.targetBody}: {m.title.split(" ")[0]}
             </button>
           ))}
         </div>
@@ -469,9 +553,7 @@ export const PlanetarySimulatorPage: React.FC = () => {
             <div className="flex items-center gap-2">
               <Radio className="w-4 h-4 text-amber-400" />
               <span className="text-[#94a3b8]">DSN LATENCY:</span>
-              <span className="text-amber-400 font-bold">
-                {commDelay}s
-              </span>
+              <span className="text-amber-400 font-bold">{commDelay}s</span>
             </div>
           </div>
         </div>
@@ -491,8 +573,12 @@ export const PlanetarySimulatorPage: React.FC = () => {
             <div className="absolute top-4 left-4 p-3 rounded-xl bg-amber-950/90 backdrop-blur-md border border-amber-500 text-amber-200 text-xs font-mono flex items-center gap-2 animate-pulse">
               <Radio className="w-4 h-4 text-amber-400 shrink-0" />
               <div>
-                <p className="font-bold text-amber-300">UPLINKING TO ROVER...</p>
-                <p className="text-[11px] text-amber-200/80">{pendingCommand}</p>
+                <p className="font-bold text-amber-300">
+                  UPLINKING TO ROVER...
+                </p>
+                <p className="text-[11px] text-amber-200/80">
+                  {pendingCommand}
+                </p>
               </div>
             </div>
           )}
@@ -501,7 +587,9 @@ export const PlanetarySimulatorPage: React.FC = () => {
           {isDrilling && (
             <div className="absolute top-4 right-4 p-3 rounded-xl bg-cyan-950/90 backdrop-blur-md border border-cyan-500 text-white text-xs font-mono min-w-[220px]">
               <div className="flex justify-between mb-1">
-                <span className="text-cyan-300 font-bold">ROTARY PERCUSSIVE DRILL:</span>
+                <span className="text-cyan-300 font-bold">
+                  ROTARY PERCUSSIVE DRILL:
+                </span>
                 <span>{drillProgress}%</span>
               </div>
               <div className="w-full bg-[#1e293b] h-2 rounded-full overflow-hidden">
@@ -524,7 +612,7 @@ export const PlanetarySimulatorPage: React.FC = () => {
             </label>
             <div className="flex flex-col items-center gap-2">
               <button
-                onClick={() => handleRoverAction('DRIVE_FORWARD')}
+                onClick={() => handleRoverAction("DRIVE_FORWARD")}
                 disabled={isUplinking || isDrilling}
                 className="w-32 py-2 px-3 rounded-xl bg-cyan-950 border border-cyan-500 hover:bg-cyan-900 disabled:opacity-40 text-white font-mono text-xs flex items-center justify-center gap-1.5 transition-all active:scale-95 shadow-md shadow-cyan-950/50 cursor-pointer"
               >
@@ -533,7 +621,7 @@ export const PlanetarySimulatorPage: React.FC = () => {
               </button>
               <div className="flex items-center gap-2">
                 <button
-                  onClick={() => handleRoverAction('TURN_LEFT')}
+                  onClick={() => handleRoverAction("TURN_LEFT")}
                   disabled={isUplinking || isDrilling}
                   className="w-24 py-2 px-3 rounded-xl bg-[#0f172a] border border-[#1e293b] hover:border-slate-500 disabled:opacity-40 text-slate-200 font-mono text-xs flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer"
                 >
@@ -541,7 +629,7 @@ export const PlanetarySimulatorPage: React.FC = () => {
                   STEER L
                 </button>
                 <button
-                  onClick={() => handleRoverAction('TURN_RIGHT')}
+                  onClick={() => handleRoverAction("TURN_RIGHT")}
                   disabled={isUplinking || isDrilling}
                   className="w-24 py-2 px-3 rounded-xl bg-[#0f172a] border border-[#1e293b] hover:border-slate-500 disabled:opacity-40 text-slate-200 font-mono text-xs flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer"
                 >
@@ -550,7 +638,7 @@ export const PlanetarySimulatorPage: React.FC = () => {
                 </button>
               </div>
               <button
-                onClick={() => handleRoverAction('DRIVE_REVERSE')}
+                onClick={() => handleRoverAction("DRIVE_REVERSE")}
                 disabled={isUplinking || isDrilling}
                 className="w-32 py-2 px-3 rounded-xl bg-[#0f172a] border border-[#1e293b] hover:border-slate-500 disabled:opacity-40 text-slate-200 font-mono text-xs flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer"
               >
@@ -565,11 +653,13 @@ export const PlanetarySimulatorPage: React.FC = () => {
             <div>
               <label className="text-xs font-mono uppercase text-[#94a3b8] flex items-center gap-1.5 mb-2">
                 <Disc className="w-4 h-4 text-amber-400" />
-                Scientific Sample Collection ({collectedCount} / {sampleList.length})
+                Scientific Sample Collection ({collectedCount} /{" "}
+                {sampleList.length})
               </label>
               <div className="space-y-2">
                 {sampleList.map((sample) => {
-                  const sampleName = sample.targetName || sample.sampleName || 'Sample Target';
+                  const sampleName =
+                    sample.targetName || sample.sampleName || "Sample Target";
                   const coords = sample.locationCoords || [0, 0];
 
                   return (
@@ -578,9 +668,12 @@ export const PlanetarySimulatorPage: React.FC = () => {
                       className="p-2.5 rounded-xl bg-[#050914] border border-[#1e293b] flex items-center justify-between text-xs font-mono"
                     >
                       <div>
-                        <div className="font-semibold text-slate-200">{sampleName}</div>
+                        <div className="font-semibold text-slate-200">
+                          {sampleName}
+                        </div>
                         <div className="text-[10px] text-[#64748b]">
-                          Coords: [{coords[0]}, {coords[1]}] // {sample.rockType}
+                          Coords: [{coords[0]}, {coords[1]}] //{" "}
+                          {sample.rockType}
                         </div>
                       </div>
                       {sample.isCollected ? (
@@ -640,15 +733,18 @@ export const PlanetarySimulatorPage: React.FC = () => {
               <div
                 className={`p-3 rounded-xl border ${
                   debriefResult.isPassed || debriefResult.passed
-                    ? 'bg-emerald-950 border-emerald-500 text-emerald-400'
-                    : 'bg-rose-950 border-rose-500 text-rose-400'
+                    ? "bg-emerald-950 border-emerald-500 text-emerald-400"
+                    : "bg-rose-950 border-rose-500 text-rose-400"
                 }`}
               >
                 <Award className="w-6 h-6" />
               </div>
               <div>
                 <h3 className="text-lg font-bold text-white font-mono">
-                  MISSION DEBRIEFING: {debriefResult.isPassed || debriefResult.passed ? 'SUCCESSFUL' : 'EVALUATION PENDING'}
+                  MISSION DEBRIEFING:{" "}
+                  {debriefResult.isPassed || debriefResult.passed
+                    ? "SUCCESSFUL"
+                    : "EVALUATION PENDING"}
                 </h3>
                 <p className="text-xs font-mono text-[#94a3b8]">
                   Surface Exploration Operations Command
@@ -658,25 +754,34 @@ export const PlanetarySimulatorPage: React.FC = () => {
 
             <div className="p-4 rounded-xl bg-[#050914] border border-[#1e293b] space-y-3 font-mono text-xs">
               <div className="flex justify-between items-center">
-                <span className="text-[#94a3b8]">MISSION EVALUATION SCORE:</span>
+                <span className="text-[#94a3b8]">
+                  MISSION EVALUATION SCORE:
+                </span>
                 <span
                   className={`text-lg font-bold ${
-                    debriefResult.isPassed || debriefResult.passed ? 'text-emerald-400' : 'text-amber-400'
+                    debriefResult.isPassed || debriefResult.passed
+                      ? "text-emerald-400"
+                      : "text-amber-400"
                   }`}
                 >
                   {debriefResult.score}%
                 </span>
               </div>
               <div className="border-t border-[#1e293b] pt-2">
-                <span className="text-[#64748b]">FLIGHT DIRECTOR ASSESSMENT:</span>
+                <span className="text-[#64748b]">
+                  FLIGHT DIRECTOR ASSESSMENT:
+                </span>
                 <p className="text-slate-200 mt-1">
-                  {debriefResult.flightDirectorComments || debriefResult.flightDirectorDebrief}
+                  {debriefResult.flightDirectorComments ||
+                    debriefResult.flightDirectorDebrief}
                 </p>
               </div>
               <div className="border-t border-[#1e293b] pt-2">
                 <span className="text-[#64748b]">OPERATION NOTES:</span>
                 <p className="text-slate-200 mt-1">
-                  {debriefResult.debriefNotes || (debriefResult.keyDiscoveries && debriefResult.keyDiscoveries.join(' '))}
+                  {debriefResult.debriefNotes ||
+                    (debriefResult.keyDiscoveries &&
+                      debriefResult.keyDiscoveries.join(" "))}
                 </p>
               </div>
             </div>
