@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import {
   BookOpen,
   Clock,
@@ -15,18 +15,18 @@ import {
   Compass,
   Activity,
   Layers,
-  ArrowRight
-} from 'lucide-react';
-import { trainingApi } from '../services/api/trainingApi';
-import type { TrainingModule, LessonSummary } from '../types/training';
-import { MissionControl3D } from '../components/three/MissionControl3D';
+  ArrowRight,
+} from "lucide-react";
+import { trainingApi } from "../services/api/trainingApi";
+import type { TrainingModule, LessonSummary } from "../types/training";
+import { MissionControl3D } from "../components/three/MissionControl3D";
 
 export const MissionPlanningPage: React.FC = () => {
   const [moduleData, setModuleData] = useState<TrainingModule | null>(null);
   const [lessons, setLessons] = useState<LessonSummary[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
-  const moduleId = '60606060-6060-6060-6060-606060606060'; // Seeded Module 06 GUID
+  const moduleId = "60606060-6060-6060-6060-606060606060"; // Seeded Module 06 GUID
 
   const fetchModuleAndLessons = async () => {
     setIsLoading(true);
@@ -38,7 +38,7 @@ export const MissionPlanningPage: React.FC = () => {
       setModuleData(mod);
       setLessons(lessonList);
     } catch (err) {
-      console.error('Failed to load Module 06 details:', err);
+      console.error("Failed to load Module 06 details:", err);
     } finally {
       setIsLoading(false);
     }
@@ -49,7 +49,10 @@ export const MissionPlanningPage: React.FC = () => {
   }, []);
 
   const completedCount = lessons.filter((l) => l.isCompleted).length;
-  const progressPct = lessons.length > 0 ? Math.round((completedCount / lessons.length) * 100) : 0;
+  const progressPct =
+    lessons.length > 0
+      ? Math.round((completedCount / lessons.length) * 100)
+      : 0;
 
   const lessonIcons = [
     <Target key="1" className="w-4 h-4 text-cyan-400" />,
@@ -118,10 +121,11 @@ export const MissionPlanningPage: React.FC = () => {
           </h1>
 
           <p className="text-sm md:text-base text-[#94A3B8] leading-relaxed">
-            Master how complex crewed and robotic spaceflights are architected, synchronized,
-            and directed. Construct end-to-end mission plans, critical path timelines,
-            multidisciplinary crew rosters, and deep space comms networks. Take charge of the
-            Mission Control flight consoles (FLIGHT, CAPCOM, EECOM, FDO) to manage real-time anomalies.
+            Master how complex crewed and robotic spaceflights are architected,
+            synchronized, and directed. Construct end-to-end mission plans,
+            critical path timelines, multidisciplinary crew rosters, and deep
+            space comms networks. Take charge of the Mission Control flight
+            consoles (FLIGHT, CAPCOM, EECOM, FDO) to manage real-time anomalies.
           </p>
 
           {/* Module Progress Bar */}
@@ -180,7 +184,9 @@ export const MissionPlanningPage: React.FC = () => {
 
                   <div className="flex items-start gap-3">
                     <div className="p-2 rounded-lg bg-[#0f172a] border border-[#1e293b] group-hover:border-cyan-500/40 transition-colors">
-                      {lessonIcons[index] || <Target className="w-4 h-4 text-cyan-400" />}
+                      {lessonIcons[index] || (
+                        <Target className="w-4 h-4 text-cyan-400" />
+                      )}
                     </div>
                     <div>
                       <h3 className="font-mono text-sm font-bold text-white group-hover:text-cyan-300 transition-colors line-clamp-1">
@@ -216,7 +222,8 @@ export const MissionPlanningPage: React.FC = () => {
             <span>Interactive 3D Spotlight: Mission Operations Console</span>
           </div>
           <span className="text-xs font-mono text-[#64748b]">
-            Multi-Station Flight Controller CAD Simulator // Interactive Controls
+            Multi-Station Flight Controller CAD Simulator // Interactive
+            Controls
           </span>
         </div>
 
