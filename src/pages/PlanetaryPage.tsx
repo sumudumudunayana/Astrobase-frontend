@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import {
   BookOpen,
   Clock,
@@ -16,17 +16,17 @@ import {
   Sun,
   Radio,
   Disc,
-} from 'lucide-react';
-import { trainingApi } from '../services/api/trainingApi';
-import type { TrainingModule, LessonSummary } from '../types/training';
-import { PlanetaryGeology3D } from '../components/three/PlanetaryGeology3D';
+} from "lucide-react";
+import { trainingApi } from "../services/api/trainingApi";
+import type { TrainingModule, LessonSummary } from "../types/training";
+import { PlanetaryGeology3D } from "../components/three/PlanetaryGeology3D";
 
 export const PlanetaryPage: React.FC = () => {
   const [moduleData, setModuleData] = useState<TrainingModule | null>(null);
   const [lessons, setLessons] = useState<LessonSummary[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
-  const moduleId = '50505050-5050-5050-5050-505050505050'; // Seeded Module 05 GUID
+  const moduleId = "50505050-5050-5050-5050-505050505050"; // Seeded Module 05 GUID
 
   const fetchModuleAndLessons = async () => {
     setIsLoading(true);
@@ -38,7 +38,7 @@ export const PlanetaryPage: React.FC = () => {
       setModuleData(mod);
       setLessons(lessonList);
     } catch (err) {
-      console.error('Failed to load Module 05 details:', err);
+      console.error("Failed to load Module 05 details:", err);
     } finally {
       setIsLoading(false);
     }
@@ -49,7 +49,10 @@ export const PlanetaryPage: React.FC = () => {
   }, []);
 
   const completedCount = lessons.filter((l) => l.isCompleted).length;
-  const progressPct = lessons.length > 0 ? Math.round((completedCount / lessons.length) * 100) : 0;
+  const progressPct =
+    lessons.length > 0
+      ? Math.round((completedCount / lessons.length) * 100)
+      : 0;
 
   const lessonIcons = [
     <Mountain key="1" className="w-4 h-4 text-cyan-400" />,
@@ -107,10 +110,11 @@ export const PlanetaryPage: React.FC = () => {
           </h1>
 
           <p className="text-sm md:text-base text-[#94A3B8] leading-relaxed">
-            Master the scientific principles, environmental hazards, robotic rover mobility,
-            and sampling curation protocols required to explore the Moon and Mars. Investigate
-            planetary stratigraphy, traverse planning with PLSS walk-back constraints, and landing
-            site trade studies.
+            Master the scientific principles, environmental hazards, robotic
+            rover mobility, and sampling curation protocols required to explore
+            the Moon and Mars. Investigate planetary stratigraphy, traverse
+            planning with PLSS walk-back constraints, and landing site trade
+            studies.
           </p>
 
           {/* Module Progress Bar */}
@@ -169,7 +173,9 @@ export const PlanetaryPage: React.FC = () => {
 
                   <div className="flex items-start gap-3">
                     <div className="p-2 rounded-lg bg-[#0f172a] border border-[#1e293b] group-hover:border-cyan-500/40 transition-colors">
-                      {lessonIcons[index] || <Globe2 className="w-4 h-4 text-cyan-400" />}
+                      {lessonIcons[index] || (
+                        <Globe2 className="w-4 h-4 text-cyan-400" />
+                      )}
                     </div>
                     <div>
                       <h3 className="font-mono text-sm font-bold text-white group-hover:text-cyan-300 transition-colors line-clamp-1">
