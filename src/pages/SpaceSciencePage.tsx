@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import {
   BookOpen,
   Clock,
@@ -13,17 +13,17 @@ import {
   FileText,
   Activity,
   Compass,
-} from 'lucide-react';
-import { trainingApi } from '../services/api/trainingApi';
-import type { TrainingModule, LessonSummary } from '../types/training';
-import { MicrogravityResearch3D } from '../components/three/MicrogravityResearch3D';
+} from "lucide-react";
+import { trainingApi } from "../services/api/trainingApi";
+import type { TrainingModule, LessonSummary } from "../types/training";
+import { MicrogravityResearch3D } from "../components/three/MicrogravityResearch3D";
 
 export const SpaceSciencePage: React.FC = () => {
   const [moduleData, setModuleData] = useState<TrainingModule | null>(null);
   const [lessons, setLessons] = useState<LessonSummary[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
-  const moduleId = '70707070-7070-7070-7070-707070707070'; // Seeded Module 07 GUID
+  const moduleId = "70707070-7070-7070-7070-707070707070"; // Seeded Module 07 GUID
 
   const fetchModuleAndLessons = async () => {
     setIsLoading(true);
@@ -35,7 +35,7 @@ export const SpaceSciencePage: React.FC = () => {
       setModuleData(mod);
       setLessons(lessonList);
     } catch (err) {
-      console.error('Failed to load Module 07 details:', err);
+      console.error("Failed to load Module 07 details:", err);
     } finally {
       setIsLoading(false);
     }
@@ -46,7 +46,10 @@ export const SpaceSciencePage: React.FC = () => {
   }, []);
 
   const completedCount = lessons.filter((l) => l.isCompleted).length;
-  const progressPct = lessons.length > 0 ? Math.round((completedCount / lessons.length) * 100) : 0;
+  const progressPct =
+    lessons.length > 0
+      ? Math.round((completedCount / lessons.length) * 100)
+      : 0;
 
   const lessonIcons = [
     <FlaskConical key="1" className="w-4 h-4 text-cyan-400" />,
@@ -93,8 +96,7 @@ export const SpaceSciencePage: React.FC = () => {
               Difficulty: Intermediate / Advanced
             </span>
             <span className="px-3 py-1 rounded-full bg-[#1e293b] text-slate-300 font-mono text-xs flex items-center gap-1.5">
-              <Clock className="w-3.5 h-3.5 text-cyan-400" />
-              6 Hours Est.
+              <Clock className="w-3.5 h-3.5 text-cyan-400" />6 Hours Est.
             </span>
           </div>
 
@@ -103,9 +105,10 @@ export const SpaceSciencePage: React.FC = () => {
           </h1>
 
           <p className="text-sm md:text-base text-[#94A3B8] leading-relaxed">
-            Master the fundamentals of scientific research in microgravity, interfacial fluid
-            mechanics, macromolecular protein crystallography, cellular gravitropism, planetary
-            spectroscopy, and the formal IMRAD peer-reviewed reporting architecture.
+            Master the fundamentals of scientific research in microgravity,
+            interfacial fluid mechanics, macromolecular protein crystallography,
+            cellular gravitropism, planetary spectroscopy, and the formal IMRAD
+            peer-reviewed reporting architecture.
           </p>
 
           {/* Module Progress Bar */}
@@ -164,7 +167,9 @@ export const SpaceSciencePage: React.FC = () => {
 
                   <div className="flex items-start gap-3">
                     <div className="p-2 rounded-lg bg-[#0f172a] border border-[#1e293b] group-hover:border-cyan-500/40 transition-colors">
-                      {lessonIcons[index] || <FlaskConical className="w-4 h-4 text-cyan-400" />}
+                      {lessonIcons[index] || (
+                        <FlaskConical className="w-4 h-4 text-cyan-400" />
+                      )}
                     </div>
                     <div>
                       <h3 className="font-mono text-sm font-bold text-white group-hover:text-cyan-300 transition-colors line-clamp-1">
@@ -197,7 +202,9 @@ export const SpaceSciencePage: React.FC = () => {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 font-mono text-sm uppercase tracking-wider text-slate-300">
             <Activity className="w-4 h-4 text-cyan-400" />
-            <span>Interactive 3D Spotlight: Dual-Chamber Microgravity Physics</span>
+            <span>
+              Interactive 3D Spotlight: Dual-Chamber Microgravity Physics
+            </span>
           </div>
           <span className="text-xs font-mono text-[#64748b]">
             Earth 1.0g vs Microgravity 10^-4g // Live Gravity Vector Regulator
