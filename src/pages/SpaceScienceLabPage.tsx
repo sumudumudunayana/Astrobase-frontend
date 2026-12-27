@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import {
   FlaskConical,
   Atom,
@@ -21,46 +21,57 @@ import {
   Sparkles,
   Bot,
   HelpCircle,
-} from 'lucide-react';
-import { spaceScienceApi } from '../services/api/spaceScienceApi';
+} from "lucide-react";
+import { spaceScienceApi } from "../services/api/spaceScienceApi";
 import type {
   ScientificExperiment,
   ScientificDataset,
   ResearchReport,
   RunExperimentResponse,
   SubmitReportResponse,
-} from '../types/training';
-import { toast } from 'sonner';
+} from "../types/training";
+import { toast } from "sonner";
 
 // 3D Simulations
-import { SpaceExperiment3D } from '../components/three/SpaceExperiment3D';
-import { MicrogravityResearch3D } from '../components/three/MicrogravityResearch3D';
-import { SpaceBiology3D } from '../components/three/SpaceBiology3D';
-import { PlanetaryResearch3D } from '../components/three/PlanetaryResearch3D';
-import { DataCollection3D } from '../components/three/DataCollection3D';
-import { ScientificReporting3D } from '../components/three/ScientificReporting3D';
+import { SpaceExperiment3D } from "../components/three/SpaceExperiment3D";
+import { MicrogravityResearch3D } from "../components/three/MicrogravityResearch3D";
+import { SpaceBiology3D } from "../components/three/SpaceBiology3D";
+import { PlanetaryResearch3D } from "../components/three/PlanetaryResearch3D";
+import { DataCollection3D } from "../components/three/DataCollection3D";
+import { ScientificReporting3D } from "../components/three/ScientificReporting3D";
 
-type LabStation = 'EXPERIMENT' | 'MICROGRAVITY' | 'BIOLOGY' | 'PLANETARY' | 'ANALYSIS' | 'REPORT';
+type LabStation =
+  | "EXPERIMENT"
+  | "MICROGRAVITY"
+  | "BIOLOGY"
+  | "PLANETARY"
+  | "ANALYSIS"
+  | "REPORT";
 
 export const SpaceScienceLabPage: React.FC = () => {
-  const [activeStation, setActiveStation] = useState<LabStation>('EXPERIMENT');
+  const [activeStation, setActiveStation] = useState<LabStation>("EXPERIMENT");
   const [experiments, setExperiments] = useState<ScientificExperiment[]>([]);
-  const [currentExp, setCurrentExp] = useState<ScientificExperiment | null>(null);
+  const [currentExp, setCurrentExp] = useState<ScientificExperiment | null>(
+    null,
+  );
   const [datasets, setDatasets] = useState<ScientificDataset[]>([]);
-  const [selectedDataset, setSelectedDataset] = useState<ScientificDataset | null>(null);
+  const [selectedDataset, setSelectedDataset] =
+    useState<ScientificDataset | null>(null);
   const [report, setReport] = useState<ResearchReport | null>(null);
 
   const [isLoading, setIsLoading] = useState(true);
   const [isRunning, setIsRunning] = useState(false);
   const [isSubmittingReport, setIsSubmittingReport] = useState(false);
-  const [lastRunResult, setLastRunResult] = useState<RunExperimentResponse | null>(null);
-  const [reportFeedback, setReportFeedback] = useState<SubmitReportResponse | null>(null);
+  const [lastRunResult, setLastRunResult] =
+    useState<RunExperimentResponse | null>(null);
+  const [reportFeedback, setReportFeedback] =
+    useState<SubmitReportResponse | null>(null);
   const [showAiAssistant, setShowAiAssistant] = useState(false);
-  const [aiQuery, setAiQuery] = useState('');
+  const [aiQuery, setAiQuery] = useState("");
   const [aiAnswers, setAiAnswers] = useState<Array<{ q: string; a: string }>>([
     {
-      q: 'Why do protein crystals grow better in microgravity?',
-      a: 'On Earth, buoyancy-driven natural convection creates turbulent plumes that perturb growing crystal faces, and gravitational sedimentation drops crystals onto the container floor. In microgravity, convection and sedimentation are suppressed, so protein molecules arrive exclusively via slow, ordered diffusion, resulting in fewer lattice dislocations and superior X-ray diffraction resolution (< 1.3 Å).',
+      q: "Why do protein crystals grow better in microgravity?",
+      a: "On Earth, buoyancy-driven natural convection creates turbulent plumes that perturb growing crystal faces, and gravitational sedimentation drops crystals onto the container floor. In microgravity, convection and sedimentation are suppressed, so protein molecules arrive exclusively via slow, ordered diffusion, resulting in fewer lattice dislocations and superior X-ray diffraction resolution (< 1.3 Å).",
     },
   ]);
 
@@ -79,8 +90,8 @@ export const SpaceScienceLabPage: React.FC = () => {
         }
         setReport(templates.defaultReportTemplate);
       } catch (err) {
-        console.error('Failed to load science laboratory templates:', err);
-        toast.error('Could not load laboratory environment templates.');
+        console.error("Failed to load science laboratory templates:", err);
+        toast.error("Could not load laboratory environment templates.");
       } finally {
         setIsLoading(false);
       }
@@ -119,14 +130,14 @@ export const SpaceScienceLabPage: React.FC = () => {
               observations: response.observations,
               statisticalSummaries: response.statisticalSummaries,
               resultsSummary: response.resultsSummary,
-              status: 'COMPLETED',
+              status: "COMPLETED",
             }
-          : prev
+          : prev,
       );
-      toast.success('Simulation executed! Scientific telemetry collected.');
+      toast.success("Simulation executed! Scientific telemetry collected.");
     } catch (err) {
       console.error(err);
-      toast.error('Simulation execution failed.');
+      toast.error("Simulation execution failed.");
     } finally {
       setIsRunning(false);
     }
@@ -147,13 +158,17 @@ export const SpaceScienceLabPage: React.FC = () => {
 
       setReportFeedback(res);
       if (res.isApproved) {
-        toast.success(`Peer Review Approved! Score: ${res.score}/100 (${res.percentage}%)`);
+        toast.success(
+          `Peer Review Approved! Score: ${res.score}/100 (${res.percentage}%)`,
+        );
       } else {
-        toast.warning(`Peer Review Revision Requested: Score ${res.score}/100.`);
+        toast.warning(
+          `Peer Review Revision Requested: Score ${res.score}/100.`,
+        );
       }
     } catch (err) {
       console.error(err);
-      toast.error('Failed to submit research report.');
+      toast.error("Failed to submit research report.");
     } finally {
       setIsSubmittingReport(false);
     }
@@ -163,24 +178,32 @@ export const SpaceScienceLabPage: React.FC = () => {
     if (!aiQuery.trim()) return;
     const lower = aiQuery.toLowerCase();
     let reply =
-      'According to NASA Physical Sciences protocols, experimental variables must be tightly isolated with synchronous ground controls to verify that observed variations are solely attributable to the microgravity regime.';
+      "According to NASA Physical Sciences protocols, experimental variables must be tightly isolated with synchronous ground controls to verify that observed variations are solely attributable to the microgravity regime.";
 
-    if (lower.includes('marangoni') || lower.includes('surface tension')) {
+    if (lower.includes("marangoni") || lower.includes("surface tension")) {
       reply =
-        'Marangoni convection is mass transfer driven by surface tension gradients resulting from temperature or solute concentration differentials across a liquid interface. In microgravity, where buoyancy is absent, Marangoni flow becomes the primary driver of fluid circulation.';
-    } else if (lower.includes('statolith') || lower.includes('plant') || lower.includes('gravitropism')) {
+        "Marangoni convection is mass transfer driven by surface tension gradients resulting from temperature or solute concentration differentials across a liquid interface. In microgravity, where buoyancy is absent, Marangoni flow becomes the primary driver of fluid circulation.";
+    } else if (
+      lower.includes("statolith") ||
+      lower.includes("plant") ||
+      lower.includes("gravitropism")
+    ) {
       reply =
-        'In plant root cap columella cells, dense starch-filled amyloplasts (statoliths) act as gravity sensors. In microgravity, they float freely rather than sedimenting onto basal membranes, causing root trajectories to skew in waving circumnutation unless guided by directional LED illumination (phototropism).';
-    } else if (lower.includes('clay') || lower.includes('mars') || lower.includes('spectroscopy')) {
+        "In plant root cap columella cells, dense starch-filled amyloplasts (statoliths) act as gravity sensors. In microgravity, they float freely rather than sedimenting onto basal membranes, causing root trajectories to skew in waving circumnutation unless guided by directional LED illumination (phototropism).";
+    } else if (
+      lower.includes("clay") ||
+      lower.includes("mars") ||
+      lower.includes("spectroscopy")
+    ) {
       reply =
-        'Hydrated phyllosilicates (smectite clays) on Mars display diagnostic infrared absorption bands at 1.4 µm (O-H stretch) and 1.9 µm (H2O molecule combination band). These bands confirm prolonged aqueous interaction, indicative of past habitable lacustrine environments.';
-    } else if (lower.includes('report') || lower.includes('imrad')) {
+        "Hydrated phyllosilicates (smectite clays) on Mars display diagnostic infrared absorption bands at 1.4 µm (O-H stretch) and 1.9 µm (H2O molecule combination band). These bands confirm prolonged aqueous interaction, indicative of past habitable lacustrine environments.";
+    } else if (lower.includes("report") || lower.includes("imrad")) {
       reply =
-        'A rigorous scientific report follows the IMRAD architecture (Introduction, Methodology, Results, And Discussion). Ensure your hypothesis is falsifiable, experimental conditions are reproducible, all data points have physical units, and limitations are transparently acknowledged.';
+        "A rigorous scientific report follows the IMRAD architecture (Introduction, Methodology, Results, And Discussion). Ensure your hypothesis is falsifiable, experimental conditions are reproducible, all data points have physical units, and limitations are transparently acknowledged.";
     }
 
     setAiAnswers((prev) => [{ q: aiQuery, a: reply }, ...prev]);
-    setAiQuery('');
+    setAiQuery("");
   };
 
   return (
@@ -193,11 +216,16 @@ export const SpaceScienceLabPage: React.FC = () => {
               Training Academy
             </Link>
             <span>/</span>
-            <Link to="/academy/space-science" className="hover:text-cyan-400 transition-colors">
+            <Link
+              to="/academy/space-science"
+              className="hover:text-cyan-400 transition-colors"
+            >
               Module 07
             </Link>
             <span>/</span>
-            <span className="text-cyan-400 font-semibold">Space Science Laboratory</span>
+            <span className="text-cyan-400 font-semibold">
+              Space Science Laboratory
+            </span>
           </div>
           <h1 className="text-2xl font-black font-mono tracking-wide text-white flex items-center gap-2.5">
             <FlaskConical className="w-6 h-6 text-cyan-400" />
@@ -210,8 +238,8 @@ export const SpaceScienceLabPage: React.FC = () => {
           onClick={() => setShowAiAssistant(!showAiAssistant)}
           className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-mono font-semibold transition-all ${
             showAiAssistant
-              ? 'bg-purple-600 text-white shadow-lg shadow-purple-900/40'
-              : 'bg-[#0f172a] text-slate-300 border border-purple-800/60 hover:bg-[#1e1b4b]'
+              ? "bg-purple-600 text-white shadow-lg shadow-purple-900/40"
+              : "bg-[#0f172a] text-slate-300 border border-purple-800/60 hover:bg-[#1e1b4b]"
           }`}
         >
           <Bot className="w-4 h-4 text-purple-400" />
@@ -222,12 +250,24 @@ export const SpaceScienceLabPage: React.FC = () => {
       {/* Station Navigation Tab Bar */}
       <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-slate-800">
         {[
-          { key: 'EXPERIMENT', label: '1. Experiment Station', icon: FlaskConical },
-          { key: 'MICROGRAVITY', label: '2. Microgravity Lab 3D', icon: Atom },
-          { key: 'BIOLOGY', label: '3. Space Biology Lab 3D', icon: Dna },
-          { key: 'PLANETARY', label: '4. Planetary Research 3D', icon: Globe2 },
-          { key: 'ANALYSIS', label: '5. Data Analysis Workspace', icon: BarChart3 },
-          { key: 'REPORT', label: '6. Scientific Report Builder', icon: FileText },
+          {
+            key: "EXPERIMENT",
+            label: "1. Experiment Station",
+            icon: FlaskConical,
+          },
+          { key: "MICROGRAVITY", label: "2. Microgravity Lab 3D", icon: Atom },
+          { key: "BIOLOGY", label: "3. Space Biology Lab 3D", icon: Dna },
+          { key: "PLANETARY", label: "4. Planetary Research 3D", icon: Globe2 },
+          {
+            key: "ANALYSIS",
+            label: "5. Data Analysis Workspace",
+            icon: BarChart3,
+          },
+          {
+            key: "REPORT",
+            label: "6. Scientific Report Builder",
+            icon: FileText,
+          },
         ].map((tab) => {
           const Icon = tab.icon;
           const isActive = activeStation === tab.key;
@@ -237,8 +277,8 @@ export const SpaceScienceLabPage: React.FC = () => {
               onClick={() => setActiveStation(tab.key as LabStation)}
               className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-mono text-xs font-semibold whitespace-nowrap transition-all ${
                 isActive
-                  ? 'bg-cyan-600 text-white shadow-lg shadow-cyan-900/40 scale-105'
-                  : 'bg-[#0a101d] text-slate-400 border border-slate-800 hover:text-white hover:bg-[#0f172a]'
+                  ? "bg-cyan-600 text-white shadow-lg shadow-cyan-900/40 scale-105"
+                  : "bg-[#0a101d] text-slate-400 border border-slate-800 hover:text-white hover:bg-[#0f172a]"
               }`}
             >
               <Icon className="w-4 h-4" />
@@ -253,7 +293,7 @@ export const SpaceScienceLabPage: React.FC = () => {
         {/* ========================================================
             STATION 1: EXPERIMENT STATION
            ======================================================== */}
-        {activeStation === 'EXPERIMENT' && (
+        {activeStation === "EXPERIMENT" && (
           <div className="space-y-6">
             {/* Experiment Picker Banner */}
             <div className="bg-[#081220] border border-cyan-800/40 p-5 rounded-2xl space-y-4">
@@ -262,23 +302,45 @@ export const SpaceScienceLabPage: React.FC = () => {
               </span>
               <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
                 {[
-                  { type: 'CRYSTAL_GROWTH', title: 'Lysozyme Crystal', icon: Atom },
-                  { type: 'FLUID_PHYSICS', title: 'Capillary Flow', icon: FlaskConical },
-                  { type: 'PLANT_BIOLOGY', title: 'Arabidopsis Roots', icon: Dna },
-                  { type: 'MICROBIAL_BEHAVIOR', title: 'Bacterial Biofilm', icon: Sparkles },
-                  { type: 'PLANETARY_SAMPLE', title: 'Regolith Core', icon: Globe2 },
+                  {
+                    type: "CRYSTAL_GROWTH",
+                    title: "Lysozyme Crystal",
+                    icon: Atom,
+                  },
+                  {
+                    type: "FLUID_PHYSICS",
+                    title: "Capillary Flow",
+                    icon: FlaskConical,
+                  },
+                  {
+                    type: "PLANT_BIOLOGY",
+                    title: "Arabidopsis Roots",
+                    icon: Dna,
+                  },
+                  {
+                    type: "MICROBIAL_BEHAVIOR",
+                    title: "Bacterial Biofilm",
+                    icon: Sparkles,
+                  },
+                  {
+                    type: "PLANETARY_SAMPLE",
+                    title: "Regolith Core",
+                    icon: Globe2,
+                  },
                 ].map((item) => (
                   <button
                     key={item.type}
                     onClick={() => handleSelectExperiment(item.type)}
                     className={`p-3 rounded-xl border text-left space-y-2 transition-all ${
                       currentExp?.type === item.type
-                        ? 'bg-cyan-950/80 border-cyan-500 shadow-lg shadow-cyan-950/50'
-                        : 'bg-[#0f172a]/60 border-slate-800 hover:border-slate-700'
+                        ? "bg-cyan-950/80 border-cyan-500 shadow-lg shadow-cyan-950/50"
+                        : "bg-[#0f172a]/60 border-slate-800 hover:border-slate-700"
                     }`}
                   >
                     <item.icon className="w-4 h-4 text-cyan-400" />
-                    <div className="font-mono text-xs font-bold text-white">{item.title}</div>
+                    <div className="font-mono text-xs font-bold text-white">
+                      {item.title}
+                    </div>
                   </button>
                 ))}
               </div>
@@ -301,12 +363,16 @@ export const SpaceScienceLabPage: React.FC = () => {
                   </div>
 
                   <div className="space-y-2 text-xs">
-                    <span className="text-slate-400 font-mono block">Research Question:</span>
+                    <span className="text-slate-400 font-mono block">
+                      Research Question:
+                    </span>
                     <p className="text-slate-200 bg-[#0f172a] p-3 rounded-lg border border-slate-800">
                       {currentExp.researchQuestion}
                     </p>
 
-                    <span className="text-slate-400 font-mono block pt-1">Falsifiable Hypothesis:</span>
+                    <span className="text-slate-400 font-mono block pt-1">
+                      Falsifiable Hypothesis:
+                    </span>
                     <p className="text-cyan-200 bg-[#0f172a] p-3 rounded-lg border border-cyan-900/40 font-mono">
                       {currentExp.hypothesis}
                     </p>
@@ -318,7 +384,11 @@ export const SpaceScienceLabPage: React.FC = () => {
                     className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-mono text-xs font-bold tracking-wider shadow-lg shadow-cyan-900/40 flex items-center justify-center gap-2 transition-all disabled:opacity-60"
                   >
                     <Play className="w-4 h-4 fill-current" />
-                    <span>{isRunning ? 'EXECUTING ORBITAL SIMULATION...' : 'EXECUTE EXPERIMENT RUN'}</span>
+                    <span>
+                      {isRunning
+                        ? "EXECUTING ORBITAL SIMULATION..."
+                        : "EXECUTE EXPERIMENT RUN"}
+                    </span>
                   </button>
                 </div>
 
@@ -338,7 +408,8 @@ export const SpaceScienceLabPage: React.FC = () => {
                       <Atom className="w-8 h-8 mx-auto opacity-40 animate-pulse text-cyan-400" />
                       <p>Awaiting simulation execution.</p>
                       <p className="text-[11px] text-slate-600">
-                        Click 'Execute Experiment Run' to collect authoritative microgravity data.
+                        Click 'Execute Experiment Run' to collect authoritative
+                        microgravity data.
                       </p>
                     </div>
                   ) : (
@@ -349,10 +420,16 @@ export const SpaceScienceLabPage: React.FC = () => {
                           className="bg-[#0f172a] p-3 rounded-lg border border-slate-800 space-y-1"
                         >
                           <div className="flex items-center justify-between text-[10px] font-mono">
-                            <span className="text-cyan-400 font-bold uppercase">{obs.category}</span>
-                            <span className="text-slate-400">{obs.timestampHours} Hours MET</span>
+                            <span className="text-cyan-400 font-bold uppercase">
+                              {obs.category}
+                            </span>
+                            <span className="text-slate-400">
+                              {obs.timestampHours} Hours MET
+                            </span>
                           </div>
-                          <p className="text-xs text-slate-200">{obs.description}</p>
+                          <p className="text-xs text-slate-200">
+                            {obs.description}
+                          </p>
                           <span className="text-[11px] text-emerald-400 font-mono block">
                             Significance: {obs.significance}
                           </span>
@@ -369,7 +446,7 @@ export const SpaceScienceLabPage: React.FC = () => {
         {/* ========================================================
             STATION 2: MICROGRAVITY LABORATORY 3D
            ======================================================== */}
-        {activeStation === 'MICROGRAVITY' && (
+        {activeStation === "MICROGRAVITY" && (
           <div className="space-y-4">
             <MicrogravityResearch3D />
           </div>
@@ -378,7 +455,7 @@ export const SpaceScienceLabPage: React.FC = () => {
         {/* ========================================================
             STATION 3: SPACE BIOLOGY LABORATORY 3D
            ======================================================== */}
-        {activeStation === 'BIOLOGY' && (
+        {activeStation === "BIOLOGY" && (
           <div className="space-y-4">
             <SpaceBiology3D />
           </div>
@@ -387,7 +464,7 @@ export const SpaceScienceLabPage: React.FC = () => {
         {/* ========================================================
             STATION 4: PLANETARY RESEARCH 3D
            ======================================================== */}
-        {activeStation === 'PLANETARY' && (
+        {activeStation === "PLANETARY" && (
           <div className="space-y-4">
             <PlanetaryResearch3D />
           </div>
@@ -396,7 +473,7 @@ export const SpaceScienceLabPage: React.FC = () => {
         {/* ========================================================
             STATION 5: DATA ANALYSIS WORKSPACE
            ======================================================== */}
-        {activeStation === 'ANALYSIS' && (
+        {activeStation === "ANALYSIS" && (
           <div className="space-y-6">
             <DataCollection3D />
 
@@ -423,23 +500,36 @@ export const SpaceScienceLabPage: React.FC = () => {
                       <tr>
                         <th className="p-3">Sample Index</th>
                         <th className="p-3">Time (Hours)</th>
-                        <th className="p-3 text-amber-400">Ground Control 1.0g</th>
-                        <th className="p-3 text-cyan-400">Spaceflight 10^-4g</th>
+                        <th className="p-3 text-amber-400">
+                          Ground Control 1.0g
+                        </th>
+                        <th className="p-3 text-cyan-400">
+                          Spaceflight 10^-4g
+                        </th>
                         <th className="p-3">Delta Comparison</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-800">
                       {selectedDataset.groundControlData.map((pt, i) => {
-                        const spacePt = selectedDataset.spaceflightData[i] || { y: 0 };
-                        const delta = Math.round((spacePt.y - pt.y) * 100) / 100;
+                        const spacePt = selectedDataset.spaceflightData[i] || {
+                          y: 0,
+                        };
+                        const delta =
+                          Math.round((spacePt.y - pt.y) * 100) / 100;
                         return (
                           <tr key={i} className="hover:bg-[#0f172a]/50">
-                            <td className="p-3 text-slate-400">Sample #{i + 1}</td>
+                            <td className="p-3 text-slate-400">
+                              Sample #{i + 1}
+                            </td>
                             <td className="p-3 text-white font-bold">{pt.x}</td>
                             <td className="p-3 text-amber-300">{pt.y} Å</td>
-                            <td className="p-3 text-cyan-300 font-bold">{spacePt.y} Å</td>
+                            <td className="p-3 text-cyan-300 font-bold">
+                              {spacePt.y} Å
+                            </td>
                             <td className="p-3 text-emerald-400">
-                              {delta < 0 ? `${delta} Å (Resolution Superior)` : `+${delta} Å`}
+                              {delta < 0
+                                ? `${delta} Å (Resolution Superior)`
+                                : `+${delta} Å`}
                             </td>
                           </tr>
                         );
@@ -455,7 +545,7 @@ export const SpaceScienceLabPage: React.FC = () => {
         {/* ========================================================
             STATION 6: SCIENTIFIC REPORT BUILDER
            ======================================================== */}
-        {activeStation === 'REPORT' && (
+        {activeStation === "REPORT" && (
           <div className="space-y-6">
             <ScientificReporting3D />
 
@@ -477,7 +567,11 @@ export const SpaceScienceLabPage: React.FC = () => {
                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-mono text-xs font-bold tracking-wide shadow-lg shadow-emerald-900/30 transition-all hover:scale-105 active:scale-95 disabled:opacity-60"
                   >
                     <Send className="w-4 h-4" />
-                    <span>{isSubmittingReport ? 'SUBMITTING TO PEER REVIEW...' : 'SUBMIT REPORT FOR EVALUATION'}</span>
+                    <span>
+                      {isSubmittingReport
+                        ? "SUBMITTING TO PEER REVIEW..."
+                        : "SUBMIT REPORT FOR EVALUATION"}
+                    </span>
                   </button>
                 </div>
 
@@ -486,8 +580,8 @@ export const SpaceScienceLabPage: React.FC = () => {
                   <div
                     className={`p-5 rounded-xl border space-y-3 ${
                       reportFeedback.isApproved
-                        ? 'bg-emerald-950/40 border-emerald-500/80 text-emerald-100'
-                        : 'bg-amber-950/40 border-amber-500/80 text-amber-100'
+                        ? "bg-emerald-950/40 border-emerald-500/80 text-emerald-100"
+                        : "bg-amber-950/40 border-amber-500/80 text-amber-100"
                     }`}
                   >
                     <div className="flex items-center justify-between">
@@ -495,19 +589,25 @@ export const SpaceScienceLabPage: React.FC = () => {
                         <Award className="w-5 h-5 text-emerald-400" />
                         <span>
                           {reportFeedback.isApproved
-                            ? 'PEER REVIEW ACCEPTED: PUBLICATION GRADE ACHIEVED'
-                            : 'PEER REVIEW FEEDBACK: REVISIONS REQUIRED'}
+                            ? "PEER REVIEW ACCEPTED: PUBLICATION GRADE ACHIEVED"
+                            : "PEER REVIEW FEEDBACK: REVISIONS REQUIRED"}
                         </span>
                       </div>
                       <span className="text-base font-black font-mono">
-                        Score: {reportFeedback.score}/100 ({reportFeedback.percentage}%)
+                        Score: {reportFeedback.score}/100 (
+                        {reportFeedback.percentage}%)
                       </span>
                     </div>
 
                     <div className="space-y-1 text-xs">
-                      <span className="font-mono text-slate-300 block font-semibold">Strengths:</span>
+                      <span className="font-mono text-slate-300 block font-semibold">
+                        Strengths:
+                      </span>
                       {reportFeedback.strengths.map((s, i) => (
-                        <p key={i} className="text-emerald-300 flex items-center gap-1.5">
+                        <p
+                          key={i}
+                          className="text-emerald-300 flex items-center gap-1.5"
+                        >
                           <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                           <span>{s}</span>
                         </p>
@@ -516,9 +616,14 @@ export const SpaceScienceLabPage: React.FC = () => {
 
                     {reportFeedback.suggestedImprovements.length > 0 && (
                       <div className="space-y-1 text-xs pt-1">
-                        <span className="font-mono text-slate-300 block font-semibold">Recommendations:</span>
+                        <span className="font-mono text-slate-300 block font-semibold">
+                          Recommendations:
+                        </span>
                         {reportFeedback.suggestedImprovements.map((imp, i) => (
-                          <p key={i} className="text-amber-300 flex items-center gap-1.5">
+                          <p
+                            key={i}
+                            className="text-amber-300 flex items-center gap-1.5"
+                          >
                             <AlertTriangle className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                             <span>{imp}</span>
                           </p>
@@ -536,9 +641,11 @@ export const SpaceScienceLabPage: React.FC = () => {
                       className="bg-[#0f172a] p-4 rounded-xl border border-slate-800 space-y-2"
                     >
                       <div className="flex items-center justify-between text-xs font-mono">
-                        <span className="text-cyan-400 font-bold uppercase">{sec.title}</span>
+                        <span className="text-cyan-400 font-bold uppercase">
+                          {sec.title}
+                        </span>
                         <span className="text-slate-400">
-                          {sec.content.split(' ').filter(Boolean).length} words
+                          {sec.content.split(" ").filter(Boolean).length} words
                         </span>
                       </div>
                       <textarea
@@ -551,10 +658,10 @@ export const SpaceScienceLabPage: React.FC = () => {
                               ? {
                                   ...prev,
                                   sections: prev.sections.map((s, i) =>
-                                    i === idx ? { ...s, content: val } : s
+                                    i === idx ? { ...s, content: val } : s,
                                   ),
                                 }
-                              : prev
+                              : prev,
                           );
                         }}
                         className="w-full bg-[#070d17] border border-slate-700 rounded-lg p-3 text-xs text-slate-200 font-sans focus:outline-none focus:border-cyan-500 transition-colors"
@@ -574,7 +681,9 @@ export const SpaceScienceLabPage: React.FC = () => {
           <div className="flex items-center justify-between border-b border-purple-900/60 pb-2">
             <div className="flex items-center gap-2">
               <Bot className="w-4 h-4 text-purple-400" />
-              <span className="font-mono text-xs font-bold text-white">AI RESEARCH TUTOR</span>
+              <span className="font-mono text-xs font-bold text-white">
+                AI RESEARCH TUTOR
+              </span>
             </div>
             <button
               onClick={() => setShowAiAssistant(false)}
@@ -585,7 +694,8 @@ export const SpaceScienceLabPage: React.FC = () => {
           </div>
 
           <p className="text-[11px] text-slate-300">
-            Ask any question regarding microgravity physics, variable isolation, statoliths, or report structure.
+            Ask any question regarding microgravity physics, variable isolation,
+            statoliths, or report structure.
           </p>
 
           <div className="flex items-center gap-2">
@@ -594,7 +704,7 @@ export const SpaceScienceLabPage: React.FC = () => {
               placeholder="e.g. What is Marangoni convection?"
               value={aiQuery}
               onChange={(e) => setAiQuery(e.target.value)}
-              onKeyDown={(e) => e.key === 'Enter' && handleAskAi()}
+              onKeyDown={(e) => e.key === "Enter" && handleAskAi()}
               className="flex-1 bg-[#060c18] border border-purple-900 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-purple-400"
             />
             <button
@@ -607,9 +717,16 @@ export const SpaceScienceLabPage: React.FC = () => {
 
           <div className="max-h-60 overflow-y-auto space-y-2 pr-1">
             {aiAnswers.map((item, idx) => (
-              <div key={idx} className="bg-[#0f172a] p-2.5 rounded-lg border border-purple-900/40 text-xs space-y-1">
-                <span className="text-purple-300 font-bold block">{item.q}</span>
-                <p className="text-slate-300 text-[11px] leading-relaxed">{item.a}</p>
+              <div
+                key={idx}
+                className="bg-[#0f172a] p-2.5 rounded-lg border border-purple-900/40 text-xs space-y-1"
+              >
+                <span className="text-purple-300 font-bold block">
+                  {item.q}
+                </span>
+                <p className="text-slate-300 text-[11px] leading-relaxed">
+                  {item.a}
+                </p>
               </div>
             ))}
           </div>
