@@ -1,7 +1,7 @@
-import React from 'react';
-import { SpacesuitViewer3D } from '../components/three/SpacesuitViewer3D';
-import { Shield, ExternalLink } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import React from "react";
+import { SpacesuitViewer3D } from "../components/three/SpacesuitViewer3D";
+import { Shield, ExternalLink } from "lucide-react";
+import { Link } from "react-router-dom";
 
 export const SpacesuitPage: React.FC = () => {
   return (
@@ -18,9 +18,10 @@ export const SpacesuitPage: React.FC = () => {
           </h1>
 
           <p className="text-sm md:text-base text-[#94A3B8] leading-relaxed mb-4">
-            Inspect the high-tech life-sustaining envelope worn by spacewalkers. Rotate and zoom into
-            the gold-plated visor, Primary Life Support System (PLSS) backpack, communications
-            carrier assembly, multi-layer thermal garments, and tactical EVA gloves.
+            Inspect the high-tech life-sustaining envelope worn by spacewalkers.
+            Rotate and zoom into the gold-plated visor, Primary Life Support
+            System (PLSS) backpack, communications carrier assembly, multi-layer
+            thermal garments, and tactical EVA gloves.
           </p>
 
           <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-[#94A3B8]">
@@ -28,7 +29,9 @@ export const SpacesuitPage: React.FC = () => {
               to="/lessons/33333333-3333-3333-3333-333333333303"
               className="text-[#42D9F5] hover:underline flex items-center gap-1"
             >
-              <span>Accompanying Lesson: Lesson 03 Spacecraft & Spacesuit Systems</span>
+              <span>
+                Accompanying Lesson: Lesson 03 Spacecraft & Spacesuit Systems
+              </span>
               <ExternalLink className="w-3.5 h-3.5" />
             </Link>
           </div>
@@ -40,4 +43,3 @@ export const SpacesuitPage: React.FC = () => {
     </div>
   );
 };
-
