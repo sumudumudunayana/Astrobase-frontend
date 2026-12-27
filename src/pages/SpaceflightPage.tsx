@@ -1,7 +1,7 @@
-import React from 'react';
-import { SpaceflightPhases3D } from '../components/three/SpaceflightPhases3D';
-import { Rocket, Compass, Award, ExternalLink } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import React from "react";
+import { SpaceflightPhases3D } from "../components/three/SpaceflightPhases3D";
+import { Rocket, Compass, Award, ExternalLink } from "lucide-react";
+import { Link } from "react-router-dom";
 
 export const SpaceflightPage: React.FC = () => {
   return (
@@ -18,9 +18,9 @@ export const SpaceflightPage: React.FC = () => {
           </h1>
 
           <p className="text-sm md:text-base text-[#94A3B8] leading-relaxed mb-4">
-            Follow a complete human orbital flight profile from pad ignition and Max-Q atmospheric
-            ascent, through orbital insertion, LEO operations, hypersonic re-entry, and landing
-            recovery.
+            Follow a complete human orbital flight profile from pad ignition and
+            Max-Q atmospheric ascent, through orbital insertion, LEO operations,
+            hypersonic re-entry, and landing recovery.
           </p>
 
           <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-[#94A3B8]">
@@ -40,4 +40,3 @@ export const SpaceflightPage: React.FC = () => {
     </div>
   );
 };
-
