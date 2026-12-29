@@ -1,4 +1,4 @@
-const LEARNER_ID_STORAGE_KEY = 'astrobase_learner_id';
+const LEARNER_ID_STORAGE_KEY = "astrobase_learner_id";
 
 /**
  * Retrieves the persisted learner ID from localStorage, or generates a new unique UUID.
@@ -16,7 +16,7 @@ export function getOrCreateLearnerId(): string {
     return newId;
   } catch {
     // Fallback if localStorage is disabled
-    return '00000000-0000-0000-0000-000000000001';
+    return "00000000-0000-0000-0000-000000000001";
   }
 }
 
@@ -34,18 +34,18 @@ export function resetLearnerId(): string {
 }
 
 function generateUUID(): string {
-  if (typeof crypto !== 'undefined' && crypto.randomUUID) {
+  if (typeof crypto !== "undefined" && crypto.randomUUID) {
     return crypto.randomUUID();
   }
-  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+  return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
     const r = (Math.random() * 16) | 0;
-    const v = c === 'x' ? r : (r & 0x3) | 0x8;
+    const v = c === "x" ? r : (r & 0x3) | 0x8;
     return v.toString(16);
   });
 }
 
 function isValidUUID(uuid: string): boolean {
-  const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+  const uuidRegex =
+    /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
   return uuidRegex.test(uuid);
 }
-
