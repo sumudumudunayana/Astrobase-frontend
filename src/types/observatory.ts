@@ -1,10 +1,16 @@
 export interface SpaceWeatherEvent {
   eventId: string;
-  eventType: 'CME' | 'FLR' | 'SEP' | 'GST' | 'IPS' | string;
+  eventType: "CME" | "FLR" | "SEP" | "GST" | "IPS" | string;
   sourceLocation: string;
   intensity: string;
   speedKmPerSec: number;
-  alertSeverity: 'NOMINAL' | 'ADVISORY' | 'CAUTION' | 'WARNING' | 'CRITICAL' | string;
+  alertSeverity:
+    | "NOMINAL"
+    | "ADVISORY"
+    | "CAUTION"
+    | "WARNING"
+    | "CRITICAL"
+    | string;
   observedTimeUtc: string;
   estimatedEarthImpact: string;
   operationalMitigation: string;
@@ -48,7 +54,12 @@ export interface MarsTrekSite {
 export interface CsaPracticalTrainingState {
   sessionId: string;
   centrifugeGForce: number;
-  agsmPacingStatus: 'NOMINAL' | 'STRAINING' | 'WARNING_GREYOUT' | 'GLOC_OCCURRED' | string;
+  agsmPacingStatus:
+    | "NOMINAL"
+    | "STRAINING"
+    | "WARNING_GREYOUT"
+    | "GLOC_OCCURRED"
+    | string;
   roboticsArmJoint1AngleDeg: number;
   roboticsArmJoint2AngleDeg: number;
   canadarmGrappleLocked: boolean;
@@ -60,7 +71,7 @@ export interface CsaPracticalTrainingState {
 }
 
 export interface SubmitPracticalTrainingRequest {
-  stationType: 'CENTRIFUGE' | 'ROBOTICS' | 'VESTIBULAR' | 'BIO_FOOD' | string;
+  stationType: "CENTRIFUGE" | "ROBOTICS" | "VESTIBULAR" | "BIO_FOOD" | string;
   gLoadApplied: number;
   agsmEngaged: boolean;
   armAlignmentDeviationMm: number;
