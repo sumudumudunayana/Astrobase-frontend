@@ -44,7 +44,14 @@ export interface LessonSection {
   lessonId: string;
   title: string;
   content: string;
-  sectionType: 'introduction' | 'theory' | 'deep_dive' | 'illustration' | 'key_takeaway' | 'references' | string;
+  sectionType:
+    | "introduction"
+    | "theory"
+    | "deep_dive"
+    | "illustration"
+    | "key_takeaway"
+    | "references"
+    | string;
   sortOrder: number;
 }
 
@@ -138,7 +145,7 @@ export interface LearnerProgress {
 
 export interface LearnerActivity {
   activityId: string;
-  activityType: 'LessonCompleted' | 'QuizAttempt' | 'LessonStarted' | string;
+  activityType: "LessonCompleted" | "QuizAttempt" | "LessonStarted" | string;
   title: string;
   description: string;
   timestamp: string;
@@ -172,7 +179,13 @@ export interface EvaScenario {
 
 export interface EvaChecklistItem {
   itemId: string;
-  category: 'SUIT_INTEGRITY' | 'OXYGEN_PRESSURE' | 'COMMUNICATION' | 'TETHER_ANCHOR' | 'TOOL_TETHER' | 'AIRLOCK_DEPRESS';
+  category:
+    | "SUIT_INTEGRITY"
+    | "OXYGEN_PRESSURE"
+    | "COMMUNICATION"
+    | "TETHER_ANCHOR"
+    | "TOOL_TETHER"
+    | "AIRLOCK_DEPRESS";
   title: string;
   description: string;
   isMandatory: boolean;
@@ -180,7 +193,13 @@ export interface EvaChecklistItem {
 }
 
 export interface EvaActionRequest {
-  actionType: 'MOVE' | 'INSPECT_EQUIPMENT' | 'ATTACH_TETHER' | 'SELECT_TOOL' | 'EXECUTE_REPAIR' | 'RETURN_AIRLOCK';
+  actionType:
+    | "MOVE"
+    | "INSPECT_EQUIPMENT"
+    | "ATTACH_TETHER"
+    | "SELECT_TOOL"
+    | "EXECUTE_REPAIR"
+    | "RETURN_AIRLOCK";
   positionX?: number;
   positionY?: number;
   positionZ?: number;
@@ -196,7 +215,7 @@ export interface EvaActionResponse {
   currentBatteryPercent: number;
   currentTetherLengthMeters: number;
   tetherTensionNewtons: number;
-  safetyLevel: 'NOMINAL' | 'CAUTION' | 'CRITICAL_WARNING';
+  safetyLevel: "NOMINAL" | "CAUTION" | "CRITICAL_WARNING";
   activeWarnings: string[];
   completedObjectives: string[];
   isReadyToEgress: boolean;
@@ -206,7 +225,7 @@ export interface EvaActionResponse {
 export interface EvaCompleteRequest {
   verifiedChecklistItems: string[];
   completedTasks: string[];
-  trainingMode: 'GUIDED' | 'INDEPENDENT';
+  trainingMode: "GUIDED" | "INDEPENDENT";
   operatorDecisions?: Record<string, string>;
 }
 
@@ -231,8 +250,20 @@ export interface EmergencyEnvironment {
   temperatureC: number;
   smokeObscurationPercent: number;
   radiationDoseRateMicroSvHr: number;
-  compartmentIntegrity: 'SEALED' | 'DECOMPRESSING' | 'VENTING' | 'ISOLATED' | 'BREACHED' | string;
-  pressureTrend: 'STABLE' | 'FALLING_FAST' | 'FALLING_SLOW' | 'RECOVERING' | 'STABILIZING' | string;
+  compartmentIntegrity:
+    | "SEALED"
+    | "DECOMPRESSING"
+    | "VENTING"
+    | "ISOLATED"
+    | "BREACHED"
+    | string;
+  pressureTrend:
+    | "STABLE"
+    | "FALLING_FAST"
+    | "FALLING_SLOW"
+    | "RECOVERING"
+    | "STABILIZING"
+    | string;
 }
 
 export interface EmergencySystemStatus {
@@ -258,12 +289,26 @@ export interface EmergencyCrewMember {
   spO2Percent: number;
   maskEquipped: boolean;
   location: string;
-  medicalCondition: 'NOMINAL' | 'ELEVATED_HEART_RATE' | 'HYPOXIC' | 'SMOKE_INHALATION' | 'DCS_SYMPTOMS' | 'STATION_EVACUATION_READY' | 'RECOVERING' | string;
+  medicalCondition:
+    | "NOMINAL"
+    | "ELEVATED_HEART_RATE"
+    | "HYPOXIC"
+    | "SMOKE_INHALATION"
+    | "DCS_SYMPTOMS"
+    | "STATION_EVACUATION_READY"
+    | "RECOVERING"
+    | string;
 }
 
 export interface EmergencyCommMessage {
   messageId: string;
-  sender: 'CREW' | 'CAPCOM' | 'FLIGHT_DIRECTOR' | 'FLIGHT_SURGEON' | 'AUTOMATED_SAFETY' | string;
+  sender:
+    | "CREW"
+    | "CAPCOM"
+    | "FLIGHT_DIRECTOR"
+    | "FLIGHT_SURGEON"
+    | "AUTOMATED_SAFETY"
+    | string;
   channel: string;
   text: string;
   timestampUtc: string;
@@ -273,8 +318,16 @@ export interface EmergencyScenario {
   scenarioId: string;
   scenarioCode: string;
   title: string;
-  emergencyType: 'PRESSURE_LOSS' | 'OXYGEN_LEAK' | 'FIRE_SMOKE' | 'RADIATION_EVENT' | 'EQUIPMENT_MALFUNCTION' | 'MEDICAL_EMERGENCY' | 'EMERGENCY_EVACUATION' | string;
-  severity: 'CAUTION' | 'WARNING' | 'CRITICAL' | 'CATASTROPHIC' | string;
+  emergencyType:
+    | "PRESSURE_LOSS"
+    | "OXYGEN_LEAK"
+    | "FIRE_SMOKE"
+    | "RADIATION_EVENT"
+    | "EQUIPMENT_MALFUNCTION"
+    | "MEDICAL_EMERGENCY"
+    | "EMERGENCY_EVACUATION"
+    | string;
+  severity: "CAUTION" | "WARNING" | "CRITICAL" | "CATASTROPHIC" | string;
   location: string;
   briefing: string;
   estimatedDurationMinutes: number;
@@ -297,7 +350,7 @@ export interface EmergencyActionRequest {
 export interface EmergencyActionResponse {
   success: boolean;
   feedbackMessage: string;
-  hazardRate: 'CRITICAL' | 'ESCALATING' | 'STABILIZING' | 'STABLE';
+  hazardRate: "CRITICAL" | "ESCALATING" | "STABILIZING" | "STABLE";
   environment: EmergencyEnvironment;
   systemStatus: EmergencySystemStatus;
   crewStatus: EmergencyCrewMember[];
@@ -310,7 +363,7 @@ export interface EmergencyActionResponse {
 
 export interface EmergencyCommRequest {
   messageText: string;
-  targetRecipient: 'CAPCOM' | 'FLIGHT_SURGEON' | 'CREW' | string;
+  targetRecipient: "CAPCOM" | "FLIGHT_SURGEON" | "CREW" | string;
 }
 
 export interface EmergencyCompleteRequest {
@@ -337,7 +390,7 @@ export interface EmergencyCompleteResponse {
 // ==========================================
 
 export interface PlanetaryEnvironment {
-  targetBody: 'Earth' | 'Moon' | 'Mars' | string;
+  targetBody: "Earth" | "Moon" | "Mars" | string;
   name: string;
   surfaceGravityMps2: number;
   gravityEarthFraction: number;
@@ -386,7 +439,11 @@ export interface ScientificSample {
   targetName: string;
   rockType: string;
   targetBody: string;
-  collectionMethod: 'SURFACE_SCOOP' | 'PERCUSSIVE_CORE_DRILL' | 'ROBOTIC_ARM_GRASP' | string;
+  collectionMethod:
+    | "SURFACE_SCOOP"
+    | "PERCUSSIVE_CORE_DRILL"
+    | "ROBOTIC_ARM_GRASP"
+    | string;
   massGrams: number;
   contaminationProtocolStatus: string;
   scientificSignificance: string;
@@ -427,7 +484,7 @@ export interface PlanetaryMission {
   missionId: string;
   missionCode: string;
   title: string;
-  targetBody: 'Moon' | 'Mars' | string;
+  targetBody: "Moon" | "Mars" | string;
   landingSiteName: string;
   briefing: string;
   estimatedDurationMinutes: number;
@@ -445,7 +502,16 @@ export interface PlanetaryMission {
 }
 
 export interface RoverActionRequest {
-  actionType: 'DRIVE' | 'STEER' | 'TURN' | 'PAN_CAMERA' | 'EXTEND_ARM' | 'STOW_ARM' | 'SCAN_TERRAIN' | 'FIRE_LIBS_LASER' | string;
+  actionType:
+    | "DRIVE"
+    | "STEER"
+    | "TURN"
+    | "PAN_CAMERA"
+    | "EXTEND_ARM"
+    | "STOW_ARM"
+    | "SCAN_TERRAIN"
+    | "FIRE_LIBS_LASER"
+    | string;
   moveDistanceMeters?: number;
   turnDegrees?: number;
   cameraPitch?: number;
@@ -469,7 +535,11 @@ export interface RoverActionResponse {
 
 export interface SampleActionRequest {
   targetId: string;
-  toolType: 'SURFACE_SCOOP' | 'PERCUSSIVE_CORE_DRILL' | 'ROBOTIC_ARM_GRASP' | string;
+  toolType:
+    | "SURFACE_SCOOP"
+    | "PERCUSSIVE_CORE_DRILL"
+    | "ROBOTIC_ARM_GRASP"
+    | string;
   containerId?: string;
   applyHermeticSeal: boolean;
   verifyContaminationBarrier: boolean;
@@ -535,7 +605,7 @@ export interface PlanetaryMissionCompleteResponse {
 export interface MissionObjective {
   objectiveId: string;
   title: string;
-  category: 'PRIMARY' | 'SECONDARY' | 'OPPORTUNISTIC' | string;
+  category: "PRIMARY" | "SECONDARY" | "OPPORTUNISTIC" | string;
   description: string;
   successCriterion: string;
   isMandatory: boolean;
@@ -545,7 +615,7 @@ export interface MissionObjective {
 
 export interface MissionConstraint {
   constraintId: string;
-  type: 'TECHNICAL' | 'RESOURCE' | 'SAFETY' | 'ENVIRONMENTAL' | string;
+  type: "TECHNICAL" | "RESOURCE" | "SAFETY" | "ENVIRONMENTAL" | string;
   description: string;
   limitValue: string;
   isHardConstraint: boolean;
@@ -553,21 +623,37 @@ export interface MissionConstraint {
 
 export interface MissionTimelineTask {
   taskId: string;
-  phase: 'PRE_LAUNCH' | 'LAUNCH_TRANSIT' | 'ORBITAL_INSERTION' | 'SURFACE_OPS' | 'RETURN_TRANSIT' | string;
+  phase:
+    | "PRE_LAUNCH"
+    | "LAUNCH_TRANSIT"
+    | "ORBITAL_INSERTION"
+    | "SURFACE_OPS"
+    | "RETURN_TRANSIT"
+    | string;
   title: string;
   startMinute: number;
   durationMinutes: number;
   dependsOnTaskIds: string[];
-  assignedCrewRole: 'COMMANDER' | 'PILOT' | 'SCIENCE_SPECIALIST' | 'FLIGHT_ENGINEER' | string;
+  assignedCrewRole:
+    | "COMMANDER"
+    | "PILOT"
+    | "SCIENCE_SPECIALIST"
+    | "FLIGHT_ENGINEER"
+    | string;
   hasConflict?: boolean;
   conflictDescription?: string;
-  status: 'PENDING' | 'ACTIVE' | 'COMPLETED' | 'DELAYED' | string;
+  status: "PENDING" | "ACTIVE" | "COMPLETED" | "DELAYED" | string;
 }
 
 export interface CrewMemberProfile {
   crewId: string;
   name: string;
-  role: 'COMMANDER' | 'PILOT' | 'SCIENCE_SPECIALIST' | 'FLIGHT_ENGINEER' | string;
+  role:
+    | "COMMANDER"
+    | "PILOT"
+    | "SCIENCE_SPECIALIST"
+    | "FLIGHT_ENGINEER"
+    | string;
   specialization: string;
   maxWorkloadHoursPerSol: number;
   assignedWorkloadHours: number;
@@ -578,7 +664,13 @@ export interface CrewMemberProfile {
 }
 
 export interface ResourceAllocation {
-  resourceType: 'OXYGEN' | 'WATER' | 'FOOD_RATIONS' | 'BATTERY_ENERGY_KWH' | 'PROPULSION_DELTA_V' | string;
+  resourceType:
+    | "OXYGEN"
+    | "WATER"
+    | "FOOD_RATIONS"
+    | "BATTERY_ENERGY_KWH"
+    | "PROPULSION_DELTA_V"
+    | string;
   unit: string;
   totalAvailable: number;
   plannedAllocation: number;
@@ -591,22 +683,32 @@ export interface ResourceAllocation {
 export interface MissionRisk {
   riskId: string;
   title: string;
-  category: 'TECHNICAL' | 'ENVIRONMENTAL' | 'HUMAN_HEALTH' | 'RESOURCE' | string;
+  category:
+    | "TECHNICAL"
+    | "ENVIRONMENTAL"
+    | "HUMAN_HEALTH"
+    | "RESOURCE"
+    | string;
   likelihood: number; // 1 to 5
   consequence: number; // 1 to 5
   riskScore: number; // 1 to 25
-  priority: 'CRITICAL' | 'MODERATE' | 'LOW' | string;
+  priority: "CRITICAL" | "MODERATE" | "LOW" | string;
   mitigationStrategy: string;
   contingencyPlan: string;
   hasMitigationPlan?: boolean;
-  status: 'IDENTIFIED' | 'MITIGATED' | 'ACCEPTED' | 'CLOSED' | string;
+  status: "IDENTIFIED" | "MITIGATED" | "ACCEPTED" | "CLOSED" | string;
 }
 
 export interface MissionCommsMessage {
   messageId: string;
-  sender: 'FLIGHT_DIRECTOR' | 'CAPCOM' | 'COMMANDER' | 'SCIENCE_SPECIALIST' | string;
+  sender:
+    | "FLIGHT_DIRECTOR"
+    | "CAPCOM"
+    | "COMMANDER"
+    | "SCIENCE_SPECIALIST"
+    | string;
   recipient: string;
-  priority: 'ROUTINE' | 'PRIORITY' | 'EMERGENCY' | string;
+  priority: "ROUTINE" | "PRIORITY" | "EMERGENCY" | string;
   subject: string;
   messageText: string;
   simulatedDelaySeconds: number;
@@ -618,9 +720,15 @@ export interface MissionPlan {
   planId: string;
   missionCode: string;
   title: string;
-  targetDestination: 'Moon' | 'Mars' | string;
+  targetDestination: "Moon" | "Mars" | string;
   briefingSummary: string;
-  status: 'DRAFT' | 'VALIDATED' | 'APPROVED_FOR_FLIGHT' | 'ACTIVE' | 'COMPLETED' | string;
+  status:
+    | "DRAFT"
+    | "VALIDATED"
+    | "APPROVED_FOR_FLIGHT"
+    | "ACTIVE"
+    | "COMPLETED"
+    | string;
   readinessScore: number;
   objectives: MissionObjective[];
   constraints: MissionConstraint[];
@@ -651,7 +759,7 @@ export interface ValidatePlanResponse {
 
 export interface MissionControlTelemetry {
   missionId: string;
-  targetBody: 'Moon' | 'Mars' | string;
+  targetBody: "Moon" | "Mars" | string;
   missionPhase: string;
   metHours: number;
   cabinPressureKpa: number;
@@ -667,7 +775,13 @@ export interface MissionControlTelemetry {
 }
 
 export interface MissionControlActionRequest {
-  actionType: 'GO_POLL' | 'RESOLVE_ANOMALY' | 'REALLOCATE_RESOURCE' | 'DISPATCH_COMM' | 'ADVANCE_PHASE' | string;
+  actionType:
+    | "GO_POLL"
+    | "RESOLVE_ANOMALY"
+    | "REALLOCATE_RESOURCE"
+    | "DISPATCH_COMM"
+    | "ADVANCE_PHASE"
+    | string;
   parameter?: string;
   decisionRationale: string;
 }
@@ -708,7 +822,7 @@ export interface MissionControlCompleteResponse {
 export interface ExperimentVariable {
   variableId: string;
   name: string;
-  type: 'INDEPENDENT' | 'DEPENDENT' | 'CONTROLLED' | string;
+  type: "INDEPENDENT" | "DEPENDENT" | "CONTROLLED" | string;
   value: string;
   unit: string;
   description: string;
@@ -737,7 +851,13 @@ export interface ScientificMeasurement {
 export interface ExperimentObservation {
   observationId: string;
   timestampHours: number;
-  category: 'MORPHOLOGY' | 'KINETICS' | 'CELLULAR' | 'DEFECT' | 'SPECTRAL' | string;
+  category:
+    | "MORPHOLOGY"
+    | "KINETICS"
+    | "CELLULAR"
+    | "DEFECT"
+    | "SPECTRAL"
+    | string;
   description: string;
   significance: string;
 }
@@ -756,13 +876,19 @@ export interface StatisticalSummary {
 export interface ScientificExperiment {
   experimentId: string;
   title: string;
-  type: 'FLUID_PHYSICS' | 'CRYSTAL_GROWTH' | 'PLANT_BIOLOGY' | 'MICROBIAL_BEHAVIOR' | 'PLANETARY_SAMPLE' | string;
+  type:
+    | "FLUID_PHYSICS"
+    | "CRYSTAL_GROWTH"
+    | "PLANT_BIOLOGY"
+    | "MICROBIAL_BEHAVIOR"
+    | "PLANETARY_SAMPLE"
+    | string;
   researchQuestion: string;
   hypothesis: string;
   variables: ExperimentVariable[];
   conditions: ExperimentCondition;
   equipment: string[];
-  status: 'CONFIGURED' | 'RUNNING' | 'COMPLETED' | 'FAILED' | string;
+  status: "CONFIGURED" | "RUNNING" | "COMPLETED" | "FAILED" | string;
   runProgressPercent: number;
   measurements: ScientificMeasurement[];
   observations: ExperimentObservation[];
@@ -824,7 +950,20 @@ export interface ResearchReference {
 
 export interface ResearchReportSection {
   sectionId: string;
-  sectionKey: 'TITLE' | 'OBJECTIVE' | 'BACKGROUND' | 'HYPOTHESIS' | 'METHODOLOGY' | 'CONDITIONS' | 'DATA' | 'RESULTS' | 'DISCUSSION' | 'LIMITATIONS' | 'CONCLUSION' | 'REFERENCES' | string;
+  sectionKey:
+    | "TITLE"
+    | "OBJECTIVE"
+    | "BACKGROUND"
+    | "HYPOTHESIS"
+    | "METHODOLOGY"
+    | "CONDITIONS"
+    | "DATA"
+    | "RESULTS"
+    | "DISCUSSION"
+    | "LIMITATIONS"
+    | "CONCLUSION"
+    | "REFERENCES"
+    | string;
   title: string;
   content: string;
   wordCount?: number;
@@ -877,7 +1016,12 @@ export interface SpaceScienceTemplates {
 export interface CrmCrewMember {
   crewId: string;
   name: string;
-  role: 'COMMANDER' | 'PILOT' | 'MISSION_SPECIALIST' | 'FLIGHT_ENGINEER' | string;
+  role:
+    | "COMMANDER"
+    | "PILOT"
+    | "MISSION_SPECIALIST"
+    | "FLIGHT_ENGINEER"
+    | string;
   callSign: string;
   specialization: string;
   workloadHoursToday: number;
@@ -885,7 +1029,7 @@ export interface CrmCrewMember {
   fatigueScore: number; // 0 (Well rested) to 100 (Critically fatigued)
   stressLevel: number; // 0 to 100
   moraleScore: number; // 0 to 100
-  status: 'ON_DUTY' | 'SCHEDULED_REST' | 'SLEEP_CYCLE' | 'OVERLOADED' | string;
+  status: "ON_DUTY" | "SCHEDULED_REST" | "SLEEP_CYCLE" | "OVERLOADED" | string;
   currentTaskIds: string[];
   skillBadges: string[];
 }
@@ -897,9 +1041,9 @@ export interface CrmTask {
   phase: string;
   requiredRole: string;
   estimatedMinutes: number;
-  priority: 'CRITICAL' | 'HIGH' | 'MEDIUM' | 'ROUTINE' | string;
+  priority: "CRITICAL" | "HIGH" | "MEDIUM" | "ROUTINE" | string;
   assignedCrewId?: string | null;
-  status: 'PENDING' | 'IN_PROGRESS' | 'COMPLETED' | 'BLOCKED' | string;
+  status: "PENDING" | "IN_PROGRESS" | "COMPLETED" | "BLOCKED" | string;
   dependsOnTaskId?: string | null;
   requiresCrossCheck: boolean;
   crossCheckCompleted: boolean;
@@ -911,16 +1055,21 @@ export interface CrmCommunicationLog {
   senderRole: string;
   recipientRole: string;
   messageText: string;
-  channel: 'INTERNAL_INTERCOM' | 'SPACE_TO_GROUND' | 'PRIVATE_MEDICAL' | string;
+  channel: "INTERNAL_INTERCOM" | "SPACE_TO_GROUND" | "PRIVATE_MEDICAL" | string;
   readBackConfirmed: boolean;
-  communicationQuality: 'CLEAR_CONCISE' | 'AMBIGUOUS' | 'OVERLOADED' | 'INCOMPLETE' | string;
+  communicationQuality:
+    | "CLEAR_CONCISE"
+    | "AMBIGUOUS"
+    | "OVERLOADED"
+    | "INCOMPLETE"
+    | string;
 }
 
 export interface CrmDecisionOption {
   optionId: string;
   title: string;
   description: string;
-  riskLevel: 'LOW' | 'MODERATE' | 'HIGH' | 'CRITICAL' | string;
+  riskLevel: "LOW" | "MODERATE" | "HIGH" | "CRITICAL" | string;
   timeRequiredMinutes: number;
   safetyImpactScore: number;
   teamworkImpactScore: number;
@@ -933,7 +1082,7 @@ export interface CrmLeadershipScenario {
   title: string;
   situationContext: string;
   subsystemAffected: string;
-  urgencyLevel: 'TIME_CRITICAL' | 'EXPEDIENT' | 'ROUTINE' | string;
+  urgencyLevel: "TIME_CRITICAL" | "EXPEDIENT" | "ROUTINE" | string;
   availableOptions: CrmDecisionOption[];
   recommendedOptionId: string;
   commanderGuidanceNote: string;
@@ -942,7 +1091,13 @@ export interface CrmLeadershipScenario {
 export interface CrmDialogueChoice {
   choiceId: string;
   dialogueText: string;
-  approachType: 'COLLABORATIVE' | 'COMPROMISING' | 'ASSERTIVE_CONSTRUCTIVE' | 'AGGRESSIVE' | 'AVOIDANT' | string;
+  approachType:
+    | "COLLABORATIVE"
+    | "COMPROMISING"
+    | "ASSERTIVE_CONSTRUCTIVE"
+    | "AGGRESSIVE"
+    | "AVOIDANT"
+    | string;
   deescalationPoints: number;
   feedback: string;
   nextDialogueState: string;
@@ -969,9 +1124,9 @@ export interface CrmSituationalTelemetry {
   unit: string;
   normalMin: number;
   normalMax: number;
-  trend: 'STABLE' | 'DROPPING_FAST' | 'INCREASING' | 'OSCILLATING' | string;
+  trend: "STABLE" | "DROPPING_FAST" | "INCREASING" | "OSCILLATING" | string;
   isAlertTriggered: boolean;
-  severity: 'NOMINAL' | 'ADVISORY' | 'CAUTION' | 'WARNING' | string;
+  severity: "NOMINAL" | "ADVISORY" | "CAUTION" | "WARNING" | string;
 }
 
 export interface CrmMissionDebrief {
@@ -995,7 +1150,13 @@ export interface CrmMissionDebrief {
 
 export interface ExecuteCrmActionRequest {
   scenarioId: string;
-  actionType: 'ASSIGN_TASK' | 'MAKE_DECISION' | 'RESOLVE_CONFLICT' | 'ADJUST_REST_SCHEDULE' | 'VERIFY_CROSSCHECK' | string;
+  actionType:
+    | "ASSIGN_TASK"
+    | "MAKE_DECISION"
+    | "RESOLVE_CONFLICT"
+    | "ADJUST_REST_SCHEDULE"
+    | "VERIFY_CROSSCHECK"
+    | string;
   targetId?: string | null;
   parameterValue?: string | null;
   decisionRationale?: string;
@@ -1026,5 +1187,3 @@ export interface CrmTrainingCenterState {
   activeConflicts: CrmConflictScenario[];
   latestDebrief?: CrmMissionDebrief | null;
 }
-
-
